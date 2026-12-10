@@ -3,7 +3,7 @@ import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { productPath, type ProductGraphContent, type ProductKey } from '@/content/products';
-import { layout, buildEdges, NODE_STAGE, type Orientation, type PlacedNode } from '@/components/product/flowLayout';
+import { layout, buildEdges, NODE_STAGE, V_CHANNELS_ROOMY, type Orientation, type PlacedNode } from '@/components/product/flowLayout';
 import { FlowIcon } from '@/components/product/flowIcons';
 import type { Locale } from '@/i18n/config';
 
@@ -24,7 +24,7 @@ import type { Locale } from '@/i18n/config';
  * de estilos puede ignorarlas y apilar los nodos en vertical en móvil, donde
  * un lienzo de 1040 px solo se podría ver arrastrando de lado.
  */
-function nodeStyle(n: PlacedNode, active: boolean, W: number, H: number, icons: boolean) {
+function nodeStyle(n: PlacedNode, active: boolean, W: number, H: number, icons: boolean, tight = false) {
   const pct = (v: number, total: number) => `${(v / total) * 100}%`;
   return {
     ['--x' as string]: pct(n.x, W),
@@ -37,7 +37,7 @@ function nodeStyle(n: PlacedNode, active: boolean, W: number, H: number, icons: 
     justifyContent: icons && n.kind !== 'channel' ? 'flex-start' : 'center',
     alignItems: icons ? 'center' : undefined,
     gap: icons ? (n.kind === 'channel' ? 8 : 12) : 4,
-    padding: '12px 16px',
+    padding: tight && n.kind === 'channel' ? '12px 6px' : '12px 16px',
     color: icons ? 'var(--accent)' : undefined,
     borderRadius: 12,
     // El bucle es una caja como las demás; el borde discontinuo dice que es
@@ -113,6 +113,8 @@ export default function FlowGraph({
   const { W, H, nodes, hub } = layout(graph, orientation);
   // El vertical (el tour) cuenta cada nodo con un icono en vez de con texto.
   const icons = orientation === 'vertical';
+  // Con más de cinco canales en fila, van estrechos: rótulo y relleno menores.
+  const tight = icons && nodes.filter((n) => n.kind === 'channel').length > V_CHANNELS_ROOMY;
   const edges = buildEdges(nodes, orientation, hub);
   const shown = (s: number | undefined) => stage === undefined || s === undefined || s <= stage;
   // Lo que aparece en una misma etapa entra en cascada, de arriba abajo.
@@ -246,7 +248,7 @@ export default function FlowGraph({
                     onBlur: () => setHot(null),
                     className: 'flow-node',
                     'data-dim': !linked || undefined,
-                    style: staged(n, nodeStyle(n, active, W, H, icons)),
+                    style: staged(n, nodeStyle(n, active, W, H, icons, tight)),
                     'aria-hidden': shown(NODE_STAGE[n.kind]) ? undefined : true,
                     tabIndex: shown(NODE_STAGE[n.kind]) ? undefined : -1,
                     // Con iconos la línea secundaria no se pinta: queda de tooltip.
@@ -258,7 +260,7 @@ export default function FlowGraph({
                       <span
                         className="flow-node-label"
                         style={{
-                          fontSize: 16,
+                          fontSize: tight && n.kind === 'channel' ? 14 : 16,
                           fontWeight: 500,
                           letterSpacing: '-0.014em',
                           color: 'var(--fg)',

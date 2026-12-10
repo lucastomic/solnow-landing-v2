@@ -15,12 +15,15 @@ const fill = (t: string, vars: Record<string, string>) => t.replace(/\{(\w+)\}/g
  *
  * Las constantes son las de la nota «Narrativa (orden Kazanjy)», medidas en
  * nuestros clientes antes de automatizar. Si cambia una cifra allí, cambia
- * aquí; no hay otra fuente.
+ * aquí; no hay otra fuente. Desde la narrativa del 10-dic-2026 las horas se
+ * cuentan en jornadas del equipo, no en euros de puestos de temporada: ese
+ * coste ya no está en la nota y aquí no se enseña (`estimate` lo sigue
+ * devolviendo para el retorno de `PricingModal`, que hoy no se abre).
  */
 export const UNITS = {
   /** Minutos de una persona por reserva: contestar, datos, contrato, cobro y embarque. */
   minutesPerBooking: 5,
-  /** Coste de un puesto de temporada: sueldo, Seguridad Social, formarlo y despedirlo. */
+  /** Coste de un puesto de temporada (narrativa anterior; ya no se enseña en el tour). */
   seasonalHireCost: [8000, 11000] as const,
   /** Jornada de 8 h; un puesto de temporada trabaja 6 días de 7. */
   hoursPerDay: 8,
@@ -142,7 +145,7 @@ export function CostCalculator({ ui, onClose }: { ui: CalcUI; onClose: () => voi
     };
   }, [onClose]);
 
-  const { hoursPerDay, hoursPerSeason, hires, hireCost, coolPerMonth, recoveredPerMonth, lostPerMonth, lostPerSeason, slowPerDay, totalSeason } =
+  const { hoursPerDay, hoursPerSeason, hires, coolPerMonth, recoveredPerMonth, lostPerMonth, lostPerSeason, slowPerDay } =
     estimate(bookings, chats, months);
 
   return (
@@ -170,7 +173,7 @@ export function CostCalculator({ ui, onClose }: { ui: CalcUI; onClose: () => voi
             <span className="eyebrow no-dot">{ui.hours}</span>
             <div className="tour-calc-2">
               <Result k={`${num(hoursPerDay, 1)} ${ui.hoursPerDay}`} h={ui.hoursPerDayH} p={`${num(hoursPerSeason)} ${fill(ui.hoursPerSeason, { min: String(UNITS.minutesPerBooking) })}`} />
-              <Result k={rangeL(hireCost[0], hireCost[1], '€')} h={fill(ui.hires, { n: num(hires, 1) })} p={ui.hiresH} />
+              <Result k={`${num(hires, 1)} ${num(hires, 1) === '1' ? ui.hiresOne : ui.hires}`} h={ui.hiresH} p={ui.hiresP} />
             </div>
             <span className="eyebrow no-dot" style={{ marginTop: 8 }}>{ui.conversations}</span>
             <div className="tour-calc-3">
@@ -180,9 +183,9 @@ export function CostCalculator({ ui, onClose }: { ui: CalcUI; onClose: () => voi
             </div>
             <div className="card-ink" style={{ padding: '22px 24px', marginTop: 8, display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '6px 18px' }}>
               <span style={{ fontSize: 'clamp(28px, 2.8vw, 40px)', lineHeight: 1, letterSpacing: '-0.04em', fontWeight: 500, color: 'var(--ink-fg)', fontVariantNumeric: 'tabular-nums' }}>
-                {rangeL(totalSeason[0], totalSeason[1], '€')}
+                {num(hoursPerSeason)} h
               </span>
-              <span style={{ fontSize: 15, color: 'var(--ink-fg-2)' }}>{ui.totalP}</span>
+              <span style={{ fontSize: 15, color: 'var(--ink-fg-2)' }}>{fill(ui.totalP, { range: rangeL(lostPerSeason[0], lostPerSeason[1], '€') })}</span>
             </div>
           </div>
         </div>

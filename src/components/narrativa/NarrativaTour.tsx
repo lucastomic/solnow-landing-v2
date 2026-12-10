@@ -59,16 +59,17 @@ export async function NarrativaTour({ locale }: { locale: Locale }) {
       ];
     }),
   ) as Record<ProductKey, ZoomArea>;
-  // El mismo grafo del hub, con el bucle del persigue y el canal de OTAs que
-  // el hub aún no pinta.
+  // El mismo grafo del hub, con el bucle del persigue y los canales que el hub
+  // aún no pinta: kiosko, OTAs y asistentes de IA.
   // Además, la monitorización pasa a la cadena y el reporting es el dato.
-  const { extraChannels, toChain, asData, ...loop } = storyLoop;
+  const { extraChannels, channelOrder, nodeCards, toChain, asData, ...loop } = storyLoop;
+  const at = (id: string) => (channelOrder.indexOf(id) + 1 || channelOrder.length + 1);
   const out = (id: string) => hubGraph.outputs.find((o) => o.id === id);
   const dataNode = out(asData.id);
   const graph = {
     ...hubGraph,
     ...loop,
-    channels: [...hubGraph.channels, ...extraChannels],
+    channels: [...hubGraph.channels, ...extraChannels].sort((a, b) => at(a.id) - at(b.id)),
     chain: [...hubGraph.chain, ...toChain.map(out).filter((o) => o !== undefined)],
     outputs: hubGraph.outputs.filter((o) => !toChain.includes(o.id) && o.id !== asData.id),
     data: dataNode && { ...dataNode, sub: asData.sub },
@@ -154,7 +155,7 @@ export async function NarrativaTour({ locale }: { locale: Locale }) {
           if (s.kind === 'story') {
             return (
               <article key={si} className="tour-story-slide" data-slide-id={slideId(ch, si)} data-level={slideLevel(s)}>
-                <FlowStory graph={graph} locale={locale} intro={s.intro} steps={s.steps} areas={areas} zoom={ui.zoom} />
+                <FlowStory graph={graph} locale={locale} intro={s.intro} steps={s.steps} areas={areas} nodeCards={nodeCards} zoom={ui.zoom} />
                 {/* Solo para el PDF: el relato en páginas. */}
                 <StoryPrint graph={graph} locale={locale} intro={s.intro} steps={s.steps} slideId={slideId(ch, si)} level={slideLevel(s)} />
               </article>
@@ -237,6 +238,8 @@ function slideLabel(s: Slide, ui: NarrativaUI): string {
       return s.name;
     case 'logos':
       return ui.presenter.labels.logos;
+    case 'price':
+      return s.title ?? ui.price.eyebrow;
     default:
       return s.title;
   }

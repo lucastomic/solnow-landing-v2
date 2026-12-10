@@ -30,6 +30,8 @@ const EDGE_ROOM = 60;
 /** Rangos que el layout sabe repartir sin que las cajas se pisen. */
 const CAPACITY = {
   channels: { min: 1, max: 5 },
+  /** En vertical los canales van en fila y se estrechan para caber. */
+  channelsVertical: { min: 1, max: 7 },
   chain: { min: 1, max: 4 },
   outputs: { min: 1, max: 3 },
 } as const;
@@ -121,7 +123,14 @@ function chainSlot(i: number, n: number): { x: number; w: number } {
 /* ── Vertical ─────────────────────────────────────────────────────────── */
 
 export const VW = 1000;
-const V_CHANNEL = { y: PAD_Y, w: 184, h: 100 };
+const V_CHANNEL = { y: PAD_Y, w: 184, h: 100, minGap: 14 };
+/** A partir de aquí los canales van estrechos y su rótulo, más pequeño. */
+export const V_CHANNELS_ROOMY = 5;
+
+/** Ancho de cada canal: el de siempre, o el que quepa cuando son muchos. */
+function channelW(n: number): number {
+  return Math.min(V_CHANNEL.w, (VW - Math.max(0, n - 1) * V_CHANNEL.minGap) / Math.max(1, n));
+}
 const V_CHAIN = { w: 280, h: 72, gap: 56 };
 const V_OUT = { w: 280, h: 72, gap: 60 };
 const V_LOOP = { w: 230, h: 56 };
@@ -156,18 +165,19 @@ function spreadX(i: number, n: number, w: number): number {
 function layoutVertical(graph: ProductGraphContent): { W: number; H: number; nodes: PlacedNode[]; hub: Hub } {
   const { W: VW_, H } = canvasSize(graph, 'vertical');
 
-  const channelNodes = clampBand(graph.channels, CAPACITY.channels, 'channels');
+  const channelNodes = clampBand(graph.channels, CAPACITY.channelsVertical, 'channels');
   const chainNodes = clampBand(graph.chain, CAPACITY.chain, 'chain');
   const outNodes = clampBand(graph.outputs, CAPACITY.outputs, 'outputs');
+  const cw = channelW(channelNodes.length);
 
   // Los canales a los que vuelve el bucle: los de `loopTo`, o el principal.
   const chased = (n: ProductGraphNode) => (graph.loopTo ? graph.loopTo.includes(n.id) : n.role === 'primary');
   const channels: PlacedNode[] = channelNodes.map((n, i) => ({
     ...n,
     kind: 'channel',
-    x: spreadX(i, channelNodes.length, V_CHANNEL.w),
+    x: spreadX(i, channelNodes.length, cw),
     y: V_CHANNEL.y,
-    w: V_CHANNEL.w,
+    w: cw,
     h: V_CHANNEL.h,
     chased: chased(n) || undefined,
   }));

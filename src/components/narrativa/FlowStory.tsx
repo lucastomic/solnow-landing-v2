@@ -15,10 +15,11 @@ import { rich } from '@/components/narrativa/rich';
  *
  * El grafo se queda clavado en pantalla mientras el visitante hace scroll.
  * Debajo, en el flujo, hay un centinela invisible por paso; cuando uno cruza
- * la mitad de la pantalla, su paso pasa a ser el activo: el texto entra por
- * el lado que le toca, el grafo se comprime hacia el otro y se encienden los
- * nodos de los que habla el texto (los mismos que se encenderían al pasar el
- * ratón por encima).
+ * la mitad de la pantalla, su paso pasa a ser el activo: el grafo, centrado y
+ * a todo el tamaño, añade su parte y enciende los nodos de ese paso (los
+ * mismos que se encenderían al pasar el ratón por encima). En escritorio no
+ * hay texto al lado: lo cuenta quien presenta. Los textos de cada paso siguen
+ * en `content/narrativa.ts` y se pintan en móvil y en el PDF.
  *
  * Antes del primer centinela el grafo está solo y a todo el ancho: es el mapa
  * completo, y después cada paso lo lee por partes.
@@ -36,6 +37,7 @@ export function FlowStory({
   intro,
   steps,
   areas,
+  nodeCards,
   zoom,
 }: {
   graph: ProductGraphContent;
@@ -44,10 +46,12 @@ export function FlowStory({
   steps: StoryStep[];
   /** Ficha de cada área, para el zoom sobre los nodos. */
   areas: Record<ProductKey, ZoomArea>;
+  /** Fichas propias de un nodo (por id): mandan sobre la de su área. */
+  nodeCards?: Record<string, ZoomArea>;
   zoom: { close: string; hint: string; nodeAria: string };
 }) {
   const [active, setActive] = useState(-1);
-  const [zoomed, setZoom] = useState<ProductKey | null>(null);
+  const [zoomed, setZoom] = useState<{ area: ProductKey; node: string } | null>(null);
   const closeZoom = useCallback(() => setZoom(null), []);
   const box = useRef<HTMLDivElement>(null);
   // En vertical: los canales en fila arriba y el flujo cayendo hacia abajo.
@@ -93,7 +97,6 @@ export function FlowStory({
   // seleccionado.
   const outro = active >= steps.length;
   const step = active >= 0 && !outro ? steps[active] : null;
-  const side = step ? 'right' : 'none';
 
   const stepBody = (st: StoryStep) => (
     <>
@@ -117,7 +120,7 @@ export function FlowStory({
 
   return (
     <div className="tour-story">
-      {zoomed && <ZoomOverlay areaKey={zoomed} area={areas[zoomed]} labels={zoom} onClose={closeZoom} />}
+      {zoomed && <ZoomOverlay areaKey={zoomed.area} area={nodeCards?.[zoomed.node] ?? areas[zoomed.area]} labels={zoom} onClose={closeZoom} />}
       {/* Móvil: el titular va en el flujo, antes del grafo fijo. */}
       <div className="tour-story-intro-flow container">
         <h3 className="h-1" style={{ margin: 0, fontSize: 'clamp(26px, 3.2vw, 42px)' }}>
@@ -129,7 +132,10 @@ export function FlowStory({
           </p>
         )}
       </div>
-      <div className="tour-story-panel" data-side={side} data-outro={outro || undefined}>
+      {/* En escritorio el grafo va solo y centrado: es una presentación que
+          se cuenta de viva voz, y el texto al lado no se leía. Cada paso sigue
+          construyendo el grafo y encendiendo sus nodos. */}
+      <div className="tour-story-panel" data-side="none" data-outro={active >= 0 || undefined}>
         <div className="tour-story-intro container" data-on={active < 0 || undefined} aria-hidden={active >= 0}>
           <h3 className="h-1" style={{ margin: 0, fontSize: 'clamp(26px, 3.2vw, 42px)' }}>
             {intro.title}
@@ -154,16 +160,8 @@ export function FlowStory({
               // canales, y cada paso añade su parte (sello, cadena, salidas, bucle).
               stage={active + 1}
               plain
-              highlight={step?.nodes ?? []} onSelect={(area) => setZoom(area)} zoomLabel={zoom.nodeAria} />
+              highlight={step?.nodes ?? []} onSelect={(area, node) => setZoom({ area, node })} zoomLabel={zoom.nodeAria} />
           </div>
-        </div>
-        <div className="tour-story-text" aria-live="polite">
-          {steps.map((st, i) => (
-            <div key={i} className="tour-story-step" data-on={i === active || undefined} aria-hidden={i !== active}>
-              <NumLabel n={i + 1} of={steps.length} />
-              {stepBody(st)}
-            </div>
-          ))}
         </div>
       </div>
       {/* Móvil: los pasos como bloques en el flujo, bajo el grafo fijo. El que

@@ -294,7 +294,7 @@ export function OverviewSlide({ slide }: { slide: SlideOverview }) {
       )}
 
       {layout === 'matrix' && (
-        <div className="tour-matrix">
+        <div className="tour-matrix" style={{ ['--matrix-cols' as string]: slide.columns?.length ?? 4 }}>
           <div className="tour-matrix-head" aria-hidden>
             <span />
             {slide.columns?.map((c) => (
@@ -510,12 +510,16 @@ export function FigureSlide({ slide }: { slide: SlideFigure }) {
       <Head title={slide.title} sub={slide.sub} />
       <div className="tour-figures" data-cols={slide.figures.length + (slide.aside ? 1 : 0)}>
         {slide.figures.map((f, i) => (
-          <div key={i} className="reveal" style={delay(i)}>
+          <div key={i} className="reveal" style={{ ...delay(i + (slide.asideFirst ? 1 : 0)), order: slide.asideFirst ? 2 : undefined }}>
             <FigureView f={f} />
           </div>
         ))}
         {slide.aside && (
-          <div className="tour-fig-aside reveal" style={delay(slide.figures.length)}>
+          <div
+            className="tour-fig-aside reveal"
+            data-solo={slide.aside.length === 1 || undefined}
+            style={{ ...delay(slide.asideFirst ? 0 : slide.figures.length), order: slide.asideFirst ? 1 : undefined }}
+          >
             {slide.aside.map((it, i) => (
               <div key={i} className="tour-fig-tile">
                 <div style={{ ...BIG, fontSize: 'clamp(26px, 2.4vw, 34px)', color: 'var(--accent)' }}>{it.k}</div>
@@ -581,7 +585,7 @@ export function LogosSlide({ slide, inProduction }: { slide: SlideLogos; inProdu
 export function PriceSlide({ slide, pricing }: { slide: SlidePrice; pricing: PricingProps }) {
   return (
     <div className="container">
-      <Head title={slide.title} />
+      {slide.title && <Head title={slide.title} />}
       <div className="r-split" style={{ display: 'grid', gridTemplateColumns: '1fr 1.3fr', gap: 24, alignItems: 'stretch' }}>
         <div className="card-ink reveal" style={{ padding: 'clamp(24px, 3vw, 40px)', display: 'flex', flexDirection: 'column', gap: 10 }}>
           <span className="eyebrow" style={{ color: 'var(--ink-muted)' }}>
@@ -616,12 +620,14 @@ export function PriceSlide({ slide, pricing }: { slide: SlidePrice; pricing: Pri
           ))}
         </div>
       </div>
-      <p className="mono reveal" style={{ ...delay(2), margin: '28px 0 0', fontSize: 12.5, color: 'var(--muted)', letterSpacing: '0.04em' }}>
+      <p className="mono reveal" style={{ ...delay(3), margin: '28px 0 0', fontSize: 12.5, color: 'var(--muted)', letterSpacing: '0.04em' }}>
         {pricing.labels.allIncluded} {slide.note}
       </p>
       <div className="reveal" style={{ ...delay(4), marginTop: 26, display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '14px 24px' }}>
-        <PricingModalLauncher label={slide.calculator} copy={pricing.copy} locale={pricing.locale} billingLabels={pricing.billingLabels} ui={pricing.ui} calcUi={pricing.calcUi} />
-        {/* Despegue, en pequeño y apagado: existe, pero casi nadie va ahí. */}
+        {slide.calculator && (
+          <PricingModalLauncher label={slide.calculator} copy={pricing.copy} locale={pricing.locale} billingLabels={pricing.billingLabels} ui={pricing.ui} calcUi={pricing.calcUi} />
+        )}
+        {/* Los dos planes, en pequeño y apagado: el pitch es la tabla de arriba. */}
         <p style={{ margin: 0, fontSize: 12.5, color: 'var(--muted-2)', lineHeight: 1.5, maxWidth: '60ch' }}>{slide.alt}</p>
       </div>
     </div>

@@ -1,3 +1,5 @@
+import Image from 'next/image';
+
 /**
  * Iconos de los nodos del grafo, por id de nodo. El grafo vertical (el tour)
  * los enseña en lugar de la línea secundaria: un dibujo por área se lee antes
@@ -12,6 +14,8 @@ const PATHS: Record<string, string> = {
   colab: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6M3 20c0-3 2.7-5 6-5s6 2 6 5M16 5a3 3 0 0 1 0 6M18 15c1.8.5 3 2.4 3 5',
   // OTAs: entrada de actividad.
   ota: 'M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4zM14 7v10',
+  // Kiosko: pantalla de pie.
+  kiosko: 'M7 2h10v12H7zM12 14v6M8 21h8M10 6h4M10 9h4',
   cobro: 'M2 6h20v12H2zM2 10h20M6 15h4',
   // Contrato: hoja con firma.
   contrato: 'M6 2h9l5 5v15H6zM14 2v6h6M9 17c1-2 2-2 3 0s2 2 3 0',
@@ -23,7 +27,34 @@ const PATHS: Record<string, string> = {
   persigue: 'M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5',
 };
 
+/**
+ * Nodos que se cuentan con las marcas de terceros que agrupan, no con un
+ * dibujo: las OTAs y los asistentes de IA. Los ficheros están en
+ * `public/logos/canales`.
+ */
+const LOGOS: Record<string, { src: string; alt: string }[]> = {
+  ota: [
+    { src: '/logos/canales/getyourguide.png', alt: 'GetYourGuide' },
+    { src: '/logos/canales/viator.png', alt: 'Viator' },
+  ],
+  ia: [
+    { src: '/logos/canales/chatgpt.svg', alt: 'ChatGPT' },
+    { src: '/logos/canales/claude.svg', alt: 'Claude' },
+  ],
+};
+
 export function FlowIcon({ id, size = 24 }: { id: string; size?: number }) {
+  const logos = LOGOS[id];
+  if (logos) {
+    const s = Math.round(size * 0.86);
+    return (
+      <span className="flow-node-icon" style={{ display: 'inline-flex', alignItems: 'center', gap: 7, height: size }}>
+        {logos.map((l) => (
+          <Image key={l.src} src={l.src} alt={l.alt} title={l.alt} width={s} height={s} unoptimized style={{ width: s, height: s, objectFit: 'contain', borderRadius: 6 }} />
+        ))}
+      </span>
+    );
+  }
   const d = PATHS[id];
   if (!d) return null;
   return (

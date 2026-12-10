@@ -978,7 +978,7 @@ section[id] { scroll-margin-top: 72px; }
 .tour-matrix-head,
 .tour-matrix-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) repeat(4, 118px);
+  grid-template-columns: minmax(0, 1fr) repeat(var(--matrix-cols, 4), 118px);
   gap: 12px;
   align-items: center;
 }
@@ -1036,7 +1036,7 @@ section[id] { scroll-margin-top: 72px; }
   .tour-matrix-head { display: none; }
   .tour-matrix-row { grid-template-columns: 1fr; gap: 10px; }
   .tour-matrix-row > div { grid-column: 1 / -1; }
-  .tour-matrix-row { grid-template-columns: repeat(4, 1fr); }
+  .tour-matrix-row { grid-template-columns: repeat(var(--matrix-cols, 4), 1fr); }
   .tour-matrix-cell { height: auto; padding: 8px 4px; gap: 2px; font-size: 15px; }
   .tour-matrix-col { display: block; font-size: 9.5px; letter-spacing: .04em; text-transform: uppercase; }
 
@@ -1134,16 +1134,17 @@ section[id] { scroll-margin-top: 72px; }
   display: block;
 }
 .tour-story-graph {
+  /* (la transición de `top` es la bajada de la entrada) */
   /* El grafo va en vertical y es casi tan alto como ancho: el ancho lo manda
-     el alto que queda bajo el titular de la entrada. */
-  --story-w: min(1180px, 100% - 2 * var(--gutter), (100svh - 260px) * var(--graph-ar, 2.8));
+     el alto de la pantalla. Mide lo mismo en la entrada que en los pasos. */
+  --story-w: min(1180px, 100% - 2 * var(--gutter), (100svh - 96px) * var(--graph-ar, 2.8));
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
   left: 50%;
   width: var(--story-w);
   margin-left: calc(-1 * var(--story-w) / 2);
-  transition: left .7s cubic-bezier(.2,.7,.2,1), width .7s cubic-bezier(.2,.7,.2,1), margin-left .7s cubic-bezier(.2,.7,.2,1);
+  transition: left .7s cubic-bezier(.2,.7,.2,1), width .7s cubic-bezier(.2,.7,.2,1), margin-left .7s cubic-bezier(.2,.7,.2,1), top .7s cubic-bezier(.2,.7,.2,1);
 }
 /* Texto a la derecha: el grafo se encoge y se pega a la izquierda. */
 .tour-story-panel[data-side='right'] .tour-story-graph {
@@ -1186,13 +1187,11 @@ section[id] { scroll-margin-top: 72px; }
 }
 .tour-story-intro .lede { margin-inline: auto; }
 .tour-story-intro[data-on] { opacity: 1; transform: none; transition-delay: .2s; }
-/* Con titular encima, el grafo baja un poco del centro. */
-.tour-story-panel[data-side='none'] .tour-story-graph { top: calc(50% + 115px); }
-/* Cierre: sin titular ni texto, el grafo entero ocupa el centro. */
-.tour-story-panel[data-outro] .tour-story-graph {
-  --story-w: min(1180px, 100% - 2 * var(--gutter), (100svh - 96px) * var(--graph-ar, 2.8));
-  top: 50%;
-}
+/* Con titular encima, el grafo baja sin encogerse: en la entrada solo se ven
+   los canales, arriba del lienzo, y lo que queda por debajo aún está vacío. */
+.tour-story-panel[data-side='none'] .tour-story-graph { top: calc(50% + 135px); }
+/* Pasos y cierre: sin titular, el grafo entero ocupa el centro. */
+.tour-story-panel[data-outro] .tour-story-graph { top: 50%; }
 
 /* El lienzo a tamaño natural, escalado a la caja. Solo en escritorio: en
    móvil el grafo se apila en bandas y no tiene proporción fija. */
@@ -1421,7 +1420,12 @@ section[id] { scroll-margin-top: 72px; }
 .tour-fig-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
 
 .tour-fig-aside { display: flex; flex-direction: column; gap: 12px; }
-.tour-fig-tile { flex: 1; background: var(--accent-bg); border-radius: 12px; padding: 16px 18px; }
+.tour-fig-tile { flex: 1; background: var(--accent-bg); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; justify-content: center; }
+/* Un tile solo junto a una figura: es el dato de contexto, grande y centrado. */
+.tour-fig-aside[data-solo] .tour-fig-tile { padding: 28px 30px; }
+.tour-fig-aside[data-solo] .tour-fig-tile > :first-child { font-size: clamp(34px, 3.4vw, 52px) !important; }
+.tour-fig-aside[data-solo] .tour-fig-tile > :nth-child(2) { font-size: 17px !important; margin-top: 10px !important; }
+.tour-fig-aside[data-solo] .tour-fig-tile > :nth-child(3) { font-size: 14.5px !important; margin-top: 4px !important; }
 
 /* Caso de cliente: quién es a la izquierda (logo, perfil, foto), sus cifras a la derecha. */
 /* Las dos columnas se centran entre sí y la foto se recorta apaisada, para que

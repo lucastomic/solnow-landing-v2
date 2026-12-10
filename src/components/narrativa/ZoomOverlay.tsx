@@ -14,6 +14,13 @@ export interface ZoomArea {
   bullets: string[];
   /** Foto real del sistema en uso; va antes que el mock cuando existe. */
   photo?: { src: string; alt: string; w: number; h: number };
+  /**
+   * Fotos de una ficha propia de un nodo (el kiosko): van lado a lado, cada
+   * una con el ancho que le pide su proporción, para que midan lo mismo de alto.
+   */
+  photos?: { src: string; alt: string; w: number; h: number }[];
+  /** Ficha sin captura de producto: el nodo no es un área con mock propio. */
+  noMock?: boolean;
 }
 
 /**
@@ -117,10 +124,27 @@ export function ZoomOverlay({
                 style={{ width: '100%', height: 'auto', display: 'block', borderRadius: 16, border: '1px solid var(--line-soft)' }}
               />
             )}
-            <div className="tour-shot" style={{ borderRadius: 16, border: '1px solid var(--line-soft)' }}>
-              <AreaMock areaKey={areaKey} />
-            </div>
-            {hasSecondaryMock(areaKey) && (
+            {area.photos && (
+              <div style={{ display: 'grid', gridTemplateColumns: area.photos.map((p) => `${(p.w / p.h).toFixed(3)}fr`).join(' '), gap: 12 }}>
+                {area.photos.map((p) => (
+                  <Image
+                    key={p.src}
+                    src={p.src}
+                    alt={p.alt}
+                    width={p.w}
+                    height={p.h}
+                    sizes="(max-width: 900px) 70vw, 40vw"
+                    style={{ width: '100%', height: 'auto', display: 'block', borderRadius: 16, border: '1px solid var(--line-soft)' }}
+                  />
+                ))}
+              </div>
+            )}
+            {!area.noMock && (
+              <div className="tour-shot" style={{ borderRadius: 16, border: '1px solid var(--line-soft)' }}>
+                <AreaMock areaKey={areaKey} />
+              </div>
+            )}
+            {!area.noMock && hasSecondaryMock(areaKey) && (
               <div className="tour-shot" style={{ borderRadius: 16, border: '1px solid var(--line-soft)' }}>
                 <AreaMockSecondary areaKey={areaKey} />
               </div>

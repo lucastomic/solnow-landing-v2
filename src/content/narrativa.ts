@@ -6,9 +6,10 @@ import { PLANS, RATES, SEASON_DISCOUNT } from '@/lib/pricingCalc';
  * oír (Kazanjy): problema → quién → coste → cómo se resuelve hoy → qué cambió →
  * cómo funciona → prueba → precio. La lee el tour de `/es/narrativa`.
  *
- * Fuente: la nota «Narrativa (orden Kazanjy)» del vault de Obsidian. Se copia
- * fiel; si una cifra cambia, cambia primero allí. Las de precio no se escriben:
- * salen de `PLANS`, para que el deck no pueda desfasarse de la web.
+ * Fuente: la nota «Narrativa (orden Kazanjy)» del vault de Obsidian (versión
+ * vigente desde el 10-dic-2026). Se copia fiel; si una cifra cambia, cambia
+ * primero allí. Las de precio no se escriben: la cuota sale de `PLANS` y los
+ * porcentajes por canal de `RATES`, para que el deck no se desfase de la web.
  *
  * Es un deck, y un deck nunca está terminado: cada capítulo es una lista de
  * diapositivas hechas con tres plantillas (título, resumen, feature). Añadir
@@ -131,7 +132,19 @@ export interface SlideFigure {
   sub?: string;
   figures: Figure[];
   aside?: OverviewItem[];
+  /** Los tiles van antes que las figuras: el dato de contexto se lee primero. */
+  asideFirst?: boolean;
   note?: string;
+}
+
+/** Ficha propia de un nodo del grafo (misma forma que `ZoomArea` en `ZoomOverlay`). */
+export interface ZoomAreaCard {
+  eyebrow: string;
+  title: string;
+  lede: string;
+  bullets: string[];
+  photos?: SlideImage[];
+  noMock?: boolean;
 }
 
 /** Un paso del relato sobre el grafo: qué nodos enciende y por qué lado entra. */
@@ -153,15 +166,53 @@ export const STORY_LOOP = {
   loopLabel: 'Bucle de recuperación',
   loopPosition: 'above' as const,
   loop: { id: 'persigue', label: 'Persigue', sub: 'recupera lo que se enfría', area: 'persigue' as ProductKey },
-  /** Canal que el tour añade a los del hub: las OTAs, aparte de hoteles y agencias. */
-  extraChannels: [{ id: 'ota', label: 'GetYourGuide y Viator', sub: 'OTAs', area: 'colaboradores' as ProductKey }],
+  /**
+   * Canales que el tour añade a los del hub: el kiosko (en la base y en
+   * hoteles), las OTAs y los asistentes de IA, que reservan por la web. Los dos
+   * últimos se pintan con los logos de sus marcas (`flowIcons.tsx`).
+   */
+  extraChannels: [
+    { id: 'kiosko', label: 'Kiosko', sub: 'autoservicio · base y hoteles', area: 'tpv' as ProductKey },
+    { id: 'ota', label: 'OTAs', sub: 'GetYourGuide, Viator y otras', area: 'colaboradores' as ProductKey },
+    { id: 'ia', label: 'Asistentes IA', sub: 'ChatGPT, Claude y otros', area: 'motor' as ProductKey },
+  ],
+  /** Orden de los canales en la fila: los que no pide nadie de tu equipo, primero. */
+  channelOrder: ['wa', 'web', 'ia', 'kiosko', 'most', 'colab', 'ota'],
+  /**
+   * Fichas propias de un nodo, para el zoom: mandan sobre la de su área. El
+   * kiosko no es el mostrador, y un asistente de IA no es el motor web aunque
+   * reserve por él.
+   */
+  nodeCards: {
+    kiosko: {
+      eyebrow: 'Kiosko',
+      title: 'Un punto de venta tuyo, sin poner a nadie allí',
+      lede: 'El cliente elige, paga y firma en la pantalla, y tu equipo entrega la moto.',
+      bullets: [
+        '**En la base quita cola.**',
+        '**En un hotel con el que tú tengas acuerdo,** es un punto de venta tuyo sin poner a nadie allí.',
+        'Vende del mismo calendario que el resto de canales, y la reserva termina igual: QR, embarque con un escaneo y libro de registro.',
+      ],
+      photos: [
+        { src: '/assets/kiosko-base.jpg', alt: 'Un kiosko de autoservicio junto a la puerta de una base de alquiler de motos de agua', w: 1344, h: 768 },
+        { src: '/assets/kiosko-hotel.jpg', alt: 'Un kiosko de autoservicio de actividades acuáticas en una zona de paso, lejos de la base', w: 768, h: 1365 },
+      ],
+      noMock: true,
+    },
+    ia: {
+      eyebrow: 'Asistentes de IA',
+      title: 'Si un asistente encuentra tu web, puede reservar él mismo',
+      lede: 'ChatGPT, Claude y los que vengan: quien pregunta a un asistente por una actividad puede acabar con la reserva hecha, por el mismo proceso que en la web.',
+      bullets: ['Nadie de tu equipo tiene que contestar.', 'Vende del mismo calendario y con el mismo contrato que el resto de canales.'],
+    },
+  } as Record<string, ZoomAreaCard>,
   /**
    * El tour reordena las salidas del hub: la monitorización entra en la
    * cadena operativa y el reporting pasa a ser el dato que lo recoge todo,
    * del que sale Persigue.
    */
   toChain: ['mon'],
-  asData: { id: 'rep', sub: 'el dato de todo: canales, cobros, flota y caja' },
+  asData: { id: 'rep', sub: 'lo ves todo sin estar: canales, cobros, flota y caja' },
   dataLabel: 'El dato',
   /** Persigue vuelve a WhatsApp y a la web (los checkouts abandonados). */
   loopTo: ['wa', 'web'],
@@ -182,16 +233,21 @@ export interface SlideLogos {
 
 export interface SlidePrice {
   kind: 'price';
-  title: string;
-  /** El fijo, en anual (lo que se factura a casi todos) y, en pequeño, al mes. */
+  /** Opcional: sin él, la tabla de condiciones se explica sola. */
+  title?: string;
+  /** El fijo, en temporada (lo que se factura a casi todos) y, en pequeño, al mes. */
   fixed: { first: string; extra: string; monthly: string };
-  /** La tarifa por canal: 0 %, 1 % (lo pagas tú) y 3 % (gastos de gestión que paga tu cliente). */
   rows: { k: string; h: string; p: string }[];
+  /**
+   * El agente, en una franja aparte debajo de las dos tarjetas. Como tercera
+   * fila del variable se leía como una comisión más sumada a la online; es un
+   * vendedor que ya viene incluido y solo cobra lo que él mismo cobra.
+   */
   note: string;
   /** Despegue, en una línea discreta: casi nadie va ahí, pero existe. */
   alt: string;
-  /** Botón que abre la calculadora de precio en un modal. */
-  calculator: string;
+  /** Botón que abre la calculadora de precio en un modal; sin él, no se pinta. */
+  calculator?: string;
 }
 
 /**
@@ -260,6 +316,7 @@ export interface NarrativaUI {
     hoursPerDayH: string;
     hoursPerSeason: string;
     hires: string;
+    hiresOne: string;
     hiresH: string;
     hiresP: string;
     slowH: string;
@@ -304,13 +361,13 @@ export interface NarrativaUI {
 export const UI_ES: NarrativaUI = {
   meta: { title: 'La narrativa de SolNow', description: 'La narrativa comercial de SolNow, en el orden en que el operador la tiene que oír.' },
   cover: {
-    title: 'El primer sistema operativo para empresas de actividades acuáticas.',
-    em: 'sistema operativo',
-    lede: 'Atender y capturar más reservas con menos personal, en todos los canales: mostrador, web, WhatsApp, OTAs y colaboradores.',
+    title: 'De interesado a reserva lista para embarcar, con el mínimo trabajo humano.',
+    em: 'reserva lista para embarcar',
+    lede: 'Ayudamos a las empresas de actividades acuáticas con alto volumen a convertir interesados en reservas, en todos sus canales.',
   },
   rail: { chapters: 'Capítulos', appendix: 'Apéndice' },
   logos: { inProduction: 'En producción' },
-  price: { eyebrow: 'Cuota por base · Escalar', variable: 'Tarifa por canal, igual en los dos planes', allIncluded: 'Sin mínimo, sin cuota por kiosko, sin cobro por conversación, sin tramos por volumen.' },
+  price: { eyebrow: 'Cuota por base · Escalar', variable: 'Un porcentaje solo sobre lo que vende SolNow', allIncluded: 'Sin mínimos.' },
   zoom: { close: 'Cerrar', hint: 'Esc para volver al grafo', nodeAria: 'ver en detalle' },
   presenter: {
     title: 'Modo presentador',
@@ -340,20 +397,21 @@ export const UI_ES: NarrativaUI = {
     hours: 'Horas',
     conversations: 'Conversaciones',
     hoursPerDay: 'h al día',
-    hoursPerDayH: 'de papel y cola',
+    hoursPerDayH: 'de trabajo a mano',
     hoursPerSeason: 'h en la temporada, a {min} min por reserva.',
-    hires: 'en {n} puestos de temporada',
-    hiresH: 'Sueldo, Seguridad Social, formarlos y despedirlos.',
-    hiresP: '',
+    hires: 'jornadas',
+    hiresOne: 'jornada',
+    hiresH: 'de tu equipo, cada día',
+    hiresP: 'Tiempo que no se dedica al cliente.',
     slowH: 'esperan más de una hora',
-    slowP: 'Y de noche nadie contesta.',
+    slowP: 'Y de noche nadie contesta. El que responde primero se lleva la reserva.',
     perDay: 'al día',
     perMonth: 'al mes',
-    coolH: 'se enfrían sin seguimiento',
-    coolP: 'Perseguirlas recupera {range}.',
+    coolH: 'se quedan a medias',
+    coolP: 'Perseguirlas recuperaría {range}.',
     lostH: 'al mes que nadie persigue',
     lostP: '{range} en la temporada.',
-    totalP: 'por temporada, entre gente y reservas que se escapan. Sin contar lo que no se mide.',
+    totalP: 'de trabajo a mano en la temporada, y {range} en reservas que nadie persigue.',
     hint: 'Estimación con las unidades de la narrativa · Esc para volver',
   },
   pricing: {
@@ -400,7 +458,7 @@ export const CHAPTERS: Chapter[] = [
     slides: [
       {
         kind: 'title',
-        title: 'Atender una reserva cuesta demasiado trabajo humano.',
+        title: 'Cada reserva pide demasiado trabajo humano.',
         em: 'demasiado trabajo humano',
         image: {
           src: '/assets/mostrador-papel.jpg',
@@ -411,38 +469,33 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         kind: 'feature',
-        title: 'Entre por donde entre, la misma cadena',
-        bullets: ['Mostrador, WhatsApp, web, agencia u OTA: seis pasos y una persona en cada uno.'],
+        title: 'Entre por donde entre, los mismos trámites',
+        bullets: ['Hay que contestar, cotizar, tomar los datos, firmar el contrato y cobrar. **Son minutos de una persona por reserva.**'],
         media: { type: 'illustration', name: 'channels' },
         mediaFirst: true,
       },
       {
         kind: 'feature',
         n: 1,
-        of: 3,
-        title: 'Se paga en horas del equipo',
-        level: 2,
-        bullets: ['Gente contratada para atender, cobrar y embarcar, que se pasa el día en papeles y mensajes.'],
+        of: 2,
+        title: 'A decenas de reservas al día, eso se come al equipo',
+        bullets: [
+          'Pasa la jornada en trámites en vez de en lo que solo puede hacer una persona: **recibir al cliente, explicarle la moto y sacar barcos al agua.**',
+        ],
         media: { type: 'illustration', name: 'hours' },
       },
       {
         kind: 'feature',
         n: 2,
-        of: 3,
-        title: 'Se paga en reservas que se pierden',
-        level: 2,
-        bullets: ['Las que nadie contesta a tiempo y las conversaciones que se enfrían sin que nadie las persiga.'],
+        of: 2,
+        title: 'Y el equipo se convierte en el cuello de botella',
+        bullets: [
+          '**Los interesados que no llega a atender no reservan.**',
+          'Hay cola en el mostrador y el WhatsApp se queda sin contestar de noche.',
+          'Un punto de venta fuera de la base te pediría otra persona.',
+        ],
         media: { type: 'illustration', name: 'lost' },
         mediaFirst: true,
-      },
-      {
-        kind: 'feature',
-        n: 3,
-        of: 3,
-        title: 'Se paga en no saber qué pasa',
-        level: 2,
-        bullets: ['Cuántos escribieron, cuántos pagaron, qué hay en caja, qué pasa en la otra base: se reconstruye a mano, tarde, o no se sabe.'],
-        media: { type: 'illustration', name: 'unknown' },
       },
     ],
   },
@@ -456,7 +509,7 @@ export const CHAPTERS: Chapter[] = [
         kind: 'title',
         title: 'Qué cuesta no resolverlo.',
         em: 'no resolverlo',
-        lede: 'Medido en nuestros clientes antes de automatizar, en unidades que escalan a cualquier operador.',
+        lede: 'Medido en nuestros clientes antes de automatizar.',
       },
       {
         kind: 'chains',
@@ -465,24 +518,26 @@ export const CHAPTERS: Chapter[] = [
           {
             label: 'Horas',
             nodes: [
-              { k: '8 h', h: 'cada 100 reservas', p: 'Contestar, datos, contrato, cobro y embarque: 5 minutos por reserva.' },
-              { k: '8.000-11.000 €', h: 'cada puesto de temporada', p: 'Sueldo, Seguridad Social, formarlo y despedirlo. Y el año que viene, otra vez.' },
+              { k: '8 h', h: 'cada 100 reservas', p: 'De trabajo a mano: 5 minutos por reserva.' },
+              {
+                k: '½-1 jornada',
+                h: 'de tu equipo, cada día',
+                p: 'A decenas de reservas al día, tiempo que no se dedica al cliente.',
+              },
             ],
           },
           {
-            label: 'Reservas',
+            label: 'Interesados que no reservan',
             nodes: [
-              { k: '1 de cada 10', h: 'espera más de una hora', p: 'Y de noche nadie contesta.' },
-              { k: '53 de cada 100', h: 'conversaciones se enfrían', p: 'Sin seguimiento, nadie las persigue.' },
-              { k: '600-1.600 €', h: 'cada 100 conversaciones', p: 'Perseguirlas recupera 4-7 reservas.' },
+              { k: '1 de cada 10', h: 'espera más de una hora', p: 'Y de noche nadie contesta. Aquí el que responde primero se lleva la reserva.' },
+              { k: '53 de cada 100', h: 'conversaciones de WhatsApp se quedan a medias', p: 'Y nadie las persigue.' },
+              { k: '600-1.600 €', h: 'cada 100 conversaciones', p: 'Perseguirlas recuperaría 4-7 reservas. Proyección sobre agosto en Banana.' },
             ],
           },
           {
-            label: 'Lo que no se sabe',
+            label: 'Fuera de la base',
             nodes: [
-              { k: '?', h: 'qué hay en caja', p: 'El cierre se reconstruye a mano.', unknown: true },
-              { k: '?', h: 'cuántos de los que escriben pagan', p: 'Nadie lo sabe.', unknown: true },
-              { k: '?', h: 'qué pasa en la otra base', p: 'El dueño se entera cuando algo se rompe.', unknown: true },
+              { k: '1 persona', h: 'todo el día, en cada punto de venta fuera de la base', p: 'Por eso casi nadie los abre.' },
             ],
           },
         ],
@@ -497,43 +552,43 @@ export const CHAPTERS: Chapter[] = [
     slides: [
       {
         kind: 'title',
-        title: 'Todo lo que hay resuelve una parte del ciclo.',
-        em: 'una parte',
+        title: 'Todo lo que hay pone más gente, o resuelve la web y nada más.',
+        em: 'la web y nada más',
       },
       {
         kind: 'overview',
         title: 'Cinco maneras de resolverlo hoy, y por qué no alcanzan',
+        sub: 'Dónde le quita trabajo a tu equipo cada una.',
         layout: 'matrix',
-        columns: ['Mostrador', 'WhatsApp', 'Contrato legal', 'Operación en vivo'],
+        columns: ['Web', 'Caseta', 'WhatsApp'],
         items: [
           {
             h: 'A mano',
-            p: 'Calendario, pizarra, Excel, papel y el móvil del dueño. Aguanta hasta unas 30 reservas al día; a partir de ahí se pierden reservas y el dueño no descansa.',
-            covers: [false, false, false, false],
+            p: 'Calendario, pizarra, Excel, papel y el móvil del dueño. Es como funciona la mayoría. Aguanta hasta unas 30 reservas al día.',
+            covers: [false, false, false],
           },
           {
             h: 'Más gente',
-            p: 'Absorbe el pico, pero son meses de sueldo, formar cada año, y sigue sin cubrir la noche ni el fin de semana.',
-            covers: [true, false, false, false],
+            p: 'Absorbe el pico, pero hay que formarla cada año y sigue sin cubrir la noche ni el fin de semana.',
+            covers: [false, false, false],
           },
           {
             h: 'Un motor de reservas',
-            p: 'TuriTop, FareHarbor, Bookeo, WooCommerce hacen bien el online, pero están hechos para tours y museos: no saben qué es una moto, un contrato con menores ni un libro de registro. Y el online es la puerta pequeña: en un operador de mostrador el 80-90 % de la facturación entra en la base, y ahí el motor no existe, no cierra el contrato del sector ni opera el día.',
-            covers: [false, false, false, false],
+            p: 'TuriTop, FareHarbor, Bookeo, WooCommerce hacen bien la web y conectan las OTAs. Pero están hechos para tours y museos: no saben qué es una moto, un contrato con menores ni un libro de registro, así que en la caseta no le quitan trabajo a nadie. Y la web es la puerta pequeña: en Banana, el motor vio el **11 %** de lo facturado en agosto. Además, si un asistente como ChatGPT encuentra tu web, no puede reservar.',
+            covers: [true, false, false],
           },
           {
             h: 'Un bot de WhatsApp',
-            p: 'Contesta pero no cierra: manda a la web a buscar fecha, no sabe qué hay libre, no registra al que quiere pagar en la base, y nadie sabe cuántos de los que escriben pagan.',
-            covers: [false, true, false, false],
+            p: 'Contesta pero no cierra: manda a la web, no sabe qué hay libre y no registra al que quiere pagar en la base.',
+            covers: [false, false, false],
           },
           {
             h: 'Hacerlo uno mismo',
-            p: 'Vale para una pieza. El ciclo entero —pagos, contratos legales, multi-base, operación, colaboradores— son años y mantenimiento permanente.',
-            covers: [false, false, false, false],
+            p: 'Vale para una pieza. Llevar un canal entero hasta el final son años de desarrollo.',
+            covers: [false, false, false],
           },
         ],
-        note:
-          'Ninguna cubre mostrador, WhatsApp, contrato legal y operación en vivo en el mismo sistema, y por eso ninguna devuelve las tres cosas: **las horas, las reservas que se escapan y una foto entera del negocio**.',
+        note: 'Ninguna reduce el trabajo que pide cada reserva **en la caseta ni en el WhatsApp**.',
       },
     ],
   },
@@ -543,30 +598,27 @@ export const CHAPTERS: Chapter[] = [
     slides: [
       {
         kind: 'title',
-        title: 'Tres cosas han cambiado, y las tres recientes.',
-        em: 'las tres recientes',
+        title: 'Han cambiado dos cosas, y las dos son recientes.',
+        em: 'las dos son recientes',
+        lede: 'Hasta hace poco, lo único que el software resolvía era la reserva por la web.',
       },
       {
         kind: 'overview',
-        title: 'Lo que hoy se puede y hace tres años no',
+        title: 'Lo que hoy se puede y hasta hace poco no',
         layout: 'timeline',
         items: [
           {
             k: 'Cambio 1',
-            h: 'El cliente ya hace el trámite en su móvil',
-            p: 'Firmar, pagar e identificarse en el teléfono es normal para todo el mundo. Por eso el contrato, el libro de registro y el cobro pueden salir de la cola del mostrador: **los hace el cliente, no el empleado**.',
+            h: 'El cliente ya hace el trámite él solo',
+            p: 'Firmar, pagar e identificarse en el móvil o en una pantalla es normal para todo el mundo: lo hace en el banco, en el aeropuerto y en la hamburguesería. Por eso el contrato, el libro de registro y el cobro pueden salir de la cola del mostrador, y por eso **un kiosko puede vender sin un vendedor al lado**.',
           },
           {
             k: 'Cambio 2',
             h: 'Una IA ya vende de verdad',
-            p: 'No sigue un árbol de flujos: mantiene una conversación, cotiza, mira disponibilidad y deja al cliente pagando. Por primera vez se puede atender el WhatsApp **a las 3 de la mañana sin una persona**.',
-          },
-          {
-            k: 'Cambio 3',
-            h: 'Por fin hay software hecho para este sector',
-            p: 'Hasta ahora nadie lo había construido: era demasiado pequeño para justificarlo, y lo que hay son herramientas genéricas de tours adaptadas a medias. **SolNow es el único sistema hecho de arriba abajo para actividades acuáticas**, y por eso existe ahora.',
+            p: 'No sigue un árbol de flujos: mantiene una conversación, cotiza, mira disponibilidad y deja al cliente pagando. Por primera vez se puede atender el WhatsApp **a las 3 de la mañana**.',
           },
         ],
+        note: 'Con esas dos piezas, la caseta y el WhatsApp pueden funcionar **como hasta ahora solo funcionaba la web**.',
       },
     ],
   },
@@ -576,43 +628,46 @@ export const CHAPTERS: Chapter[] = [
     slides: [
       {
         kind: 'title',
-        title: 'Un motor de reservas es una tienda online. SolNow es el sistema operativo del negocio.',
-        em: 'el sistema operativo del negocio',
-        lede: 'Por él pasa la caja, el contrato, el embarque y el WhatsApp, entre por donde entre el dinero. Un solo argumento, en cuatro pasos.',
+        title: 'El mismo proceso en todos los canales: elegir, dar los datos, pagar y firmar.',
+        em: 'El mismo proceso',
+        lede: 'SolNow lleva a cada interesado hasta una reserva lista para embarcar. El proceso es el mismo en todos los canales; lo que cambia es quién lo hace.',
       },
       {
         kind: 'story',
         level: 0,
         intro: {
-          title: 'Todo pasa por el mismo sistema',
-          sub: 'Canales → cadena de venta → dato. Un solo argumento, en cuatro pasos.',
+          title: 'Un mismo proceso, en todos los canales',
+          sub: 'Elegir, dar los datos, pagar y firmar. Lo que cambia es quién lo hace.',
         },
         steps: [
           {
-            title: 'Todos los canales, un solo inventario',
+            title: 'En cada canal lo hace quien toca',
             bullets: [
-              'Mostrador, web, WhatsApp, OTAs y colaboradores venden **del mismo calendario**.',
-              'Una reserva de GetYourGuide o de un hotel recibe **el mismo contrato y el mismo QR** que una del mostrador.',
-              'Ningún canal vende lo que otro ya vendió.',
+              '**En WhatsApp lo lleva un vendedor de IA.** Contesta en segundos a cualquier hora, cotiza, confirma la disponibilidad en el chat y manda un enlace para pagar y firmar. Tu equipo entra solo cuando hace falta.',
+              '**En la web lo hace el cliente,** de día y de noche.',
+              '**Si un asistente como ChatGPT o Claude encuentra tu web, puede reservar él mismo.** Nadie de tu equipo tiene que contestar.',
+              '**En el kiosko lo hace el cliente.** En la base quita cola. En un hotel con el que tú tengas acuerdo, es un punto de venta tuyo sin poner a nadie allí.',
+              '**En el mostrador lo hace tu empleado, en segundos.** Carga la venta y el cliente mete sus datos y firma en su móvil.',
+              '**Hoteles y agencias** ven qué hay libre y cargan la reserva ellos mismos. Las de **las OTAs** (GetYourGuide, Viator) entran con el mismo contrato que las demás.',
             ],
-            nodes: ['wa', 'web', 'most', 'colab', 'ota'],
+            nodes: ['wa', 'web', 'ia', 'kiosko', 'most', 'colab', 'ota'],
           },
           {
-            title: 'Cada canal hasta el final, con las piezas de este sector',
+            title: 'Todas terminan igual',
             bullets: [
-              'No solo la reserva: **el contrato legal del alquiler, el libro de registro, el manifiesto**, el cobro en base (TPV y kiosk), la pizarra en vivo, el QR de embarque y la flota en tiempo real, con varias bases.',
-              'El cliente mete sus datos, **firma y paga él mismo**, sea por donde sea que entre.',
+              'El cliente llega con su QR, **embarca con un escaneo** y el libro de registro se rellena solo.',
+              'En este sector reservar nunca fue corto: hay contrato legal, datos obligatorios, menores y libro de registro. **SolNow lleva todo eso dentro del proceso**, y todos los canales venden del mismo calendario.',
+              'Por eso queda muy poco que terminar a mano después, y ningún canal pisa a otro.',
             ],
-            nodes: ['cobro', 'contrato', 'qr', 'mon'],
+            nodes: ['cobro', 'contrato', 'qr'],
           },
           {
-            title: 'Por eso tenemos el dato completo del negocio',
+            title: 'Y lo ves todo sin estar',
             bullets: [
-              'Quién escribió, quién pagó, qué hay en caja, qué está en el agua: **todo en un mismo reporting**, de todos los canales y todas las bases.',
-              '**Nadie más puede construirlo**: no se puede tener el dato de un flujo que no pasa por tu sistema.',
-              '**Y el dato trabaja**: Persigue sabe quién recibió precio y no pagó, y vuelve a por él por WhatsApp o en la web.',
+              'Como todo pasa por el mismo sistema: **cuántos escribieron, cuántos pagaron, qué hay en caja en cada base y qué está en el agua.**',
+              'Y el vendedor de IA **persigue las conversaciones que se enfrían**.',
             ],
-            nodes: ['rep', 'persigue'],
+            nodes: ['rep', 'mon', 'persigue'],
           },
         ],
       },
@@ -621,7 +676,7 @@ export const CHAPTERS: Chapter[] = [
         title: 'Y lo instalamos nosotros',
         level: 2,
         layout: 'grid',
-        intro: 'Flota, configuración y formación del equipo en dos semanas, para que no tengas que montarlo tú.',
+        intro: 'Flota, configuración y formación del equipo en dos semanas.',
         items: [
           { k: '01', h: 'Flota' },
           { k: '02', h: 'Configuración' },
@@ -635,17 +690,19 @@ export const CHAPTERS: Chapter[] = [
     id: 'prueba',
     label: 'Cómo sabemos que es mejor',
     slides: [
-      // ── Primero el sistema: cifras que valen para cualquier operador ──
+      // Primero el sistema, en cuatro datos: respuesta, cierre según los turnos
+      // de la IA, reservas que se pagan solas y el persigue. Después, los dos
+      // clientes con nombre y foto.
       {
         kind: 'title',
-        title: 'Está en producción. Esto es lo que hace el sistema, medido en agosto de 2026.',
+        title: 'Está en producción. Cifras de agosto de 2026, el mes más fuerte del año.',
         em: 'en producción',
-        lede: 'El mes más fuerte del año, en operadores reales. Primero lo que vale para cualquiera; después, dos clientes con nombre.',
+        lede: 'Primero lo que hace el sistema; después, dos clientes con nombre.',
       },
       {
         kind: 'figure',
-        title: 'La IA vende sola, y el persigue recupera lo que se enfría',
-        sub: 'Cuanto más sola se la deja, más cierra.',
+        title: 'La IA responde en segundos y cierra sola',
+        sub: 'Cuanto más se la deja sola, más cierra.',
         figures: [
           {
             type: 'compare',
@@ -667,62 +724,55 @@ export const CHAPTERS: Chapter[] = [
             max: 60,
             xLabel: 'turnos que la IA llevó sola',
           },
-          {
-            type: 'pairs',
-            title: 'El persigue: el cliente que calló con el enlace de pago en la mano',
-            beforeLabel: 'Sin seguimiento',
-            afterLabel: 'Con seguimiento',
-            groups: [
-              { label: 'Vuelve a escribir', before: 31, after: 78 },
-              { label: 'Reserva', before: 9, after: 32 },
-            ],
-          },
+        ],
+        aside: [
+          { k: '9 de cada 10', h: 'reservas del agente en Moraira', p: 'Se pagan sin que nadie del equipo escriba una palabra.' },
         ],
       },
       {
         kind: 'figure',
-        title: 'El dueño lo ve todo',
+        title: 'Perseguir funciona',
+        sub: 'El cliente que calló con el enlace de pago en la mano.',
         figures: [
           {
-            type: 'compare',
-            title: 'Facturación de un operador de mostrador que ve cada sistema',
-            a: { k: '11 %', h: 'un motor de reservas: solo el online', value: 11 },
-            b: { k: '100 %', h: 'SolNow: todo lo que entra por la base', value: 100 },
+            type: 'pairs',
+            title: 'Qué hace el cliente, según se le escriba o no',
+            beforeLabel: 'Si no se le escribe',
+            afterLabel: 'Si se le escribe',
+            groups: [
+              { label: 'Vuelve', before: 40, after: 75 },
+              { label: 'Reserva', before: 33, after: 56 },
+            ],
           },
         ],
-        note: 'Cada cifra de este capítulo sale del panel del operador tal cual: quién escribió, quién pagó, qué se cerró de noche, qué canal cancela. **Ninguna se calculó para este documento.**',
+        aside: [{ k: '53 de cada 100', h: 'conversaciones de WhatsApp se quedan a medias', p: 'Sin seguimiento, nadie las persigue.' }],
+        asideFirst: true,
       },
 
-      // ── Después, dos clientes con nombre ──
+      // ── Dos clientes con nombre ──
       {
         kind: 'case',
         name: 'Banana Summer · Grupo Marinajets',
         profile: '8 bases · mucho mostrador · agosto 2026',
         logo: { src: '/casos/marinajets-logo.webp', alt: 'Grupo Marinajets', w: 202, h: 168 },
         photo: { src: '/casos/marinajets-flota.webp', alt: 'La flota de motos de agua de Grupo Marinajets en el pantalán', w: 386, h: 560 },
-        lede: 'Misma temporada, mismo equipo, el doble de volumen.',
+        lede: '≈ 476 horas de trámites que el equipo no hizo en agosto.',
         rows: [
           {
-            label: 'Menos horas',
+            label: 'Horas ahorradas',
             nodes: [
-              { k: '+12.000', h: 'contratos en el móvil del cliente', p: 'En un mes. Ni un papel.' },
-              { k: '+7.500', h: 'pasajeros con un escaneo', p: 'El libro de registro se rellena solo.' },
-              { k: '≈ 450 h', h: 'al mes que no hizo nadie', p: 'Tres personas a jornada completa.' },
-            ],
-          },
-          {
-            label: 'Más reservas',
-            nodes: [
-              { k: '60 %', h: 'de los turnos de venta los atiende la IA', p: 'De noche, el 70 %.' },
-              { k: '6 de cada 10', h: 'reservas del agente se pagan solas', p: 'Sin que nadie del equipo escriba.' },
+              { k: '114 h', h: 'de WhatsApp', p: 'Las contesta la IA.' },
+              { k: '232 h', h: 'de contratos', p: 'El 36 % llega firmado desde casa.' },
+              { k: '130 h', h: 'de embarque', p: 'Un escaneo y el libro de registro se rellena solo.' },
+              { k: '≈ 476 h', h: 'en un mes', p: 'Estimadas por minutos de tarea.' },
             ],
           },
           {
             label: 'El persigue',
             nodes: [
-              { k: '+1.000', h: 'conversaciones se enfrían al mes', p: 'El cliente recibe precio y calla.' },
-              { k: '78 %', h: 'vuelve con un seguimiento', p: 'Frente al 31 % que vuelve solo.' },
-              { k: '10.000-27.000 €', h: 'al mes recuperados', p: 'Reservas que antes no ocurrían.' },
+              { k: '75 %', h: 'vuelve si se le escribe', p: 'Frente al 40 % que vuelve solo.' },
+              { k: '≈ 54', h: 'reservas recuperadas en agosto', p: 'Que sin seguimiento no habrían cerrado.' },
+              { k: '≈ 11.900 €', h: 'recuperados en un mes', p: 'Con el seguimiento hecho a mano; el automático está activo desde septiembre.' },
             ],
           },
         ],
@@ -733,29 +783,18 @@ export const CHAPTERS: Chapter[] = [
         profile: '1 base · web y agente · agosto 2026',
         logo: { src: '/logos/morairaboatsadventures.webp', alt: 'Moraira Boats Adventures', w: 338, h: 192 },
         photo: { src: '/casos/moraira-cueva.webp', alt: 'Una excursión de Moraira Boats entrando en una cueva', w: 510, h: 560 },
-        lede: 'El WhatsApp que vende solo.',
+        lede: 'Un equipo pequeño que vende sin estar.',
         rows: [
           {
-            label: 'Más reservas',
+            label: 'Reservas que entran solas',
             nodes: [
-              { k: '14 s', h: 'tarda en responder', p: 'El 99,9 % de las veces, en menos de un minuto.' },
-              { k: '80 %', h: 'de los turnos de WhatsApp los atiende la IA', p: 'De día y de noche, en el idioma del cliente: el 43 % llega en otro.' },
-              { k: '71 %', h: 'cierra cuando el agente manda el enlace de pago' },
-              { k: '9 de cada 10', h: 'reservas del agente se pagan solas', p: 'Sin que nadie del equipo escriba una línea.' },
+              { k: '9 de cada 10', h: 'reservas del agente se pagan solas', p: 'Sin que nadie del equipo escriba una palabra.' },
+              { k: '80 %', h: 'de los turnos de WhatsApp los atiende la IA', p: 'Responde en 14 segundos.' },
             ],
           },
           {
-            label: 'Chat y web',
-            nodes: [
-              { k: '1 de cada 5', h: 'reservas del chat se remata en el motor web', p: 'El agente da el precio, la web cobra.' },
-            ],
-          },
-          {
-            label: 'El persigue',
-            nodes: [
-              { k: '3 de cada 4', h: 'conversaciones se enfrían', p: 'El cliente pregunta, recibe precio y calla.' },
-              { k: '5.000-13.000 €', h: 'al mes recuperables', p: 'Proyección con el seguimiento automático en un negocio como el suyo.' },
-            ],
+            label: 'Mismo equipo',
+            nodes: [{ k: '×2,7', h: 'conversaciones de venta de junio a agosto', p: 'Sin ampliar el equipo.' }],
           },
         ],
       },
@@ -768,45 +807,56 @@ export const CHAPTERS: Chapter[] = [
     slides: [
       {
         kind: 'title',
-        title: 'Una cuota por base y una tarifa por canal.',
-        em: 'por canal',
+        title: `Una cuota por base y un porcentaje solo sobre lo que vende SolNow: ${pct(RATES.web)} + ${pct(RATES.agent)}.`,
+        em: `${pct(RATES.web)} + ${pct(RATES.agent)}`,
       },
       {
         kind: 'price',
         level: 0,
-        title: 'Cobramos por canal',
         fixed: {
           first: `${eur(PLANS.escalar.season.first)} al año la primera base`,
           extra: `${eur(PLANS.escalar.season.extra)} cada base adicional`,
-          monthly: `O al mes: ${eur(PLANS.escalar.monthly.first)} la primera y ${eur(PLANS.escalar.monthly.extra)} cada adicional. El pago anual ahorra un ${pct(SEASON_DISCOUNT)}.`,
+          monthly: `O al mes: ${eur(PLANS.escalar.monthly.first)} la primera y ${eur(PLANS.escalar.monthly.extra)} cada adicional. En anual sale un ${pct(SEASON_DISCOUNT)} más barata.`,
         },
         rows: [
-          { k: pct(RATES.manual), h: 'de lo que vende tu equipo', p: 'Mostrador, teléfono, WhatsApp de tu equipo, el enlace de pago que envía tu equipo, colaboradores a mano.' },
-          { k: pct(RATES.agent), h: 'agente de IA, kiosko en tu base y OTAs', p: `Lo pagas tú. Si el cliente del agente paga online, se suma el ${pct(RATES.web)} del motor web, que paga él; en efectivo, solo el ${pct(RATES.agent)}.` },
-          { k: pct(RATES.web), h: 'motor web y kioskos con colaborador', p: `Lo paga tu cliente como «gastos de gestión», en línea aparte: ve el total desde el primer precio. Si no lo repercutes, lo asumes tú al mismo ${pct(RATES.web)}.` },
+          {
+            k: pct(RATES.web),
+            h: 'Web y kiosko en hoteles o colaboradores',
+            p: 'Lo paga tu cliente como gastos de gestión, igual que hace FareHarbor con su 6 %.',
+          },
+          {
+            k: pct(RATES.agent),
+            h: 'Agente de IA, kiosko en tu base y OTAs',
+            p: 'Donde SolNow participa en tu venta.',
+          },
+          {
+            k: '0 %',
+            h: 'Todo lo que registras tú',
+            p: 'Mostrador, teléfono, enlaces que envía tu equipo, colaboradores a mano.',
+          },
         ],
-        note: 'El agente de IA va incluido en los dos planes. En noviembre la factura baja sola.',
-        alt: `¿Una sola base y empezando? Despegue: ${eur(PLANS.despegue.season.first)} al año (${eur(PLANS.despegue.monthly.first)} al mes), con los canales digitales: web, agente de IA y OTAs. El mismo porcentaje por canal.`,
+        note: 'En invierno la factura baja sola.',
         calculator: 'Calcula tu cuota',
+        alt: `Los dos planes llevan el mismo núcleo y los mismos porcentajes. Despegue: ${eur(PLANS.despegue.season.first)} al año (${eur(PLANS.despegue.monthly.first)} al mes), una base. Escalar abre todos los canales: kiosko, TPV, colaboradores y OTAs.`,
       },
     ],
   },
 ];
 
 /**
- * La frase. Ya no se pinta como cierre del tour (el usuario la quitó el
+ * La frase. No se pinta como cierre del tour (el usuario la quitó el
  * 2026-09-27); queda aquí por si vuelve a hacer falta en la versión enviable.
  */
 export const CLOSING = {
   id: 'frase',
   label: 'La frase',
   quote:
-    'En este negocio, el que responde primero se lleva la reserva. SolNow responde en 9 segundos, a las 3 de la mañana también, confirma disponibilidad y deja al cliente pagando y firmando desde el chat. Y en el mostrador, el cliente queda contratado en segundos sin frenar la cola. La misma temporada con el mismo equipo y el doble de volumen, o con tres personas menos.',
+    'Cada reserva pide demasiado trabajo humano, y a decenas al día eso convierte a tu equipo en el cuello de botella. SolNow lleva a cada interesado hasta una reserva lista para embarcar por el mismo proceso (elegir, dar los datos, pagar y firmar) en el WhatsApp, el mostrador, un kiosko o la web, con el mínimo trabajo de tu equipo. Tu gente deja los trámites y se dedica al cliente. En Banana, en agosto, fueron 476 horas.',
 };
 
 /**
  * Apéndice: lo que se pregunta dos veces (comparativas con un motor concreto,
- * objeciones). Fuera del índice lateral; hoy vacío.
+ * objeciones). Fuera del índice lateral.
  */
 export const APPENDIX: Chapter[] = [
   {
@@ -821,17 +871,17 @@ export const APPENDIX: Chapter[] = [
           {
             k: '«Mi equipo ya contesta rápido»',
             h: 'De media tarda 1 h 50',
-            p: 'Porque 1 de cada 10 clientes espera más de una hora y de noche nadie contesta. La IA tarda 9 segundos siempre.',
+            p: 'Porque 1 de cada 10 clientes espera más de una hora y de noche nadie contesta. La IA responde en 9 segundos de mediana, de día y de noche.',
           },
           {
             k: '«¿Vende peor que una persona?»',
             h: 'Los datos dicen lo contrario',
-            p: 'Cuantos más turnos lleva la IA sola, más cierra la conversación: del 27 % al 54 %. Y los días en que el equipo la interrumpe más no cierran más.',
+            p: 'Cuanto más se la deja sola, más cierra: 27 % si una persona entra al primer mensaje, 54 % a partir del quinto turno.',
           },
           {
             k: '«¿Y en invierno?»',
-            h: `La cuota es fija: ${eur(PLANS.escalar.season.first)} al año o ${eur(PLANS.escalar.monthly.first)} al mes por la primera base`,
-            p: 'El resto es una tarifa por canal sobre lo que se vende, sin mínimo, y el mostrador va al 0 %. En noviembre la factura baja sola.',
+            h: `La cuota es ${eur(PLANS.escalar.monthly.first)} al mes por la primera base`,
+            p: 'El resto es un porcentaje solo sobre lo que vende SolNow. Sin mínimos: en invierno la factura baja sola.',
           },
         ],
       },
