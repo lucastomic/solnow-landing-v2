@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import { Logo } from '@/components/Logo';
 import type { Locale } from '@/i18n/config';
 import { getNarrativa, type Chapter, type Level, type NarrativaUI, type Slide } from '@/content/narrativa';
 import { PresenterMode, type ManifestChapter } from '@/components/narrativa/PresenterMode';
@@ -42,7 +42,7 @@ export async function NarrativaTour({ locale }: { locale: Locale }) {
   // viñetas de su página de producto. Nada que redactar aparte.
   // Las dos áreas con foto real del sistema en uso la enseñan antes que el mock.
   const photos: Partial<Record<ProductKey, ZoomArea['photo']>> = {
-    tpv: { src: '/assets/tpv-mostrador.jpg', alt: 'El TPV de SolNow en un mostrador, cobrando una reserva', w: 1680, h: 916 },
+    tpv: { src: '/assets/tpv-mostrador.jpg', alt: 'El TPV de Solnow en un mostrador, cobrando una reserva', w: 1680, h: 916 },
     operacion: {
       src: '/assets/operacion-tiempo-real.jpg',
       alt: 'La pizarra de operación en tiempo real en la pantalla de una base',
@@ -79,7 +79,7 @@ export async function NarrativaTour({ locale }: { locale: Locale }) {
   // Manifiesto para el modo presentador: cada diapositiva con su id, su rótulo
   // y su nivel. Los ids son estables (capítulo + posición) y viajan en la URL.
   const manifest: ManifestChapter[] = [
-    { id: 'portada', label: ui.presenter.labels.cover, slides: [{ id: 'portada-0', label: 'SolNow', level: 0 as Level }] },
+    { id: 'portada', label: ui.presenter.labels.cover, slides: [{ id: 'portada-0', label: 'Solnow', level: 0 as Level }] },
     ...CHAPTERS.map((c) => ({ id: c.id, label: c.label, slides: c.slides.map((sl, i) => ({ id: slideId(c, i), label: slideLabel(sl, ui), level: slideLevel(sl) })) })),
     ...APPENDIX.map((c) => ({ id: c.id, label: c.label, appendix: true, slides: c.slides.map((sl, i) => ({ id: slideId(c, i), label: slideLabel(sl, ui), level: slideLevel(sl) })) })),
   ];
@@ -111,15 +111,7 @@ export async function NarrativaTour({ locale }: { locale: Locale }) {
             />
             <div aria-hidden className="dotgrid" style={{ position: 'absolute', inset: 0, opacity: 0.5, maskImage: 'radial-gradient(ellipse 80% 60% at 50% 30%, black, transparent 75%)' }} />
             <div className="container hero-rise" style={{ position: 'relative', textAlign: 'center' }}>
-              <Image
-                src="/hollow_logo_name_color.webp"
-                alt="SolNow"
-                width={5918}
-                height={1024}
-                priority
-                sizes="(max-width: 768px) 80vw, 520px"
-                style={{ width: 'min(520px, 80vw)', height: 'auto', margin: '0 auto 40px' }}
-              />
+              <Logo priority width={520} style={{ width: 'min(520px, 80vw)', margin: '0 auto 40px' }} />
               <h1 className="h-display" style={{ margin: '0 auto', maxWidth: '22ch', fontSize: 'clamp(30px, 4vw, 54px)' }}>
                 {emphasise(ui.cover.title, ui.cover.em)}
               </h1>

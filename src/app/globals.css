@@ -26,6 +26,13 @@
   --accent-bg: rgba(16, 102, 149, 0.10);
   --accent-fg: #ffffff;
 
+  /* Ámbar: el color del sol (manual de marca, 4.2). En el logo, solo el sol.
+     Fuera del logo, como mucho un elemento por pieza (una cifra o un punto);
+     nunca en botones, fondos ni texto corrido. `--amber` sobre claro (solo
+     formas y texto ≥ 24 px: 3,88 sobre blanco); `--amber-ink` sobre navy. */
+  --amber:     #c46a14;
+  --amber-ink: #e08a2c;
+
   --warn:      #d98a1a;
   --danger:    #c84a3a;
 
@@ -323,6 +330,21 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: def
 
 /* Enlaces de las columnas del footer, por el mismo motivo. El color vivía en
    un `style` inline, que gana a cualquier `:hover`, así que se trae aquí. */
+/* El pie va sobre navy, con el logo de dos colores (sol ámbar, mar y nombre
+   en blanco). Reasigna los tokens de texto a su escala sobre tinta para que
+   los rótulos y enlaces que ya usan `--muted`, `--fg-2`… contrasten. */
+.site-footer {
+  background: var(--ink);
+  color: var(--ink-fg);
+  --fg: var(--ink-fg);
+  --fg-2: var(--ink-fg-2);
+  --muted: var(--ink-fg-2);
+  --muted-2: var(--ink-muted);
+  --line: var(--ink-line);
+  --line-soft: var(--ink-line);
+  --surface: var(--ink-2);
+  --accent: #ffffff;
+}
 .footer-link { font-size: 13.5px; color: var(--fg-2); }
 .footer-link:hover { color: var(--accent); }
 
@@ -723,7 +745,7 @@ section[id] { scroll-margin-top: 72px; }
   .calc-month-bar { transition: none; }
 }
 
-/* Fila de SolNow en la comparativa. Se distingue por el marco y no por el tono
+/* Fila de Solnow en la comparativa. Se distingue por el marco y no por el tono
    de sus tramos: los colores tienen que ser idénticos entre filas para que
    «Web y motor» se compare de un vistazo. */
 .calc-vs-row[data-solnow='true'] {

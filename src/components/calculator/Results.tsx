@@ -572,7 +572,7 @@ function Row({ row, peak }: { row: Alternative; peak: number }) {
               title={`${row.name} · ${lineLabel(l)}: ${money(l.amount)}`}
               // Sin opacidad ni variación de tono: el tramo «Web y motor» es
               // exactamente el mismo azul en las siete barras. Es lo que
-              // permite compararlas de un vistazo en vez de leer cifras. SolNow
+              // permite compararlas de un vistazo en vez de leer cifras. Solnow
               // se distingue por el marco de la fila, no por el color.
               style={{ width: `${share}%`, background: colorOf(l) }}
             >
@@ -618,7 +618,7 @@ function Comparison({
   const rows = alternatives(quotes, hidden);
   const peak = Math.max(...rows.map((r) => r.total), 1);
   const fareharbor = rows.find((r) => r.key === 'fareharbor');
-  // Si SolNow saliera más caro, la frase se omite. Enseñar un número en contra
+  // Si Solnow saliera más caro, la frase se omite. Enseñar un número en contra
   // en la propia página de precios no es transparencia, es un autogol.
   const saving = fareharbor ? fareharbor.total - quote.total : 0;
 

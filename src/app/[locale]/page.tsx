@@ -3,13 +3,11 @@ import { isLocale, type Locale } from '@/i18n/config';
 import { getDictionary } from '@/i18n/dictionaries';
 import RevealProvider from '@/components/RevealProvider';
 import Nav from '@/components/Nav';
-import Hero from '@/components/Hero';
-import { PainBar, ProductAreas } from '@/components/sections/SectionsProduct';
-import { Pillars, Comparison } from '@/components/sections/SectionsMid';
+import { HomeHero, Problem, Cost, Today, Changed, How, Proof, Install } from '@/components/home/HomeSections';
 import { PricingTeaser } from '@/components/sections/SectionsPricing';
-import { WhyNow } from '@/components/sections/SectionsThesis';
-import { Onboarding, SocialProof, FinalCTA, Footer } from '@/components/sections/SectionsEnd';
+import { FinalCTA, Footer } from '@/components/sections/SectionsEnd';
 import { FAQ } from '@/components/sections/FAQ';
+import { getT } from '@/i18n/dictionaries';
 
 /** FAQ rich-result schema for the home page (mirrors the on-page FAQ section). */
 async function HomeFaqJsonLd({ locale }: { locale: Locale }) {
@@ -36,17 +34,16 @@ async function HomeFaqJsonLd({ locale }: { locale: Locale }) {
 }
 
 /**
- * La home se compone aquí, en servidor.
- *
- * Antes todo colgaba de un `HomeClient` con `'use client'` en la raíz, lo que
- * arrastraba el árbol entero al navegador aunque solo cuatro piezas tengan
- * estado. Ahora cada sección estática resuelve sus textos con `getT` y se
- * queda en el HTML; las islas cliente (`Nav`, el mock del hero, la FAQ, el
+ * La home se compone aquí, en servidor, en el orden de la narrativa: problema,
+ * coste, cómo se resuelve hoy, qué cambió, cómo funciona, prueba, precio e
+ * implementación. Cada sección resuelve sus textos con `getT` y se queda en el
+ * HTML; las islas cliente (`Nav`, la pieza del hero, el grafo, la FAQ, el
  * selector de idioma y el calendario) se montan como hijos.
  */
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
+  const t = await getT(locale);
 
   return (
     <>
@@ -54,15 +51,15 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <RevealProvider />
       <Nav />
       <main>
-        <Hero locale={locale} variant="a" />
-        <PainBar locale={locale} />
-        <Pillars locale={locale} />
-        <ProductAreas locale={locale} />
-        <WhyNow locale={locale} />
-        <Comparison locale={locale} />
-        <PricingTeaser locale={locale} />
-        <Onboarding locale={locale} />
-        <SocialProof locale={locale} />
+        <HomeHero locale={locale} />
+        <Problem locale={locale} />
+        <Cost locale={locale} />
+        <Today locale={locale} />
+        <Changed locale={locale} />
+        <How locale={locale} />
+        <Proof locale={locale} />
+        <PricingTeaser locale={locale} eyebrow={t('home.pricingEyebrow')} />
+        <Install locale={locale} />
         <FAQ />
         <FinalCTA locale={locale} />
       </main>

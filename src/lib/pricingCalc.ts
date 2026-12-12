@@ -164,7 +164,7 @@ export interface Quote {
    * de la web y de lo que el agente cobra online. 0 con `absorb`.
    */
   clientPays: number;
-  /** Todo lo que cobra SolNow al año. */
+  /** Todo lo que cobra Solnow al año. */
   total: number;
 }
 

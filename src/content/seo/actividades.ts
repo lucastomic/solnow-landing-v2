@@ -172,7 +172,7 @@ export const ACTIVIDADES: Record<ActividadId, Actividad> = {
         blocks: [
           {
             type: 'feature',
-            value: '≈ 450 h',
+            value: '≈ 476 h',
             label: 'a month · estimated',
             text: `of desk and WhatsApp work that nobody had to do in August at ${MARINAJETS}, once sales, contracts and check-in ran on Solnow. In a business plan that is the line for peak-season front-desk staff.`,
           },

@@ -1,230 +1,16 @@
-import Image from 'next/image';
+import { Logo } from '@/components/Logo';
 import Link from 'next/link';
-import { SectionHead } from '../atoms';
 import { getT } from '@/i18n/dictionaries';
 import type { Locale } from '@/i18n/config';
 import { GUIDES, localizedSlug, hasEnPage } from '@/content/guides';
 import { guidesIndexPath } from '@/content/guidesRoute';
 import { PRODUCTS, productHubPath, productPath, type ProductSummary } from '@/content/products';
-import { CLIENT_LOGOS } from './clientLogos';
 import { DemoCalendar } from './DemoCalendar';
 import { LocaleSelect } from './LocaleSelect';
 
-export async function Onboarding({ locale }: { locale: Locale }) {
-  const t = await getT(locale);
-  const steps = t<
-    { day: string; label: string; h: string; points: string[]; you: string }[]
-  >('onboarding.steps');
-  const qa = t<{ q: string; a: string }[]>('onboarding.qa');
-
-  return (
-    <section id="implementacion" className="section" style={{ paddingBlock: 120 }}>
-      <div className="container">
-        <SectionHead
-          eyebrow={t('onboarding.eyebrow')}
-          title={<>{t('onboarding.title')}</>}
-          lede={t('onboarding.lede')}
-        />
-
-        <div style={{ position: 'relative', marginBottom: 56 }}>
-          <div
-            aria-hidden
-            className="r-hide"
-            style={{
-              position: 'absolute',
-              top: 30,
-              left: '6%',
-              right: '6%',
-              height: 1,
-              background: 'linear-gradient(90deg, transparent, var(--line) 8%, var(--line) 92%, transparent)',
-            }}
-          />
-          <div className="r-cols-4" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 18 }}>
-            {steps.map((s, i) => (
-              <div
-                key={i}
-                className="reveal"
-                style={{ ['--reveal-delay' as string]: `${i * 100}ms`, display: 'flex', flexDirection: 'column', gap: 14 }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: 12, height: 60 }}>
-                  <div
-                    style={{
-                      width: 60,
-                      height: 60,
-                      borderRadius: '50%',
-                      background: 'var(--bg)',
-                      border: '1px solid var(--accent-dim)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      boxShadow: '0 0 0 6px var(--bg), 0 0 0 7px var(--line-soft)',
-                      flexShrink: 0,
-                    }}
-                  >
-                    <span className="mono" style={{ fontSize: 14, color: 'var(--accent)', fontWeight: 500 }}>
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
-                  </div>
-                  <div>
-                    <div className="mono" style={{ fontSize: 10.5, color: 'var(--muted)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-                      {s.day}
-                    </div>
-                    <div style={{ fontSize: 15, fontWeight: 500, letterSpacing: '-0.012em' }}>{s.label}</div>
-                  </div>
-                </div>
-                <div className="card" style={{ padding: 22, flex: 1, display: 'flex', flexDirection: 'column', gap: 12 }}>
-                  <h3 className="h-3" style={{ fontSize: 17, lineHeight: 1.25 }}>{s.h}</h3>
-                  <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 6, flex: 1 }}>
-                    {s.points.map((p, j) => (
-                      <li key={j} style={{ fontSize: 13.5, color: 'var(--muted)', display: 'grid', gridTemplateColumns: '14px 1fr', gap: 8 }}>
-                        <span style={{ color: 'var(--accent-dim)', fontFamily: 'var(--font-mono)', fontSize: 11 }}>—</span>
-                        <span>{p}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <div
-                    style={{
-                      marginTop: 8,
-                      padding: '10px 12px',
-                      borderRadius: 8,
-                      background: 'oklch(1 0 0 / 0.02)',
-                      border: '1px dashed var(--line)',
-                      fontSize: 12,
-                      color: 'var(--fg-2)',
-                    }}
-                  >
-                    <span className="mono" style={{ color: 'var(--muted)', letterSpacing: '0.06em', fontSize: 10 }}>{t('onboarding.yourWork').toUpperCase()}</span>
-                    <br />
-                    {s.you}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="r-cols-3" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 20, marginTop: 64 }}>
-          {qa.map((it, i) => (
-            <div
-              key={i}
-              className="reveal"
-              style={{
-                ['--reveal-delay' as string]: `${i * 80}ms`,
-                padding: 24,
-                borderRadius: 14,
-                border: '1px solid var(--line-soft)',
-                background: 'oklch(1 0 0 / 0.015)',
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
-                <span className="mono" style={{ fontSize: 11, color: 'var(--accent)', letterSpacing: '0.08em' }}>
-                  {t('onboarding.objective').toUpperCase()}{String(i + 1).padStart(2, '0')}
-                </span>
-              </div>
-              <h3 className="h-3" style={{ fontSize: 17, marginBottom: 10 }}>{it.q}</h3>
-              <p style={{ margin: 0, fontSize: 13.5, color: 'var(--muted)', lineHeight: 1.55 }}>{it.a}</p>
-            </div>
-          ))}
-        </div>
-
-        <div
-          className="reveal"
-          style={{
-            marginTop: 40,
-            padding: '20px 24px',
-            borderRadius: 12,
-            border: '1px solid var(--accent-dim)',
-            background: 'linear-gradient(90deg, var(--accent-bg), transparent)',
-            display: 'flex',
-            alignItems: 'center',
-            gap: 16,
-            flexWrap: 'wrap',
-          }}
-        >
-          <span className="serif" style={{ fontSize: 19, flex: 1, color: 'var(--fg)' }}>
-            {t('onboarding.ctaText')}
-          </span>
-          <a className="btn btn-primary" href="#cta" style={{ padding: '11px 18px' }}>
-            {t('onboarding.ctaButton')}
-            <svg width="14" height="14" viewBox="0 0 14 14">
-              <path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" stroke="currentColor" strokeWidth="1.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </a>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export async function SocialProof({ locale }: { locale: Locale }) {
-  const t = await getT(locale);
-  const partners = t<{ n: string; s: string }[]>('socialProof.partners');
-
-  const logos = CLIENT_LOGOS;
-
-  return (
-    <section className="section" style={{ paddingBlock: 120 }}>
-      <div className="container">
-        <SectionHead eyebrow={t('socialProof.eyebrow')} title={<>{t('socialProof.title')}</>} />
-
-
-
-        <div className="reveal" style={{ padding: '24px 0', borderBlock: '1px solid var(--line-soft)', background: 'oklch(1 0 0 / 0.012)' }}>
-    
-          <div className="marquee">
-            <div className="marquee-track">
-              {[...logos, ...logos].map((l, i) => (
-                <span
-                  key={i}
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    height: 96,
-                  }}
-                >
-                  <Image
-                    src={l.src}
-                    alt={l.alt}
-                    width={l.w}
-                    height={l.h}
-                    unoptimized
-                    style={{ height: 64, width: 'auto', maxWidth: 240, objectFit: 'contain' }}
-                  />
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div className="reveal" style={{ display: 'flex', justifyContent: 'space-between', gap: 24, marginTop: 40, flexWrap: 'wrap' }}>
-          {partners.map(({ n, s }) => (
-            <div key={n} style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-              {n === 'LANZADERA' ? (
-                <Image
-                  src="/logos/lanzadera.webp"
-                  alt="Lanzadera"
-                  width={369}
-                  height={96}
-                  unoptimized
-                  style={{ height: 28, width: 'auto', objectFit: 'contain' }}
-                />
-              ) : (
-                <span style={{ fontSize: 14, fontWeight: 600, color: 'var(--fg-2)', letterSpacing: '-0.012em' }}>{n}</span>
-              )}
-              <span className="mono" style={{ fontSize: 10.5, color: 'var(--muted-2)', letterSpacing: '0.06em' }}>{s}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-
 export async function FinalCTA({ locale }: { locale: Locale }) {
   const t = await getT(locale);
-  const problems = t<string[]>('finalCta.problems');
+  const points = t<string[]>('finalCta.points');
   return (
     <section
       id="cta"
@@ -233,13 +19,9 @@ export async function FinalCTA({ locale }: { locale: Locale }) {
         paddingBlock: 140,
         overflow: 'hidden',
         borderTop: '1px solid var(--line-soft)',
-        background:
-          'radial-gradient(900px 600px at 80% 45%, var(--accent-bg), transparent 60%),' +
-          'radial-gradient(700px 500px at 0% 50%, var(--accent-bg), transparent 60%),' +
-          'linear-gradient(180deg, var(--bg-2), var(--bg))',
+        background: 'var(--bg-2)',
       }}
     >
-      <div aria-hidden className="dotgrid" style={{ position: 'absolute', inset: 0, opacity: 0.5 }} />
       <div className="container" style={{ position: 'relative' }}>
         <div className="r-split" style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: 80, alignItems: 'center' }}>
           <div className="reveal">
@@ -249,9 +31,10 @@ export async function FinalCTA({ locale }: { locale: Locale }) {
               <em className="serif" style={{ color: 'var(--accent)' }}>
                 {t('finalCta.headEm')}
               </em>
+              {t('finalCta.headPost')}
             </h2>
             <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 36px', display: 'flex', flexDirection: 'column', gap: 14 }}>
-              {problems.map((p, i) => (
+              {points.map((p, i) => (
                 <li key={i} style={{ display: 'grid', gridTemplateColumns: '28px 1fr', gap: 14, alignItems: 'start', fontSize: 17, color: 'var(--fg-2)' }}>
                   <span
                     style={{
@@ -267,7 +50,9 @@ export async function FinalCTA({ locale }: { locale: Locale }) {
                       transform: 'translateY(2px)',
                     }}
                   >
-                    ↳
+                    <svg width="12" height="10" viewBox="0 0 10 8" fill="none" aria-hidden>
+                      <path d="M1 4 L4 7 L9 1" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
                   </span>
                   <span>{p}</span>
                 </li>
@@ -337,12 +122,12 @@ export async function Footer({ locale }: { locale: Locale }) {
   }));
 
   return (
-    <footer style={{ borderTop: '1px solid var(--line-soft)', paddingTop: 80, paddingBottom: 36, background: 'oklch(0.11 0.018 240)' }}>
+    <footer className="site-footer" style={{ paddingTop: 80, paddingBottom: 36 }}>
       <div className="container">
         <div className="r-split" style={{ display: 'grid', gridTemplateColumns: '1.4fr repeat(5, 1fr)', gap: 32, marginBottom: 56 }}>
           <div>
             <div style={{ display: 'inline-flex', alignItems: 'center', marginBottom: 16 }}>
-              <Image src="/assets/solnow-wordmark-white.webp" alt={t('metadata.siteName')} width={104} height={26} style={{ height: 26, width: 'auto' }} />
+              <Logo on="navy" width={140} alt={t('metadata.siteName')} />
             </div>
             <p style={{ color: 'var(--muted)', fontSize: 14, maxWidth: '36ch', margin: 0 }}>
               {t('footer.tagline')}

@@ -1,97 +1,466 @@
 {
   "metadata": {
-    "title": "Solnow — The operating system for watercraft rental fleets",
-    "description": "We digitize sales, paperwork, real-time operations and after-sales. For operators whose fleets no longer scale on generic software.",
+    "title": "Solnow · Bookings on autopilot for water activity operators",
+    "description": "Solnow takes every prospect to a booking that is ready to board through the same process, on WhatsApp, website, kiosk, front desk and partners, with the least work from your team.",
     "siteName": "Solnow",
-    "ogImageAlt": "Solnow — the operating system for high-volume watercraft rental fleets"
+    "ogImageAlt": "Solnow: every booking channel, on autopilot",
+    "ogTitlePre": "Every channel, ",
+    "ogTitleEm": "on autopilot",
+    "ogTitlePost": "."
   },
   "jsonLd": {
     "orgName": "Solnow",
     "orgDescription": "Solnow is a booking and operations platform for high-volume watersports operators (jet ski rentals, boat tours, parasailing) with POS, QR self-check-in, and a WhatsApp AI agent.",
     "appName": "Solnow",
-    "appDescription": "Platform that digitizes the whole operation of a watercraft rental business: sales with an AI agent on WhatsApp, automated paperwork, live multi-base operations and after-sales.",
+    "appDescription": "Booking software for high-volume water activity operators: the same process (choose, give the details, pay and sign) on WhatsApp with an AI salesperson, website, kiosk, front desk and partners, through to a booking that is ready to board.",
     "appCategory": "BusinessApplication"
   },
   "nav": {
-    "producto": "Product",
-    "comparativa": "Comparison",
+    "producto": "How it works",
     "pricing": "Pricing",
     "implementacion": "Onboarding",
     "faq": "FAQ",
     "signIn": "Sign in",
     "cta": "Book a demo",
-    "homeLabel": "Solnow · go to home"
+    "homeLabel": "Solnow · go to home",
+    "resultados": "Results"
   },
-  "hero": {
-    "a": {
-      "pre": "Stop losing bookings ",
-      "em": "without adding staff",
-      "post": "",
-      "sub": "Counter, website, WhatsApp and partners in a single flow of booking, contract and payment. And whatever does not close on its own, the system chases."
-    },
-    "b": {
-      "pre": "Your fleet is growing. Your software is ",
-      "em": "holding you back",
+  "home": {
+    "hero": {
+      "pre": "Every channel, ",
+      "em": "on autopilot",
       "post": ".",
-      "sub": "Solnow is the operating system that replaces Excel, calendars and four disconnected tools with a single platform built for high-volume, multi-base operations."
+      "sub": "Solnow takes every prospect to a booking that is ready to board through the same process (choose, give the details, pay and sign) on WhatsApp, your website, the kiosk, the front desk and your partners. Your team steps in only when needed.",
+      "ctaPrimary": "Book a demo",
+      "ctaSecondary": "See how it works",
+      "logosLabel": "In production at"
     },
-    "ctaPrimary": "Book a personalized demo",
-    "ctaSecondary": "See how it works",
-    "imageAlt": "Customers picking up life jackets by the jet skis at sunset, surrounded by the pieces of Solnow: web booking, AI WhatsApp agent, counter POS, self-service kiosk and GetYourGuide and Viator connections."
-  },
-  "painBar": {
-    "headPre": "If you handle 30+ bookings a day, you already know that adding volume means ",
-    "headEm": "adding chaos. Or adding staff.",
-    "items": [
-      {
-        "k": "50",
-        "u": "inquiries/day unanswered",
-        "d": "15-25 bookings lost every week"
+    "piece": {
+      "label": "The same process, channel by channel",
+      "tabsLabel": "Entry channel",
+      "steps": [
+        "Choose",
+        "Give the details",
+        "Pay",
+        "Sign"
+      ],
+      "doneTitle": "Ready to board",
+      "doneSub": "QR code, boarding with one scan and the logbook filled in.",
+      "teamLabel": "Your team",
+      "pause": "Pause",
+      "play": "Resume",
+      "actors": {
+        "ia": "AI",
+        "client": "Customer",
+        "team": "Your team",
+        "partner": "Partner",
+        "assistant": "Assistant"
       },
-      {
-        "k": "2-3h",
-        "u": "burned every day",
-        "d": "signing contracts by hand"
+      "channels": [
+        {
+          "id": "wa",
+          "label": "WhatsApp",
+          "lead": "An AI salesperson runs it, at any hour.",
+          "team": "Steps in only when needed.",
+          "steps": [
+            {
+              "by": "ia",
+              "t": "Quotes and confirms availability in the chat."
+            },
+            {
+              "by": "ia",
+              "t": "Collects them in the conversation."
+            },
+            {
+              "by": "client",
+              "t": "With the link they get in the chat."
+            },
+            {
+              "by": "client",
+              "t": "On their phone, before arriving."
+            }
+          ]
+        },
+        {
+          "id": "web",
+          "label": "Website",
+          "lead": "The customer does it, day and night.",
+          "team": "Not involved.",
+          "steps": [
+            {
+              "by": "client",
+              "t": "Sees what is free, at your prices."
+            },
+            {
+              "by": "client",
+              "t": "Fills them in."
+            },
+            {
+              "by": "client",
+              "t": "In the same step."
+            },
+            {
+              "by": "client",
+              "t": "On their phone, before arriving."
+            }
+          ]
+        },
+        {
+          "id": "ia",
+          "label": "AI assistant",
+          "lead": "If an assistant like ChatGPT finds your website, it can book by itself.",
+          "team": "Nobody has to reply.",
+          "steps": [
+            {
+              "by": "assistant",
+              "t": "Reads your catalogue and what is free."
+            },
+            {
+              "by": "assistant",
+              "t": "Builds the booking up to the payment link."
+            },
+            {
+              "by": "client",
+              "t": "With the link."
+            },
+            {
+              "by": "client",
+              "t": "On their phone."
+            }
+          ]
+        },
+        {
+          "id": "kiosko",
+          "label": "Kiosk",
+          "lead": "The customer does it on the screen, at your base or at a hotel you have an agreement with.",
+          "team": "Hands over the jet ski.",
+          "steps": [
+            {
+              "by": "client",
+              "t": "On the screen."
+            },
+            {
+              "by": "client",
+              "t": "On the screen."
+            },
+            {
+              "by": "client",
+              "t": "By card, at the kiosk."
+            },
+            {
+              "by": "client",
+              "t": "On the screen."
+            }
+          ]
+        },
+        {
+          "id": "most",
+          "label": "Front desk",
+          "lead": "Your employee does it, in seconds.",
+          "team": "Rings up the sale and takes payment.",
+          "steps": [
+            {
+              "by": "team",
+              "t": "Rings up the sale on the POS."
+            },
+            {
+              "by": "client",
+              "t": "Enters them on their phone, via a QR code."
+            },
+            {
+              "by": "team",
+              "t": "Takes payment on the spot."
+            },
+            {
+              "by": "client",
+              "t": "On their phone."
+            }
+          ]
+        },
+        {
+          "id": "colab",
+          "label": "Partners",
+          "lead": "Hotels and agencies see what is free and enter the booking themselves.",
+          "team": "Not involved; the commission works itself out.",
+          "steps": [
+            {
+              "by": "partner",
+              "t": "Sees your availability."
+            },
+            {
+              "by": "partner",
+              "t": "Enters the booking."
+            },
+            {
+              "by": "client",
+              "t": "As agreed with the partner."
+            },
+            {
+              "by": "client",
+              "t": "On their phone, same contract."
+            }
+          ]
+        }
+      ]
+    },
+    "problem": {
+      "eyebrow": "01 · The problem",
+      "pre": "Every booking takes ",
+      "em": "too much human work",
+      "post": ".",
+      "lede": "Whichever way it comes in, someone has to reply, quote, take the details, sign the contract and take payment. That is minutes of a person per booking.",
+      "tasks": [
+        "Reply",
+        "Quote",
+        "Take the details",
+        "Sign the contract",
+        "Take payment"
+      ],
+      "tasksNote": "Minutes of a person, on every booking, every day.",
+      "beats": [
+        {
+          "h": "At dozens of bookings a day, that eats up the team.",
+          "p": "They spend the day on paperwork instead of on what only a person can do: welcoming the customer, explaining the jet ski and getting boats on the water."
+        },
+        {
+          "h": "And the team becomes the bottleneck.",
+          "p": "There is a queue at the front desk, WhatsApp goes unanswered at night, and a point of sale away from the base would need another person."
+        }
+      ],
+      "photoAlt": "An employee fills in a paper contract at the booth while the queue waits in the sun"
+    },
+    "cost": {
+      "eyebrow": "02 · What it costs",
+      "pre": "What it costs ",
+      "em": "not to solve it",
+      "post": ".",
+      "items": [
+        {
+          "k": "8 h",
+          "h": "per 100 bookings",
+          "p": "Of manual work: 5 minutes per booking. At dozens of bookings a day, between half a shift and a full shift of your team."
+        },
+        {
+          "k": "53 in 100",
+          "h": "WhatsApp conversations are left half-finished",
+          "p": "And nobody chases them."
+        },
+        {
+          "k": "1 in 10",
+          "h": "customers waits more than an hour",
+          "p": "And at night nobody replies. Here, whoever answers first gets the booking."
+        },
+        {
+          "k": "1 person",
+          "h": "all day, for every point of sale away from the base",
+          "p": "That is why almost nobody opens one."
+        }
+      ],
+      "note": "The first three, measured at our customers before automating. The fourth is how a point of sale is staffed today, not a measurement."
+    },
+    "today": {
+      "eyebrow": "03 · How it is solved today",
+      "pre": "Everything out there adds more people, or solves ",
+      "em": "the website and nothing else",
+      "post": ".",
+      "sub": "Where each option takes work off your team.",
+      "columns": [
+        "Website",
+        "Booth",
+        "WhatsApp"
+      ],
+      "yes": "takes work off",
+      "no": "takes no work off",
+      "optionLabel": "Option",
+      "rows": [
+        {
+          "h": "By hand",
+          "p": "Calendar, whiteboard, Excel, paper and the owner's phone. It is how most operators run. It holds up to about 30 bookings a day.",
+          "covers": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "h": "More people",
+          "p": "Absorbs the peak, but they have to be trained every year and it still does not cover nights or weekends.",
+          "covers": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "h": "A booking engine",
+          "p": "Does the website well and connects the OTAs. But it is built for tours and museums: it does not know what a jet ski, a contract with minors or a logbook is, so at the booth it takes work off nobody.",
+          "covers": [
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "h": "A WhatsApp bot",
+          "p": "Replies but does not close: it sends people to the website, does not know what is free and does not register whoever wants to pay at the base.",
+          "covers": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "h": "Build it yourself",
+          "p": "Fine for one piece. Taking a whole channel all the way through is years of development.",
+          "covers": [
+            false,
+            false,
+            false
+          ]
+        }
+      ],
+      "us": {
+        "h": "Solnow",
+        "p": "The same process on the website, at the booth and on WhatsApp.",
+        "covers": [
+          true,
+          true,
+          true
+        ]
       },
-      {
-        "k": "0",
-        "u": "multi-base visibility",
-        "d": "you find out once it already blew up"
-      }
-    ]
-  },
-  "nuclear": {
-    "eyebrow": "Differentiation",
-    "p1": "Others help you ",
-    "reservar": "take bookings.",
-    "p2": "We help you ",
-    "vender": "sell",
-    "ya": "and",
-    "operar": "operate.",
-    "lede": "We are the only ones digitizing all four areas of your business: the AI agent closes bookings on WhatsApp 24/7, and the system runs live operations during the activity itself."
-  },
-  "pillars": {
-    "eyebrow": "04 · Why we're different",
-    "titlePre": "Others help you take bookings. We help you sell, operate and ",
-    "titleEm": "get paid.",
-    "pilarLabel": "PILLAR",
-    "items": [
-      {
-        "n": "01",
-        "h": "Your customers handle themselves, however they reach you",
-        "s": "Counter, web, WhatsApp and partners in a single flow. The customer enters their details, signs the sector's legal contract and pays — without your team chasing paperwork."
+      "note": "None of the five reduces the work each booking takes at the booth or on WhatsApp."
+    },
+    "changed": {
+      "eyebrow": "04 · What has changed",
+      "pre": "Two things have changed, ",
+      "em": "both of them recently",
+      "post": ".",
+      "lede": "Until recently, the only thing software solved was booking through the website.",
+      "items": [
+        {
+          "h": "The customer already does the paperwork alone.",
+          "p": "Signing, paying and identifying yourself on a phone or a screen is normal for everyone: they do it at the bank, at the airport and at the burger place. That is why the contract, the logbook and the payment can leave the front-desk queue, and why a kiosk can sell without a salesperson next to it."
+        },
+        {
+          "h": "An AI now really sells.",
+          "p": "It does not follow a decision tree: it holds a conversation, quotes, checks availability and leaves the customer paying. For the first time, WhatsApp can be answered at 3 in the morning."
+        }
+      ],
+      "note": "With those two pieces, the booth and WhatsApp can work the way only the website worked until now."
+    },
+    "how": {
+      "eyebrow": "05 · How it works",
+      "pre": "",
+      "em": "The same process",
+      "post": " in every channel.",
+      "lede": "Solnow takes every prospect to a booking that is ready to board: choose, give the details, pay and sign. What changes from one channel to the next is who does it.",
+      "points": [
+        {
+          "h": "They all end the same way",
+          "p": "The customer arrives with a QR code, boards with one scan and the logbook fills itself in."
+        },
+        {
+          "h": "Why it is possible",
+          "p": "In this sector booking was never short: there is a legal contract, mandatory data, minors and a logbook. Solnow carries all of that inside the process, and every channel sells from the same calendar."
+        },
+        {
+          "h": "You see everything without being there",
+          "p": "How many wrote, how many paid, what is in the till at each base and what is on the water. And the AI salesperson chases the conversations that go cold."
+        }
+      ],
+      "areasTitle": "Each piece, in detail"
+    },
+    "proof": {
+      "eyebrow": "06 · How we know it is better",
+      "pre": "It is ",
+      "em": "in production",
+      "post": ".",
+      "lede": "Figures from August 2026, the strongest month of the year, at Grupo Marina Jets (8 bases, a lot of front desk) and Moraira Boats Adventures (1 base, website and agent).",
+      "response": {
+        "title": "Response time on WhatsApp",
+        "a": {
+          "k": "9 s",
+          "h": "the AI, day and night"
+        },
+        "b": {
+          "k": "1 h 50",
+          "h": "a team member, on average"
+        }
       },
-      {
-        "n": "02",
-        "h": "We don't hand you software: we leave your operation running",
-        "s": "We arrive, install, load your fleet, train your team and optimize. And we only charge when you bill. A growth partner, not a vendor."
+      "turns": {
+        "title": "Conversations that close, by how many turns the AI handled alone before a person stepped in",
+        "xLabel": "turns the AI handled alone",
+        "caption": "The longer it is left alone, the more it closes."
       },
-      {
-        "n": "03",
-        "h": "Built for watersports: real-time + AI that closes",
-        "s": "Live fleet dashboard, boarding QR and multi-base. Plus a WhatsApp AI agent that advises and closes bookings 24/7, connected to your real availability."
-      }
-    ]
+      "alone": {
+        "k": "9 in 10",
+        "h": "agent bookings at Moraira are paid without anyone on the team writing a word.",
+        "p": "At Marina Jets, almost 6 in 10."
+      },
+      "chase": {
+        "title": "Chasing works",
+        "sub": "The customer who went quiet with the payment link in hand.",
+        "before": "If nobody writes",
+        "after": "If someone writes",
+        "groups": [
+          "Comes back",
+          "Books"
+        ]
+      },
+      "contracts": {
+        "k": "36%",
+        "h": "of contracts already arrive signed from home.",
+        "p": "The customer signs on their phone, not a single sheet of paper."
+      },
+      "hours": {
+        "k": "≈ 476 h",
+        "h": "the Marina Jets team did not spend on paperwork in August.",
+        "p": "114 on WhatsApp, 232 on contracts signed from home and 130 on boarding."
+      },
+      "kiosk": "Kiosks in hotels start this season. There are no figures yet.",
+      "method": "Everything comes from the two customers' production data. Hours are an estimate from minutes per task, not timed. The Marina Jets follow-up was done by hand for 90 days; the automatic one has been live since September.",
+      "casesTitle": "Two customers, by name",
+      "caseCta": "Read the case",
+      "cases": [
+        {
+          "key": "marinajets",
+          "name": "Grupo Marina Jets",
+          "profile": "8 bases, a lot of front desk",
+          "line": "≈ 476 hours of paperwork the team did not do in August.",
+          "photoAlt": "Grupo Marina Jets' jet ski fleet at the pontoon"
+        },
+        {
+          "key": "moraira",
+          "name": "Moraira Boats Adventures",
+          "profile": "1 base, website and agent",
+          "line": "9 in 10 agent bookings are paid with no human input.",
+          "photoAlt": "A Moraira Boats trip entering a sea cave"
+        }
+      ]
+    },
+    "pricingEyebrow": "07 · And it costs",
+    "install": {
+      "eyebrow": "08 · Onboarding",
+      "pre": "We set it up ",
+      "em": "for you",
+      "post": ".",
+      "lede": "Fleet, configuration and team training, in two weeks. You keep operating.",
+      "steps": [
+        {
+          "h": "Fleet",
+          "p": "We load your units, bases, prices and extras."
+        },
+        {
+          "h": "Configuration",
+          "p": "Contracts, channels and the AI salesperson, with your real information."
+        },
+        {
+          "h": "Team training",
+          "p": "A session with your people, and the first real booking through Solnow."
+        }
+      ],
+      "cta": "Book a demo"
+    }
   },
   "product": {
     "meta": {
@@ -1053,100 +1422,8 @@
       }
     }
   },
-  "whyNow": {
-    "eyebrow": "06 · Why now",
-    "title": "The self-service that transformed banking and retail is coming to experience tourism.",
-    "youAreHere": "← YOU ARE HERE",
-    "ladder": [
-      {
-        "sector": "Banking",
-        "from": "Teller desk",
-        "to": "ATM → app"
-      },
-      {
-        "sector": "Retail",
-        "from": "Cashier",
-        "to": "Self-checkout"
-      },
-      {
-        "sector": "Dining",
-        "from": "Waiter",
-        "to": "Self-order kiosk"
-      },
-      {
-        "sector": "Experience tourism",
-        "from": "Manual counter",
-        "to": "Solnow"
-      }
-    ]
-  },
-  "comparison": {
-    "eyebrow": "07 · Comparison",
-    "title": "How we compare to the other options you're evaluating",
-    "capability": "Capability",
-    "us": "Us",
-    "cols": [
-      {
-        "name": "Generic engines",
-        "sub": "FareHarbor · Bookeo"
-      },
-      {
-        "name": "Watersports software",
-        "sub": "near-water verticals"
-      },
-      {
-        "name": "Build it yourself with AI",
-        "sub": "build-it-yourself"
-      },
-      {
-        "name": "Solnow",
-        "sub": "complete operating system"
-      }
-    ],
-    "rowLabels": [
-      "Booking engine",
-      "Watercraft vertical",
-      "Real-time operations (QR + dashboard)",
-      "Conversational AI that closes sales",
-      "Nautical OTA integrations",
-      "Industry legal compliance",
-      "High-season support",
-      "Time to production"
-    ],
-    "timeToProd": [
-      "Weeks",
-      "Weeks",
-      "6–12 months",
-      "Days"
-    ],
-    "legendIncluded": "included",
-    "legendPartial": "partial",
-    "legendNo": "no",
-    "closing": "Building from scratch makes sense if your product is your edge. If your edge is operating jet skis on the water, every month spent coding is a month you don't scale."
-  },
-  "partner": {
-    "eyebrow": "08 · Partner model",
-    "title": "We're not a vendor. We're a partner that charges for the channels it opens for you.",
-    "items": [
-      {
-        "pull": "0% at your front desk",
-        "h": "Aligned incentives",
-        "s": "We charge by channel: what your team sells is yours, 1% on the AI agent and OTAs, and 3% on the website and on what the agent collects online, paid by your customer as a booking fee. No per-conversation charge."
-      },
-      {
-        "pull": "95% of the work",
-        "h": "Full delegation of everything digital",
-        "s": "Website, system, AI, configuration, optimization. You run the assets, we run your digital business."
-      },
-      {
-        "pull": "No tickets",
-        "h": "Support as a partner, not a vendor",
-        "s": "Full training, asset onboarding, help with pricing and photos, real availability in high season."
-      }
-    ]
-  },
   "pricing": {
-    "eyebrow": "08 · Pricing",
+    "eyebrow": "Pricing",
     "title": "We charge by channel.",
     "lede": "What your team sells is yours: 0%. A fixed fee per base and a rate per channel, the same on both plans.",
     "perMonth": "/ mo",
@@ -1191,12 +1468,36 @@
         "payer": "Who pays it"
       },
       "rows": [
-        { "c": "Booking engine (website, widget, vouchers)", "v": "3%", "p": "Your customer, as a “booking fee” on a separate line; they see the total from the first price. If you don't pass it on, you absorb it at the same 3%" },
-        { "c": "Kiosk with a partner (hotel, agency) or installed away from your base", "v": "3%", "p": "Your customer, same as the website" },
-        { "c": "AI agent (WhatsApp → booking engine)", "v": "1%", "p": "You. If your customer pays online, the booking engine's 3% is added, paid by them; paid in cash, just the 1%" },
-        { "c": "Kiosk at your base (no partner)", "v": "1%", "p": "You" },
-        { "c": "Synced OTA", "v": "1%", "p": "You" },
-        { "c": "Front desk, phone, your team's WhatsApp, payment link sent by your team, partners booked by hand", "v": "0%", "p": "—" }
+        {
+          "c": "Booking engine (website, widget, vouchers)",
+          "v": "3%",
+          "p": "Your customer, as a “booking fee” on a separate line; they see the total from the first price. If you don't pass it on, you absorb it at the same 3%"
+        },
+        {
+          "c": "Kiosk with a partner (hotel, agency) or installed away from your base",
+          "v": "3%",
+          "p": "Your customer, same as the website"
+        },
+        {
+          "c": "AI agent (WhatsApp → booking engine)",
+          "v": "1%",
+          "p": "You. If your customer pays online, the booking engine's 3% is added, paid by them; paid in cash, just the 1%"
+        },
+        {
+          "c": "Kiosk at your base (no partner)",
+          "v": "1%",
+          "p": "You"
+        },
+        {
+          "c": "Synced OTA",
+          "v": "1%",
+          "p": "You"
+        },
+        {
+          "c": "Front desk, phone, your team's WhatsApp, payment link sent by your team, partners booked by hand",
+          "v": "0%",
+          "p": "—"
+        }
       ]
     },
     "calc": {
@@ -1244,7 +1545,7 @@
       "ogTitle": "Solnow pricing: we charge by channel"
     },
     "teaser": {
-      "lede": "We charge by channel. What your team sells is yours.",
+      "lede": "What your team sells is yours.",
       "rows": [
         {
           "v": "0%",
@@ -1307,113 +1608,8 @@
     },
     "billingMonthly": "Monthly"
   },
-  "onboarding": {
-    "eyebrow": "09 · Onboarding",
-    "title": "In 7 days your digital operation runs on Solnow",
-    "lede": "We do 95% of the implementation work. You keep operating.",
-    "yourWork": "Your work ·",
-    "objective": "Obj.",
-    "steps": [
-      {
-        "day": "Day 1",
-        "label": "Kickoff",
-        "h": "We map your current operation",
-        "points": [
-          "90-minute session",
-          "We identify bottlenecks and critical flows",
-          "The specifics of your business"
-        ],
-        "you": "Be on a 90-min call"
-      },
-      {
-        "day": "Days 2–4",
-        "label": "Configuration",
-        "h": "We load fleet, bases, prices and extras",
-        "points": [
-          "We configure contracts and templates",
-          "We train the AI agent on your real data",
-          "No downtime in your current operation"
-        ],
-        "you": "Send us photos and review prices"
-      },
-      {
-        "day": "Days 5–6",
-        "label": "Front desk, web & integrations",
-        "h": "We set up the front-desk flow, the website and payments",
-        "points": [
-          "POS → QR → contract ready at each base",
-          "Booking engine integrated into your website · Stripe",
-          "Distribution (OTAs) and historical data migration"
-        ],
-        "you": "Give us access to your accounts"
-      },
-      {
-        "day": "Day 7",
-        "label": "Go-live",
-        "h": "Training and activation",
-        "points": [
-          "Session with your team",
-          "System in production",
-          "First real booking through Solnow"
-        ],
-        "you": "Tell the team today is the day"
-      }
-    ],
-    "qa": [
-      {
-        "q": "What happens to my current website?",
-        "a": "Three options: we keep it and integrate the booking engine, we redesign it if it needs a refresh, or we start from scratch. We decide at the kickoff."
-      },
-      {
-        "q": "And my historical data?",
-        "a": "We migrate customers, historical bookings and configuration from Excel, Google Calendar or other software. No data loss."
-      },
-      {
-        "q": "What if something breaks in the middle of the season?",
-        "a": "Direct support with the team, not a generic ticket. In high season we're available outside business hours. It's part of the partner model."
-      }
-    ],
-    "ctaText": "Want to see what your specific implementation would look like? We'll set up a demo with your real fleet.",
-    "ctaButton": "Book a demo"
-  },
-  "socialProof": {
-    "eyebrow": "10 · Operators running Solnow in production",
-    "title": "Operators already working with Solnow",
-    "testimonials": [
-      {
-        "quote": "We went from 8 to 22 bookings/day without hiring anyone. The AI closes 70% of WhatsApp inquiries before we even open.",
-        "kpiLabel": "bookings/day"
-      },
-      {
-        "quote": "For the first time in five years I see the operation across all three bases on a single screen. And I see it from my phone.",
-        "kpiLabel": "dashboards → 1"
-      },
-      {
-        "quote": "I cut three tools, two spreadsheets and one back-office person. Solnow pays its % with that alone.",
-        "kpiLabel": "admin cost"
-      }
-    ],
-    "partners": [
-      {
-        "n": "LANZADERA",
-        "s": "Accelerated company"
-      },
-      {
-        "n": "VIATOR",
-        "s": "OTA partner"
-      },
-      {
-        "n": "GETYOURGUIDE",
-        "s": "Native integration"
-      },
-      {
-        "n": "STRIPE",
-        "s": "Verified partner"
-      }
-    ]
-  },
   "faq": {
-    "eyebrow": "11 · FAQ",
+    "eyebrow": "09 · Questions",
     "title": "Frequently asked questions",
     "items": [
       {
@@ -1438,7 +1634,7 @@
       },
       {
         "q": "Does it integrate with Viator / GetYourGuide?",
-        "a": "Yes, with inventory synced in real time and no overbookings across channels. But for our ICP, OTAs are the lowest-volume channel: the priority is consolidating the front desk, WhatsApp and the web into a single flow. OTAs are a complement, not the center."
+        "a": "Yes. OTA bookings come in with the same contract as the rest and sell from the same calendar as every other channel. For an operator with a lot of front desk and WhatsApp they are usually the lowest-volume channel: a complement, not the center."
       },
       {
         "q": "Can I set different prices per season?",
@@ -1451,15 +1647,10 @@
     ]
   },
   "finalCta": {
-    "eyebrow": "12 · Demo",
-    "headPre": "Do any of ",
-    "headEm": "these problems sound familiar?",
-    "problems": [
-      "Your operation hit a ceiling and adding bookings means adding chaos.",
-      "You lost control of what happens at each base when you're not there physically.",
-      "Every peak weekend is a race against the clock and a legal risk."
-    ],
-    "cta": "Book a personalized demo with your real fleet",
+    "eyebrow": "Demo",
+    "headPre": "See it with your fleet and ",
+    "headEm": "your volume",
+    "cta": "Book a demo with your real fleet",
     "note": "We set up the demo with your jet skis, your bases and your real volume · 30 minutes · no commitment",
     "calendar": {
       "label": "Schedule demo",
@@ -1468,10 +1659,16 @@
       "month": "May · 2026",
       "timeLabel": "Time · CET",
       "confirm": "Confirm · May 15 · {time}"
-    }
+    },
+    "headPost": ".",
+    "points": [
+      "Your jet skis, your bases and your prices, loaded for the demo.",
+      "The whole process on your channels: WhatsApp, website, kiosk and front desk.",
+      "What you would pay, with your numbers."
+    ]
   },
   "footer": {
-    "tagline": "The operating system for high-volume watercraft rental companies. Built in Valencia, operated across the Mediterranean.",
+    "tagline": "Less work per booking, on every channel. For high-volume water activity operators. Built in Valencia.",
     "narrativa": "See the narrative",
     "langLabel": "Language",
     "legal": "© 2026 Solnow",
@@ -1816,9 +2013,9 @@
           "d": "with the logbook filled in automatically"
         },
         {
-          "k": "≈ 450 h",
+          "k": "≈ 476 h",
           "u": "of work a month nobody had to do",
-          "d": "estimated, across front desk and WhatsApp: three full-time people"
+          "d": "estimated: WhatsApp, contracts and boarding"
         }
       ],
       "caseSlug": "caso-de-exito-marinajets",
@@ -4971,13 +5168,13 @@
     },
     "marinajets": {
       "meta": {
-        "title": "Case study: Grupo Marina Jets, ≈450 h of work saved in August",
-        "description": "August 2026 at Grupo Marina Jets, 8 bases: the AI replies in 9 seconds, handles 60% of sales turns on WhatsApp and closes 34% of conversations on its own. Around 450 hours a month of counter and WhatsApp work nobody had to do.",
-        "ogTitle": "Grupo Marina Jets: ≈450 h of work saved in August"
+        "title": "Case study: Grupo Marina Jets, ≈476 h of work saved in August",
+        "description": "August 2026 at Grupo Marina Jets, 8 bases: the AI replies in 9 seconds, handles 60% of sales turns on WhatsApp and closes 34% of conversations on its own. Around 476 hours of paperwork the team did not do in August.",
+        "ogTitle": "Grupo Marina Jets: ≈476 h of work saved in August"
       },
       "hero": {
         "eyebrow": "CASE STUDY · GRUPO MARINA JETS",
-        "h1": "Grupo Marina Jets: ≈450 h of work saved in August",
+        "h1": "Grupo Marina Jets: ≈476 h of work saved in August",
         "lede": "Grupo Marina Jets runs 8 jet ski and water activity bases in the Mediterranean, with a lot of counter work. This is what Solnow took off the team's hands over the 2026 season, with production data.",
         "updated": "August 2026 data",
         "readingTime": "3 min read",
@@ -5012,9 +5209,9 @@
             },
             {
               "type": "feature",
-              "value": "≈ 450 h",
+              "value": "≈ 476 h",
               "label": "a month · estimated",
-              "text": "of counter and WhatsApp work nobody did in August. That's three full-time people they didn't have to hire, train or fit into an August rota."
+              "text": "of paperwork the team did not do in August: 114 on WhatsApp, 232 on contracts signed from home and 130 on boarding."
             },
             {
               "type": "callout",
@@ -6277,7 +6474,7 @@
             "d": "Moraira Boats"
           },
           {
-            "k": "≈ 450 h",
+            "k": "≈ 476 h",
             "u": "a month nobody had to work",
             "d": "Grupo Marina Jets"
           },

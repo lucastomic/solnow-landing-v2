@@ -1,6 +1,6 @@
 'use client';
+import { Logo } from '@/components/Logo';
 import { useState } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { productPath, type ProductGraphContent, type ProductKey } from '@/content/products';
 import { layout, buildEdges, NODE_STAGE, V_CHANNELS_ROOMY, type Orientation, type PlacedNode } from '@/components/product/flowLayout';
@@ -219,7 +219,7 @@ export default function FlowGraph({
                 }),
               }}
             >
-              <Image src="/logo_color.png" alt="" width={120} height={119} />
+              <Logo variant="symbol" width={120} alt="" style={{ width: '100%' }} />
             </div>
           )}
 

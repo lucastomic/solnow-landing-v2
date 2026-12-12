@@ -28,7 +28,7 @@ const pct = (v: number) => `${String(v * 100).replace('.', ',')}%`;
  * competiría en hreflang con esta.
  */
 
-const TITLE = 'Calcula lo que te costaría SolNow';
+const TITLE = 'Calcula lo que te costaría Solnow';
 const DESCRIPTION =
   'Cinco datos y ves tu precio: coste anual, desglose por canal, calendario de pagos mes a mes y lo que pagarías con FareHarbor, Regiondo o TuriTop —y qué cubre cada una. Sin dejar el email.';
 
@@ -75,7 +75,7 @@ function OfferJsonLd() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
-    name: 'SolNow',
+    name: 'Solnow',
     applicationCategory: 'BusinessApplication',
     operatingSystem: 'Web',
     url: `${SITE_URL}/es/calculator`,
@@ -127,7 +127,7 @@ export default async function CalculatorRoute({
             <div style={{ maxWidth: 760, display: 'flex', flexDirection: 'column', gap: 18 }}>
               <span className="eyebrow">Calculadora de precio</span>
               <h1 className="h-1">
-                Lo que te costaría SolNow, <span className="serif">con tus números</span>
+                Lo que te costaría Solnow, <span className="serif">con tus números</span>
               </h1>
               <p className="lede">
                 Cinco datos y lo ves entero: el coste del año, de qué se compone, qué pagas cada mes

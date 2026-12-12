@@ -1,6 +1,6 @@
 'use client';
 import { useState, useEffect } from 'react';
-import Image from 'next/image';
+import { Logo } from '@/components/Logo';
 import { usePathname } from 'next/navigation';
 import { useT, useLocale } from '@/i18n/I18nProvider';
 import { pricingPath } from '@/content/pricingRoute';
@@ -39,7 +39,7 @@ export default function Nav() {
 
   const items: [string, string][] = [
     [t('nav.producto'), anchor('#producto')],
-    [t('nav.comparativa'), anchor('#comparativa')],
+    [t('nav.resultados'), anchor('#resultados')],
     [t('nav.pricing'), pricingPath(locale)],
     [t('nav.implementacion'), anchor('#implementacion')],
     [t('nav.faq'), anchor('#faq')],
@@ -53,10 +53,10 @@ export default function Nav() {
         left: 0,
         right: 0,
         zIndex: 50,
-        transition: 'background .25s ease, border-color .25s ease, backdrop-filter .25s ease',
-        background: scrolled || open ? 'rgba(247,247,247,0.82)' : 'transparent',
-        backdropFilter: scrolled || open ? 'blur(20px) saturate(140%)' : 'none',
-        WebkitBackdropFilter: scrolled || open ? 'blur(20px) saturate(140%)' : 'none',
+        // Fondo sólido al hacer scroll, sin desenfoque: el manual de marca
+        // descarta el efecto cristal.
+        transition: 'background .25s ease, border-color .25s ease',
+        background: scrolled || open ? 'var(--bg)' : 'transparent',
         borderBottom: scrolled || open ? '1px solid var(--line)' : '1px solid transparent',
       }}
     >
@@ -67,17 +67,7 @@ export default function Nav() {
           style={{ display: 'inline-flex', alignItems: 'center' }}
           onClick={() => setOpen(false)}
         >
-          <Image
-            src="/hollow_logo_name_color.webp"
-            alt="Solnow"
-            width={162}
-            height={28}
-            priority
-            // Dimensionado por ancho: `globals.css` aplica `max-width:100%` a
-            // todas las imágenes, así que fijar el alto dejaba las dos
-            // dimensiones en conflicto. El alto sale del ratio (162/5.78 ≈ 28).
-            style={{ width: 162, height: 'auto' }}
-          />
+          <Logo priority />
         </a>
 
         <nav className="r-nav-desktop" style={{ display: 'flex', alignItems: 'center', gap: 28 }}>

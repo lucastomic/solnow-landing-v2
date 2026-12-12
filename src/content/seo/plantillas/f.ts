@@ -81,7 +81,7 @@ const QUIOSCOS: Record<QuioscoId, Quiosco> = {
     dato: [
       {
         type: 'p',
-        text: 'Grupo Marina Jets, con ocho bases de motos de agua y actividades en el Mediterráneo, ahorró ≈450 horas de trabajo en agosto con Solnow, según su caso de éxito. Es la cifra de todo el sistema, no solo del modo kiosko.',
+        text: 'Grupo Marina Jets, con ocho bases de motos de agua y actividades en el Mediterráneo, ahorró ≈476 horas de trabajo en agosto con Solnow, según su caso de éxito. Es la cifra de todo el sistema, no solo del modo kiosko.',
       },
       pendiente('motos de agua'),
     ],

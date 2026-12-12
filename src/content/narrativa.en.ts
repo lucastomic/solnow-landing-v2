@@ -3,7 +3,7 @@ import { PLANS, RATES, SEASON_DISCOUNT } from '@/lib/pricingCalc';
 import type { Chapter, NarrativaUI, ZoomAreaCard } from '@/content/narrativa';
 
 /**
- * The SolNow sales narrative in English. Same structure, ids and levels as the
+ * The Solnow sales narrative in English. Same structure, ids and levels as the
  * Spanish original in `narrativa.ts`: a slide id (`chapter-index`) means the
  * same slide in both languages, so a presenter selection carries over when the
  * language is switched. Figures are the same; only the words change.
@@ -228,7 +228,7 @@ export const CHAPTERS_EN: Chapter[] = [
         kind: 'title',
         title: 'The same process in every channel: choose, give the details, pay and sign.',
         em: 'The same process',
-        lede: 'SolNow takes every prospect to a booking that is ready to board. The process is the same in every channel; what changes is who does it.',
+        lede: 'Solnow takes every prospect to a booking that is ready to board. The process is the same in every channel; what changes is who does it.',
       },
       {
         kind: 'story',
@@ -254,7 +254,7 @@ export const CHAPTERS_EN: Chapter[] = [
             title: 'They all end the same way',
             bullets: [
               'The customer arrives with their QR, **boards with one scan**, and the logbook fills itself in.',
-              'In this industry booking was never short: there is a legal contract, mandatory details, minors and a logbook. **SolNow carries all of that inside the process**, and every channel sells from the same calendar.',
+              'In this industry booking was never short: there is a legal contract, mandatory details, minors and a logbook. **Solnow carries all of that inside the process**, and every channel sells from the same calendar.',
               'So there is very little left to finish by hand afterwards, and no channel steps on another.',
             ],
             nodes: ['cobro', 'contrato', 'qr'],
@@ -391,7 +391,7 @@ export const CHAPTERS_EN: Chapter[] = [
           },
         ],
       },
-      { kind: 'logos', title: 'Operators already running on SolNow', level: 2 },
+      { kind: 'logos', title: 'Operators already running on Solnow', level: 2 },
     ],
   },
   {
@@ -400,7 +400,7 @@ export const CHAPTERS_EN: Chapter[] = [
     slides: [
       {
         kind: 'title',
-        title: `One fee per base and a percentage only on what SolNow sells: ${pct(RATES.web)} + ${pct(RATES.agent)}.`,
+        title: `One fee per base and a percentage only on what Solnow sells: ${pct(RATES.web)} + ${pct(RATES.agent)}.`,
         em: `${pct(RATES.web)} + ${pct(RATES.agent)}`,
       },
       {
@@ -420,7 +420,7 @@ export const CHAPTERS_EN: Chapter[] = [
           {
             k: pct(RATES.agent),
             h: 'AI agent, kiosk at your base and OTAs',
-            p: 'Where SolNow takes part in your sale.',
+            p: 'Where Solnow takes part in your sale.',
           },
           {
             k: '0%',
@@ -459,7 +459,7 @@ export const APPENDIX_EN: Chapter[] = [
           {
             k: '“And in winter?”',
             h: `The fee is ${eur(PLANS.escalar.monthly.first)} a month for the first base`,
-            p: 'The rest is a percentage only on what SolNow sells. No minimums: in winter the invoice goes down on its own.',
+            p: 'The rest is a percentage only on what Solnow sells. No minimums: in winter the invoice goes down on its own.',
           },
         ],
       },
@@ -468,7 +468,7 @@ export const APPENDIX_EN: Chapter[] = [
 ];
 
 export const UI_EN: NarrativaUI = {
-  meta: { title: 'The SolNow narrative', description: 'The SolNow sales narrative, in the order the operator needs to hear it.' },
+  meta: { title: 'The Solnow narrative', description: 'The Solnow sales narrative, in the order the operator needs to hear it.' },
   cover: {
     title: 'From prospect to a booking that is ready to board, with the least human work.',
     em: 'a booking that is ready to board',
@@ -476,7 +476,7 @@ export const UI_EN: NarrativaUI = {
   },
   rail: { chapters: 'Chapters', appendix: 'Appendix' },
   logos: { inProduction: 'In production' },
-  price: { eyebrow: 'Fee per base · Escalar', variable: 'A percentage only on what SolNow sells', allIncluded: 'No minimums.' },
+  price: { eyebrow: 'Fee per base · Escalar', variable: 'A percentage only on what Solnow sells', allIncluded: 'No minimums.' },
   zoom: { close: 'Close', hint: 'Esc to go back to the map', nodeAria: 'see in detail' },
   presenter: {
     title: 'Presenter mode',
@@ -531,7 +531,7 @@ export const UI_EN: NarrativaUI = {
     roiHires: 'People you do not have to hire',
     roiLost: 'Bookings that go cold today and the follow-up recovers',
     roiTotal: 'What you get back per season',
-    roiPay: 'What SolNow charges a year, your share and your customer’s',
+    roiPay: 'What Solnow charges a year, your share and your customer’s',
     roiBig: 'estimated return on what you pay. Not counting what is never measured: till, nights, languages.',
     hint: 'The same formulas as the website · Estimate using the narrative’s units · Esc to go back',
   },

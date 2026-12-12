@@ -2,7 +2,7 @@ import type { ProductKey } from '@/content/products';
 import { PLANS, RATES, SEASON_DISCOUNT } from '@/lib/pricingCalc';
 
 /**
- * La narrativa comercial de SolNow, en el orden en que el operador la tiene que
+ * La narrativa comercial de Solnow, en el orden en que el operador la tiene que
  * oír (Kazanjy): problema → quién → coste → cómo se resuelve hoy → qué cambió →
  * cómo funciona → prueba → precio. La lee el tour de `/es/narrativa`.
  *
@@ -359,7 +359,7 @@ export interface NarrativaUI {
 }
 
 export const UI_ES: NarrativaUI = {
-  meta: { title: 'La narrativa de SolNow', description: 'La narrativa comercial de SolNow, en el orden en que el operador la tiene que oír.' },
+  meta: { title: 'La narrativa de Solnow', description: 'La narrativa comercial de Solnow, en el orden en que el operador la tiene que oír.' },
   cover: {
     title: 'De interesado a reserva lista para embarcar, con el mínimo trabajo humano.',
     em: 'reserva lista para embarcar',
@@ -367,7 +367,7 @@ export const UI_ES: NarrativaUI = {
   },
   rail: { chapters: 'Capítulos', appendix: 'Apéndice' },
   logos: { inProduction: 'En producción' },
-  price: { eyebrow: 'Cuota por base · Escalar', variable: 'Un porcentaje solo sobre lo que vende SolNow', allIncluded: 'Sin mínimos.' },
+  price: { eyebrow: 'Cuota por base · Escalar', variable: 'Un porcentaje solo sobre lo que vende Solnow', allIncluded: 'Sin mínimos.' },
   zoom: { close: 'Cerrar', hint: 'Esc para volver al grafo', nodeAria: 'ver en detalle' },
   presenter: {
     title: 'Modo presentador',
@@ -422,7 +422,7 @@ export const UI_ES: NarrativaUI = {
     roiHires: 'Gente que no hay que contratar',
     roiLost: 'Reservas que hoy se enfrían y el persigue recupera',
     roiTotal: 'Lo que recuperas por temporada',
-    roiPay: 'Lo que cobra SolNow al año, tu parte y la de tu cliente',
+    roiPay: 'Lo que cobra Solnow al año, tu parte y la de tu cliente',
     roiBig: 'de retorno estimado sobre lo que pagas. Sin contar lo que no se mide: caja, noche, idiomas.',
     hint: 'Las mismas fórmulas que la web · Estimación con las unidades de la narrativa · Esc para volver',
   },
@@ -630,7 +630,7 @@ export const CHAPTERS: Chapter[] = [
         kind: 'title',
         title: 'El mismo proceso en todos los canales: elegir, dar los datos, pagar y firmar.',
         em: 'El mismo proceso',
-        lede: 'SolNow lleva a cada interesado hasta una reserva lista para embarcar. El proceso es el mismo en todos los canales; lo que cambia es quién lo hace.',
+        lede: 'Solnow lleva a cada interesado hasta una reserva lista para embarcar. El proceso es el mismo en todos los canales; lo que cambia es quién lo hace.',
       },
       {
         kind: 'story',
@@ -656,7 +656,7 @@ export const CHAPTERS: Chapter[] = [
             title: 'Todas terminan igual',
             bullets: [
               'El cliente llega con su QR, **embarca con un escaneo** y el libro de registro se rellena solo.',
-              'En este sector reservar nunca fue corto: hay contrato legal, datos obligatorios, menores y libro de registro. **SolNow lleva todo eso dentro del proceso**, y todos los canales venden del mismo calendario.',
+              'En este sector reservar nunca fue corto: hay contrato legal, datos obligatorios, menores y libro de registro. **Solnow lleva todo eso dentro del proceso**, y todos los canales venden del mismo calendario.',
               'Por eso queda muy poco que terminar a mano después, y ningún canal pisa a otro.',
             ],
             nodes: ['cobro', 'contrato', 'qr'],
@@ -798,7 +798,7 @@ export const CHAPTERS: Chapter[] = [
           },
         ],
       },
-      { kind: 'logos', title: 'Operadores que ya trabajan con SolNow', level: 2 },
+      { kind: 'logos', title: 'Operadores que ya trabajan con Solnow', level: 2 },
     ],
   },
   {
@@ -807,7 +807,7 @@ export const CHAPTERS: Chapter[] = [
     slides: [
       {
         kind: 'title',
-        title: `Una cuota por base y un porcentaje solo sobre lo que vende SolNow: ${pct(RATES.web)} + ${pct(RATES.agent)}.`,
+        title: `Una cuota por base y un porcentaje solo sobre lo que vende Solnow: ${pct(RATES.web)} + ${pct(RATES.agent)}.`,
         em: `${pct(RATES.web)} + ${pct(RATES.agent)}`,
       },
       {
@@ -827,7 +827,7 @@ export const CHAPTERS: Chapter[] = [
           {
             k: pct(RATES.agent),
             h: 'Agente de IA, kiosko en tu base y OTAs',
-            p: 'Donde SolNow participa en tu venta.',
+            p: 'Donde Solnow participa en tu venta.',
           },
           {
             k: '0 %',
@@ -851,7 +851,7 @@ export const CLOSING = {
   id: 'frase',
   label: 'La frase',
   quote:
-    'Cada reserva pide demasiado trabajo humano, y a decenas al día eso convierte a tu equipo en el cuello de botella. SolNow lleva a cada interesado hasta una reserva lista para embarcar por el mismo proceso (elegir, dar los datos, pagar y firmar) en el WhatsApp, el mostrador, un kiosko o la web, con el mínimo trabajo de tu equipo. Tu gente deja los trámites y se dedica al cliente. En Banana, en agosto, fueron 476 horas.',
+    'Cada reserva pide demasiado trabajo humano, y a decenas al día eso convierte a tu equipo en el cuello de botella. Solnow lleva a cada interesado hasta una reserva lista para embarcar por el mismo proceso (elegir, dar los datos, pagar y firmar) en el WhatsApp, el mostrador, un kiosko o la web, con el mínimo trabajo de tu equipo. Tu gente deja los trámites y se dedica al cliente. En Banana, en agosto, fueron 476 horas.',
 };
 
 /**
@@ -881,7 +881,7 @@ export const APPENDIX: Chapter[] = [
           {
             k: '«¿Y en invierno?»',
             h: `La cuota es ${eur(PLANS.escalar.monthly.first)} al mes por la primera base`,
-            p: 'El resto es un porcentaje solo sobre lo que vende SolNow. Sin mínimos: en invierno la factura baja sola.',
+            p: 'El resto es un porcentaje solo sobre lo que vende Solnow. Sin mínimos: en invierno la factura baja sola.',
           },
         ],
       },
