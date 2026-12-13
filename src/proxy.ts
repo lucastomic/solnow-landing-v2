@@ -3,6 +3,7 @@ import type { NextRequest } from "next/server";
 import { locales, defaultLocale, isLocale, type Locale } from "@/i18n/config";
 import { EN_REDIRECTS, EN_REWRITES, localizedSlug } from "@/content/guides";
 import { GUIDES_INDEX_SLUG, guidesIndexPath } from "@/content/guidesRoute";
+import { pricingPath } from "@/content/pricingRoute";
 import {
   LEGACY_SLUGS,
   PRODUCT_BASE,
@@ -44,10 +45,48 @@ const ES_ONLY_ROUTES = new Set(["calculator"]);
  */
 const CASE_MARINAJETS = (locale: Locale) => `/${locale}/${localizedSlug("marinajets", locale)}`;
 
+const guide = (key: Parameters<typeof localizedSlug>[0]) => (locale: Locale) =>
+  `/${locale}/${localizedSlug(key, locale)}`;
+
+/**
+ * La clave es la ruta sin el prefijo de idioma, y vale con prefijo (`/es/…`,
+ * `/en/…`) o sin él. Puede tener varios segmentos.
+ *
+ * Además de las de arriba, las URLs de la web anterior que Search Console
+ * sigue dando como 404 (dic-2026):
+ *
+ * - `soluciones/*`: una página por actividad → la guía de esa actividad; el
+ *   índice `soluciones` → el hub de producto.
+ * - `producto/*`: cuatro áreas que ya no existen como tales (gestión,
+ *   integraciones, venta y postventa automatizadas) → el hub de producto.
+ *   También bajo `product/` para `/en/product/…`; el resto de combinaciones de
+ *   carpeta e idioma ya las resuelve el bloque de producto de `proxy`.
+ * - `modelo`: el modelo de precios → la página de precios.
+ * - `suite/reservas`: el motor de reservas → su área de producto.
+ */
+const LEGACY_PRODUCT_AREAS = [
+  "gestion-automatizada",
+  "integraciones",
+  "venta-automatizada",
+  "postventa-automatizada",
+];
+
 const LEGACY_ROUTES: Record<string, (locale: Locale) => string> = {
   "como-funciona": (locale) => productHubPath(locale),
   "caso-de-exito-banana-summer": CASE_MARINAJETS,
   "banana-summer-case-study": CASE_MARINAJETS,
+  soluciones: (locale) => productHubPath(locale),
+  "soluciones/alquiler-motos-de-agua": guide("software"),
+  "soluciones/charter-nautico": guide("charter"),
+  "soluciones/alquiler-kayak-paddle-surf": guide("kayak"),
+  "soluciones/excursiones-catamaran": guide("catamaran"),
+  ...Object.fromEntries(
+    LEGACY_PRODUCT_AREAS.flatMap((slug) =>
+      locales.map((l) => [`${PRODUCT_BASE[l]}/${slug}`, (locale: Locale) => productHubPath(locale)])
+    )
+  ),
+  modelo: (locale) => pricingPath(locale),
+  "suite/reservas": (locale) => productPath("motor", locale),
 };
 
 export function proxy(request: NextRequest) {
@@ -62,9 +101,9 @@ export function proxy(request: NextRequest) {
   // redirigen a la página que de verdad las reemplaza.
   //
   // Regla: ninguna ruta pública se elimina sin dejar un 301 a su reemplazo.
-  const legacyLocale = parts.length === 2 && isLocale(parts[0]) ? parts[0] : undefined;
-  const legacySeg = legacyLocale ? parts[1] : parts.length === 1 ? parts[0] : undefined;
-  if (legacySeg && legacySeg in LEGACY_ROUTES) {
+  const legacyLocale = parts.length >= 2 && isLocale(parts[0]) ? parts[0] : undefined;
+  const legacySeg = (legacyLocale ? parts.slice(1) : parts).join("/");
+  if (legacySeg && Object.hasOwn(LEGACY_ROUTES, legacySeg)) {
     // Sin locale en la URL se negocia por cabecera, para resolver en un solo
     // salto en vez de encadenar el 301 de locale con el de la ruta.
     const locale = (legacyLocale ?? pickLocale(request)) as Locale;
