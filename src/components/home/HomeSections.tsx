@@ -8,6 +8,7 @@ import { LazyAreaMock } from '@/components/lp/LazyAreaMock';
 import { FlowStory } from '@/components/narrativa/FlowStory';
 import { getStoryGraph } from '@/components/narrativa/storyGraph';
 import { CLIENT_LOGOS } from '@/components/sections/clientLogos';
+import { Waves } from './Waves';
 import './home.css';
 
 /**
@@ -101,6 +102,7 @@ export async function HomeHero({ locale }: { locale: Locale }) {
           </ul>
         </div>
       </div>
+      <Waves at="bottom" />
     </section>
   );
 }
@@ -150,7 +152,15 @@ export async function Story({ locale }: { locale: Locale }) {
         nodeCards={nodeCards}
         zoom={zoom}
         captions
+        backdrop={
+          <div key="sea" className="hm-sea" aria-hidden>
+            <div className="hm-sea-water">
+              <Waves at="crest" />
+            </div>
+          </div>
+        }
       />
+      <Waves at="bottom" />
     </section>
   );
 }
@@ -269,6 +279,7 @@ export async function Ready({ locale }: { locale: Locale }) {
   >('home.ready');
   return (
     <section className="hm-ready">
+      <Waves at="top" />
       <div className="container hm-ready-grid">
         <div className="hm-ready-copy reveal">
           <h2 className="h-1">
@@ -302,6 +313,7 @@ export async function Ready({ locale }: { locale: Locale }) {
           </div>
         </div>
       </div>
+      <Waves at="bottom" />
     </section>
   );
 }

@@ -40,6 +40,7 @@ export function FlowStory({
   nodeCards,
   zoom,
   captions = false,
+  backdrop,
 }: {
   graph: ProductGraphContent;
   locale: Locale;
@@ -55,6 +56,8 @@ export function FlowStory({
    * lleva (lo cuenta quien presenta); la home sí, porque nadie la narra.
    */
   captions?: boolean;
+  /** Fondo del panel fijo, detrás del grafo (la home pinta ahí el agua). */
+  backdrop?: React.ReactNode;
 }) {
   const [active, setActive] = useState(-1);
   const [zoomed, setZoom] = useState<{ area: ProductKey; node: string } | null>(null);
@@ -141,7 +144,8 @@ export function FlowStory({
       {/* En escritorio el grafo va solo y centrado: es una presentación que
           se cuenta de viva voz, y el texto al lado no se leía. Cada paso sigue
           construyendo el grafo y encendiendo sus nodos. */}
-      <div className="tour-story-panel" data-side={captions && step ? 'right' : 'none'} data-outro={active >= 0 || undefined}>
+      <div className="tour-story-panel" data-side={captions && step ? 'right' : 'none'} data-outro={active >= 0 || undefined} data-step={active}>
+        {backdrop}
         <div className="tour-story-intro container" data-on={active < 0 || undefined} aria-hidden={active >= 0}>
           <h3 className="h-1" style={{ margin: 0, fontSize: 'clamp(26px, 3.2vw, 42px)' }}>
             {intro.title}
