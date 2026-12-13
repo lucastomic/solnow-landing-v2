@@ -10,7 +10,7 @@
   },
   "jsonLd": {
     "orgName": "Solnow",
-    "orgDescription": "Solnow is a booking and operations platform for high-volume watersports operators (jet ski rentals, boat tours, parasailing) with POS, QR self-check-in, and a WhatsApp AI agent.",
+    "orgDescription": "Solnow es un software de reservas para empresas de actividades acuáticas con alto volumen (motos de agua, alquiler de barcos, kayak, parasailing y excursiones en barco por plazas). Lleva cada reserva por el mismo proceso en WhatsApp, web, kiosco, mostrador y colaboradores, hasta dejarla lista para embarcar, con el mínimo trabajo del equipo.",
     "appName": "Solnow",
     "appDescription": "Software de reservas para empresas de actividades acuáticas con alto volumen: el mismo proceso (elegir, dar los datos, pagar y firmar) en WhatsApp con un vendedor de IA, web, kiosco, mostrador y colaboradores, hasta la reserva lista para embarcar.",
     "appCategory": "BusinessApplication"
@@ -1339,6 +1339,26 @@
     "eyebrow": "Preguntas",
     "title": "Preguntas frecuentes",
     "items": [
+      {
+        "q": "¿Qué es Solnow?",
+        "a": "Solnow es un software de reservas para empresas de actividades acuáticas con alto volumen: motos de agua, alquiler de barcos con y sin patrón, kayak, parasailing y excursiones en barco por plazas. Lleva cada reserva por el mismo proceso (elegir, dar los datos, pagar y firmar) entre por donde entre: WhatsApp, web, kiosco, mostrador o colaboradores. El cliente llega con la reserva lista para embarcar y tu equipo hace el mínimo trabajo en cada una."
+      },
+      {
+        "q": "¿En qué se diferencia de un motor de reservas como FareHarbor o TuriTop?",
+        "a": "Un motor de reservas resuelve la reserva por la web. Solnow reduce el trabajo de tu equipo en cada reserva, entre por donde entre (mostrador, WhatsApp, web, kiosco o colaboradores), y la deja lista para embarcar: datos, pago y contrato firmado. Y a quien preguntó y no terminó de reservar, la IA le vuelve a escribir."
+      },
+      {
+        "q": "¿Qué hace la IA de WhatsApp?",
+        "a": "Atiende el WhatsApp de tu negocio como un vendedor conectado a tu operación: confirma la disponibilidad en el chat, recoge los datos del cliente y le manda un enlace que es solo para pagar. Si tú lo permites, también deja reservas confirmadas para pagar en la base. Y si el cliente se queda en silencio, le vuelve a escribir."
+      },
+      {
+        "q": "¿Qué es el kiosco?",
+        "a": "Una pantalla de autoservicio en tu base o en un punto de venta tuyo. El cliente que llega sin reserva elige y paga solo, sin hacer cola ni ocupar a un empleado, y completa sus datos en su móvil con el QR que le sale al terminar."
+      },
+      {
+        "q": "¿Puede un cliente reservar desde ChatGPT?",
+        "a": "Si un asistente como ChatGPT llega a tu web, puede consultar tus salidas y precios reales y darle al cliente un enlace directo a tu checkout. La reserva se crea cuando el cliente abre ese enlace y paga; el asistente no cobra por su cuenta. Que el asistente encuentre tu web depende de él; Solnow le deja dicho dónde consultar tu disponibilidad."
+      },
       {
         "q": "¿Cuánto cuesta Solnow?",
         "a": "Una cuota fija por base, desde 99 € al mes, y una tarifa por canal igual en los dos planes: 0 % en lo que vende tu equipo, también con el enlace de pago que envía; 1 % en el agente de IA, el kiosco en tu base y las OTAs, y 3 % en la web y en lo que el agente cobra online, que paga tu cliente como gastos de gestión, en línea aparte."

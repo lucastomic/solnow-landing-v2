@@ -10,7 +10,7 @@
   },
   "jsonLd": {
     "orgName": "Solnow",
-    "orgDescription": "Solnow is a booking and operations platform for high-volume watersports operators (jet ski rentals, boat tours, parasailing) with POS, QR self-check-in, and a WhatsApp AI agent.",
+    "orgDescription": "Solnow is booking software for high-volume water activity operators (jet ski rental, boat hire, kayak, parasailing and seat-based boat trips). It takes every booking through the same process on WhatsApp, website, kiosk, front desk and partners, through to a booking that is ready to board, with the least work from the operator's team.",
     "appName": "Solnow",
     "appDescription": "Booking software for high-volume water activity operators: the same process (choose, give the details, pay and sign) on WhatsApp with an AI salesperson, website, kiosk, front desk and partners, through to a booking that is ready to board.",
     "appCategory": "BusinessApplication"
@@ -1339,6 +1339,26 @@
     "eyebrow": "Questions",
     "title": "Frequently asked questions",
     "items": [
+      {
+        "q": "What is Solnow?",
+        "a": "Solnow is booking software for high-volume water activity operators: jet ski rental, skippered and self-drive boat hire, kayak, parasailing and seat-based boat trips. It takes every booking through the same process (choose, give the details, pay and sign) whichever way it comes in: WhatsApp, website, kiosk, front desk or partners. The customer arrives with a booking that is ready to board, and your team does the least possible work on each one."
+      },
+      {
+        "q": "How is it different from a booking engine like FareHarbor or TuriTop?",
+        "a": "A booking engine handles the booking on your website. Solnow cuts the work your team does on every booking, whichever way it comes in (front desk, WhatsApp, website, kiosk or partners), and leaves it ready to board: details, payment and signed contract. And when someone asked and never finished booking, the AI writes to them again."
+      },
+      {
+        "q": "What does the WhatsApp AI do?",
+        "a": "It answers your business WhatsApp like a salesperson connected to your operation: it confirms availability in the chat, collects the customer's details and sends a link that is only for paying. If you allow it, it also confirms bookings to be paid at the base. And if the customer goes quiet, it writes to them again."
+      },
+      {
+        "q": "What is the kiosk?",
+        "a": "A self-service screen at your base or at a point of sale of yours. A customer who arrives without a booking chooses and pays on their own, without queuing or taking up a member of staff, and completes their details on their phone with the QR code shown at the end."
+      },
+      {
+        "q": "Can a customer book from ChatGPT?",
+        "a": "If an assistant such as ChatGPT reaches your website, it can check your real departures and prices and give the customer a direct link to your checkout. The booking is created when the customer opens that link and pays; the assistant does not take payment itself. Whether the assistant finds your site is up to the assistant; Solnow tells it where to check your availability."
+      },
       {
         "q": "How much does Solnow cost?",
         "a": "A fixed fee per base, from €99 a month, and a per-channel rate that is the same in both plans: 0% on what your team sells, payment links it sends included; 1% on the AI agent, the kiosk at your base and OTAs; and 3% on the website and on what the agent collects online, paid by your customer as a booking fee on a separate line."
@@ -3510,8 +3530,8 @@
     },
     "software": {
       "meta": {
-        "title": "Jet Ski Rental Software: What It Must Do (2026 Checklist)",
-        "description": "Jet ski rental software should sell online and on WhatsApp, get contracts signed on the customer's phone, digitize walk-ins and show every craft and base live. 8-point checklist.",
+        "title": "Jet Ski Rental Software: Bookings, Contracts & POS | Solnow",
+        "description": "Jet ski rental software for high-volume operators: online and WhatsApp bookings, contracts signed on the customer's phone, walk-in POS and a live view of every craft.",
         "ogTitle": "Jet ski rental software: the 2026 checklist"
       },
       "hero": {
@@ -4683,8 +4703,8 @@
     },
     "parasailing": {
       "meta": {
-        "title": "Parasailing Booking Software: Sell Seats per Flight, Not Tickets",
-        "description": "Book parasail flights by boat capacity and harness combination, collect waivers before the dock, rebook weather-cancelled flights in one go and sell walk-ups at the dock.",
+        "title": "Parasailing Booking & Ticketing Software for Operators | Solnow",
+        "description": "Parasailing booking and ticketing software: sell seats per flight by boat capacity, collect waivers before the dock and rebook weather-cancelled flights in one go.",
         "ogTitle": "Parasailing booking software: seats per flight, not tickets"
       },
       "hero": {

@@ -116,9 +116,12 @@ export default async function LocaleLayout({
         description: j.orgDescription,
         areaServed: "Mediterranean",
         foundingLocation: "Valencia, ES",
-        // TODO(SEO §5.1): add LinkedIn, Capterra and GetApp profile URLs here
-        // once available — they reinforce the entity for search engines/LLMs.
-        sameAs: ["https://www.instagram.com/solnow.io"],
+        // TODO(SEO §5.1): add Capterra and GetApp profile URLs here once
+        // available — they reinforce the entity for search engines/LLMs.
+        sameAs: [
+          "https://www.instagram.com/solnow.io",
+          "https://www.linkedin.com/company/solnowio",
+        ],
       },
       {
         "@type": "WebSite",

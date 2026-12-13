@@ -8,7 +8,11 @@
     "start": "next start",
     "lint": "eslint",
     "generate:contract": "node scripts/generate-contract-pdf.mjs",
-    "generate:seo": "node --experimental-strip-types --no-warnings scripts/seo/generate-downloads.mjs"
+    "generate:seo": "node --experimental-strip-types --no-warnings scripts/seo/generate-downloads.mjs",
+    "seo:lastmod": "node --experimental-strip-types --no-warnings scripts/seo/lastmod.mjs",
+    "seo:lastmod:check": "node --experimental-strip-types --no-warnings scripts/seo/lastmod.mjs --check",
+    "seo:llms": "node --experimental-strip-types --no-warnings scripts/seo/llms.mjs",
+    "seo:llms:check": "node --experimental-strip-types --no-warnings scripts/seo/llms.mjs --check"
   },
   "dependencies": {
     "@next/third-parties": "^16.2.9",
