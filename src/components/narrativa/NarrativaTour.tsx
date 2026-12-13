@@ -24,7 +24,7 @@ import { StoryPrint } from '@/components/narrativa/StoryPrint';
  * `plain`, así que su copy sale del diccionario y no se duplica aquí.
  */
 export async function NarrativaTour({ locale }: { locale: Locale }) {
-  const { chapters: CHAPTERS, appendix: APPENDIX, storyLoop, ui } = await getNarrativa(locale);
+  const { chapters: CHAPTERS, appendix: APPENDIX, ui } = await getNarrativa(locale);
   const { graph, areas, nodeCards } = await getStoryGraph(locale);
   // La calculadora de precio del modal usa el copy de `/precios`, resuelto aquí.
   const t = await getT(locale);
