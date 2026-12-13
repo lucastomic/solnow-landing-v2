@@ -291,8 +291,9 @@ a.hm-more:hover svg, .hm-case:hover .hm-more svg { transform: translateX(3px); }
   .hm-ready-grid, .hm-install { grid-template-columns: 1fr; }
   .hm-hero-row { min-height: 0; padding-top: 40px; padding-bottom: 8px; }
   .hm-hero-copy { width: 100%; }
-  .hm-hero-mock { position: relative; top: 0; right: 0; width: 100%; padding: 0 8px 16px; box-sizing: border-box; }
-  .hm-hero-block { top: auto; width: 100%; height: 34%; }
+  /* En móvil, sin bloque azul: el mock va sobre el fondo de la página. */
+  .hm-hero-mock { position: relative; top: 0; right: 0; width: 100%; padding: 8px 8px 16px; box-sizing: border-box; }
+  .hm-hero-block { display: none; }
   .hm-channel, .hm-channel:nth-child(even) { grid-template-columns: 1fr; gap: 24px; }
   .hm-channel:nth-child(even) .hm-channel-art { order: 0; }
   .hm-pass { left: 12px; }
