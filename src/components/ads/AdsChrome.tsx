@@ -1,3 +1,4 @@
+import { Logo } from '@/components/Logo';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { Locale } from '@/i18n/config';
@@ -21,14 +22,7 @@ export function AdsHeader() {
         style={{ display: 'flex', alignItems: 'center', height: 64, paddingTop: 12 }}
       >
         {/* Marca sin enlace: es la landing, no hay a dónde ir desde el logo. */}
-        <Image
-          src="/hollow_logo_name_color.webp"
-          alt="Solnow"
-          width={162}
-          height={28}
-          priority
-          style={{ width: 162, height: 'auto' }}
-        />
+        <Logo priority />
       </div>
     </header>
   );

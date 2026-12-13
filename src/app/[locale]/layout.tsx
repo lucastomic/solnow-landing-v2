@@ -54,10 +54,8 @@ export async function generateMetadata({
     metadataBase: new URL(SITE_URL),
     title: m.title,
     description: m.description,
-    // Iconos a medida, no el logo a pantalla completa. Los tres campos apuntaban
-    // a `logo_color.png` (726×720, 55 KB), que el navegador se bajaba dos veces
-    // por página —una por `icon`, otra por `apple`— para pintarlo a 32 px.
-    // Los genera `scripts/optimize-images.mjs`.
+    // Iconos a medida a partir del símbolo W1 (el favicon, de su versión
+    // reducida). Los genera `scripts/optimize-images.mjs`.
     icons: {
       icon: "/icon-32.png",
       shortcut: "/icon-32.png",
@@ -113,8 +111,8 @@ export default async function LocaleLayout({
         "@id": `${SITE_URL}/#organization`,
         name: j.orgName,
         url: SITE_URL,
-        logo: `${SITE_URL}/assets/solnow-mark.png`,
-        image: `${SITE_URL}/assets/solnow-mark.png`,
+        logo: `${SITE_URL}/icons/icon-512.png`,
+        image: `${SITE_URL}/icons/icon-512.png`,
         description: j.orgDescription,
         areaServed: "Mediterranean",
         foundingLocation: "Valencia, ES",

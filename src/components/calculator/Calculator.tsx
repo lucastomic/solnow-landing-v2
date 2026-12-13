@@ -144,7 +144,7 @@ function CalculatorBody({ locale, initial }: { locale: string; initial: Inputs }
     }).toString();
 
   const mailHref =
-    `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Mi desglose de precio de SolNow')}` +
+    `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Mi desglose de precio de Solnow')}` +
     `&body=${encodeURIComponent(
       [
         'Hola, he calculado mi precio en solnow.io y me gustaría recibir el desglose.',

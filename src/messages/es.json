@@ -1,97 +1,173 @@
 {
   "metadata": {
-    "title": "Solnow — El sistema operativo para flotas de alquiler acuático",
-    "description": "Digitalizamos venta, papeleo, operación en tiempo real y postventa. Para operadores con flotas que ya no escalan con sistemas genéricos.",
+    "title": "Solnow · Reservas en automático para empresas de actividades acuáticas",
+    "description": "Solnow lleva a cada interesado hasta una reserva lista para embarcar por el mismo proceso, en WhatsApp, web, kiosko, mostrador y colaboradores, con el mínimo trabajo de tu equipo.",
     "siteName": "Solnow",
-    "ogImageAlt": "Solnow — el sistema operativo para flotas de alquiler acuático de alto volumen"
+    "ogImageAlt": "Solnow: todos tus canales de reserva, en automático",
+    "ogTitlePre": "Todos tus canales, ",
+    "ogTitleEm": "en automático",
+    "ogTitlePost": "."
   },
   "jsonLd": {
     "orgName": "Solnow",
     "orgDescription": "Solnow is a booking and operations platform for high-volume watersports operators (jet ski rentals, boat tours, parasailing) with POS, QR self-check-in, and a WhatsApp AI agent.",
     "appName": "Solnow",
-    "appDescription": "Plataforma que digitaliza la operación completa de un alquiler acuático: venta con agente de IA en WhatsApp, papeleo automático, operación en vivo multi-base y postventa.",
+    "appDescription": "Software de reservas para empresas de actividades acuáticas con alto volumen: el mismo proceso (elegir, dar los datos, pagar y firmar) en WhatsApp con un vendedor de IA, web, kiosko, mostrador y colaboradores, hasta la reserva lista para embarcar.",
     "appCategory": "BusinessApplication"
   },
   "nav": {
-    "producto": "Producto",
-    "comparativa": "Comparativa",
-    "pricing": "Pricing",
+    "producto": "Cómo funciona",
+    "pricing": "Precios",
     "implementacion": "Implementación",
     "faq": "FAQ",
     "signIn": "Entrar",
     "cta": "Pedir demo",
-    "homeLabel": "Solnow · ir al inicio"
+    "homeLabel": "Solnow · ir al inicio",
+    "resultados": "Resultados"
   },
-  "hero": {
-    "a": {
-      "pre": "Deja de perder reservas ",
-      "em": "sin sumar personal",
-      "post": "",
-      "sub": "Mostrador, web, WhatsApp y colaboradores en un único flujo de reserva, contrato y cobro. Y lo que no cierra solo, el sistema lo persigue."
-    },
-    "b": {
-      "pre": "Tu flota crece. Tu software te ",
-      "em": "frena",
+  "home": {
+    "hero": {
+      "pre": "De interesado a ",
+      "em": "reserva lista para embarcar",
       "post": ".",
-      "sub": "Solnow es el sistema operativo que reemplaza Excel, calendarios y cuatro herramientas inconexas con una única plataforma diseñada para alto volumen multi-base."
+      "tag": "En todos tus canales. En automático.",
+      "ctaPrimary": "Pedir demo",
+      "ctaSecondary": "Ver cómo funciona",
+      "imageAlt": "Una moto de agua sobre el mar en calma al atardecer",
+      "logosLabel": "En producción en",
+      "proofK": "9 de cada 10",
+      "proofText": "reservas del vendedor de IA se pagan sin que tu equipo escriba una palabra.",
+      "proofSource": "Moraira Boats Adventures, agosto de 2026",
+      "lede": "Solnow lleva a cada cliente desde el primer mensaje hasta el muelle, con pago, contrato firmado y QR de embarque. En WhatsApp, web, kiosko, mostrador y colaboradores, con el mínimo trabajo de tu equipo.",
+      "mockAlt": "Un empleado entrega un chaleco a dos clientes en un muelle con motos de agua; alrededor, la reserva por web, WhatsApp, kiosko, mostrador y OTAs"
     },
-    "ctaPrimary": "Pedir demo personalizada",
-    "ctaSecondary": "Ver cómo funciona",
-    "imageAlt": "Clientes recogiendo el chaleco junto a las motos de agua al atardecer, rodeados de las piezas de Solnow: reserva web, agente de WhatsApp con IA, TPV de mostrador, quiosco de autoservicio y conexión con GetYourGuide y Viator."
-  },
-  "painBar": {
-    "headPre": "Si gestionas 30+ reservas al día, ya sabes que sumar volumen significa ",
-    "headEm": "sumar caos. O sumar personal.",
-    "items": [
-      {
-        "k": "50",
-        "u": "consultas/día sin respuesta",
-        "d": "15-25 reservas perdidas a la semana"
-      },
-      {
-        "k": "2-3h",
-        "u": "diarias quemadas",
-        "d": "firmando contratos a mano"
-      },
-      {
-        "k": "0",
-        "u": "visibilidad multi-base",
-        "d": "te enteras cuando ya escaló"
+    "today": {
+      "pre": "Hoy, cada reserva pasa por ",
+      "em": "las manos de tu equipo",
+      "post": ".",
+      "sub": "Solnow existe para eso: menos trabajo por reserva.",
+      "alt": "Un empleado rellena contratos en papel en la caseta mientras una cola de clientes espera en la playa"
+    },
+    "story": {
+      "title": "Todos tus canales se unen en Solnow.",
+      "sub": "Sigue bajando y míralo armarse.",
+      "steps": [
+        {
+          "title": "Entre por donde entre, entra en Solnow.",
+          "p": "WhatsApp, web, asistentes de IA, kiosko, mostrador, colaboradores y OTAs venden del mismo calendario."
+        },
+        {
+          "title": "Y todas siguen el mismo camino.",
+          "p": "Cobro, contrato firmado y check-in con QR: la reserva llega **lista para embarcar**."
+        },
+        {
+          "title": "Tú lo ves todo, sin estar.",
+          "p": "Qué se ha vendido, qué hay en caja y qué está en el agua. Y el vendedor de IA **persigue** a quien se quedó a medias."
+        }
+      ]
+    },
+    "channels": {
+      "pre": "Lo que más ",
+      "em": "quieren nuestros clientes",
+      "post": ".",
+      "more": "Ver cómo funciona",
+      "items": [
+        {
+          "id": "kiosko",
+          "name": "Kiosko",
+          "h": "El cliente elige, paga y firma en la pantalla.",
+          "p": "En tu base quita cola: tu equipo solo entrega la moto. Y en un hotel con el que tengas acuerdo, es un punto de venta tuyo sin poner a nadie allí.",
+          "alt": "Un kiosko de autoservicio junto a la puerta de una base de alquiler de motos de agua"
+        },
+        {
+          "id": "whatsapp",
+          "name": "Vendedor de IA",
+          "h": "Un vendedor de IA que cierra a las 3 de la mañana.",
+          "p": "Responde por WhatsApp, da precio, confirma el hueco y manda el enlace de pago en el mismo chat."
+        }
+      ]
+    },
+    "ready": {
+      "pre": "Todas terminan igual: ",
+      "em": "listas para embarcar",
+      "post": ".",
+      "lede": "El cliente llega con su QR, embarca con un escaneo y el libro de registro se rellena solo.",
+      "alt": "Una empleada consulta en una tableta la operación del día junto a la pantalla de salidas",
+      "pass": {
+        "label": "Reserva lista",
+        "who": "Laura M.",
+        "what": "2 motos de agua · 30 min",
+        "when": "Hoy, 19:00",
+        "checks": [
+          "Pagada",
+          "Contrato firmado",
+          "Datos del libro de registro"
+        ],
+        "scan": "Embarca con un escaneo"
       }
-    ]
-  },
-  "nuclear": {
-    "eyebrow": "Diferenciación",
-    "p1": "Los demás te ayudan a ",
-    "reservar": "reservar.",
-    "p2": "Nosotros te ayudamos a ",
-    "vender": "vender",
-    "ya": "y a",
-    "operar": "operar.",
-    "lede": "Somos los únicos que digitalizamos las cuatro áreas de tu negocio: el agente de IA cierra reservas en WhatsApp 24/7, y el sistema controla la operación en vivo durante la actividad."
-  },
-  "pillars": {
-    "eyebrow": "04 · Por qué somos distintos",
-    "titlePre": "Los demás te ayudan a reservar. Nosotros te ayudamos a vender, operar y ",
-    "titleEm": "cobrar.",
-    "pilarLabel": "PILAR",
-    "items": [
-      {
-        "n": "01",
-        "h": "Tus clientes se gestionan solos, llegues por donde llegues",
-        "s": "Mostrador, web, WhatsApp y colaboradores en un único flujo. El cliente carga sus datos, firma el contrato legal del sector y paga, sin que tu equipo persiga papeles."
-      },
-      {
-        "n": "02",
-        "h": "No te damos un software: te dejamos la operación andando",
-        "s": "Llegamos, instalamos, cargamos la flota, capacitamos y optimizamos. Y solo cobramos cuando tú facturas. Socio de crecimiento, no proveedor."
-      },
-      {
-        "n": "03",
-        "h": "Vertical de actividades acuáticas: tiempo real + IA que cierra",
-        "s": "Dashboard de flota en vivo, QR de embarque y multi-base. Y un agente de IA en WhatsApp que asesora y cierra reservas 24/7, conectado a tu disponibilidad real."
-      }
-    ]
+    },
+    "proof": {
+      "pre": "Ya funciona, ",
+      "em": "en temporada alta",
+      "post": ".",
+      "stats": [
+        {
+          "k": "9 s",
+          "h": "tarda la IA en contestar un WhatsApp. Una persona, 1 h 50."
+        },
+        {
+          "k": "9 de cada 10",
+          "h": "reservas del agente se pagan sin que tu equipo escriba una palabra."
+        },
+        {
+          "k": "≈ 476 h",
+          "h": "de trámites que el equipo de Marina Jets no hizo en agosto."
+        }
+      ],
+      "note": "Agosto de 2026. La primera y la tercera cifra, en Grupo Marina Jets; la segunda, en Moraira Boats Adventures. Las horas son una estimación por minutos de tarea.",
+      "caseCta": "Leer el caso",
+      "cases": [
+        {
+          "key": "marinajets",
+          "name": "Grupo Marina Jets",
+          "line": "8 bases y mucho mostrador: ≈ 476 horas de trámites menos en agosto.",
+          "photoAlt": "Motos de agua de Marina Jets amarradas en el pantalán"
+        },
+        {
+          "key": "moraira",
+          "name": "Moraira Boats Adventures",
+          "line": "1 base, web y agente: 9 de cada 10 reservas se pagan solas.",
+          "photoAlt": "Kayak en una cueva de la costa de Moraira"
+        }
+      ]
+    },
+    "pricingEyebrow": "Precios",
+    "install": {
+      "pre": "Lo instalamos nosotros, ",
+      "em": "en dos semanas",
+      "post": ".",
+      "cta": "Pedir demo",
+      "steps": [
+        {
+          "h": "Flota",
+          "p": "Cargamos tus unidades, bases, precios y extras."
+        },
+        {
+          "h": "Configuración",
+          "p": "Contratos, canales y el vendedor de IA, con tu información real."
+        },
+        {
+          "h": "Formación del equipo",
+          "p": "Una sesión con tu gente y la primera reserva real por Solnow."
+        }
+      ]
+    },
+    "watch": {
+      "pre": "Todo Solnow, ",
+      "em": "en dos minutos y medio",
+      "post": ".",
+      "play": "Ver la presentación"
+    }
   },
   "product": {
     "meta": {
@@ -1053,100 +1129,8 @@
       }
     }
   },
-  "whyNow": {
-    "eyebrow": "06 · Por qué ahora",
-    "title": "El self-service que transformó la banca y el retail llega al turismo de experiencias.",
-    "youAreHere": "← ESTÁS AQUÍ",
-    "ladder": [
-      {
-        "sector": "Banca",
-        "from": "Caja",
-        "to": "Cajero → app"
-      },
-      {
-        "sector": "Retail",
-        "from": "Cajero",
-        "to": "Autopago"
-      },
-      {
-        "sector": "Restauración",
-        "from": "Camarero",
-        "to": "Quiosco de autopedido"
-      },
-      {
-        "sector": "Turismo de experiencias",
-        "from": "Mostrador manual",
-        "to": "Solnow"
-      }
-    ]
-  },
-  "comparison": {
-    "eyebrow": "07 · Comparativa",
-    "title": "Cómo nos comparamos con las otras opciones que estás evaluando",
-    "capability": "Capacidad",
-    "us": "Nosotros",
-    "cols": [
-      {
-        "name": "Motores genéricos",
-        "sub": "FareHarbor · Bookeo"
-      },
-      {
-        "name": "Software watersports",
-        "sub": "verticales near-water"
-      },
-      {
-        "name": "Solución propia con IA",
-        "sub": "build-it-yourself"
-      },
-      {
-        "name": "Solnow",
-        "sub": "sistema operativo completo"
-      }
-    ],
-    "rowLabels": [
-      "Motor de reservas",
-      "Vertical acuático",
-      "Operación en tiempo real (QR + dashboard)",
-      "IA conversacional que cierra ventas",
-      "Integraciones OTAs náuticas",
-      "Cumplimiento legal del sector",
-      "Soporte en temporada alta",
-      "Tiempo a producción"
-    ],
-    "timeToProd": [
-      "Semanas",
-      "Semanas",
-      "6–12 meses",
-      "Días"
-    ],
-    "legendIncluded": "incluido",
-    "legendPartial": "parcial",
-    "legendNo": "no",
-    "closing": "Construir desde cero tiene sentido si tu producto es tu diferencial. Si tu diferencial es operar motos en el agua, cada mes que dedicas a programar es un mes que no escalas."
-  },
-  "partner": {
-    "eyebrow": "08 · Modelo de partner",
-    "title": "No somos un proveedor. Somos un partner que cobra por los canales que te abre.",
-    "items": [
-      {
-        "pull": "0 % en tu mostrador",
-        "h": "Incentivos alineados",
-        "s": "Cobramos por canal: lo que vende tu equipo es tuyo, 1 % en el agente de IA y las OTAs, y 3 % en la web y en lo que el agente cobra online, que paga tu cliente como gastos de gestión. Sin cobro por conversación."
-      },
-      {
-        "pull": "95% del trabajo",
-        "h": "Delegación total de lo digital",
-        "s": "Web, sistema, IA, configuración, optimización. Tú operas activos, nosotros operamos tu negocio digital."
-      },
-      {
-        "pull": "Sin tickets",
-        "h": "Soporte como partner, no como proveedor",
-        "s": "Capacitación completa, carga de activos, ayuda con precios y fotos, disponibilidad real en temporada alta."
-      }
-    ]
-  },
   "pricing": {
-    "eyebrow": "08 · Pricing",
+    "eyebrow": "Precios",
     "title": "Cobramos por canal.",
     "lede": "Lo que hace tu equipo es tuyo: 0 %. Una cuota fija por base y una tarifa por canal, igual en los dos planes.",
     "perMonth": "/ mes",
@@ -1191,12 +1175,36 @@
         "payer": "Quién la paga"
       },
       "rows": [
-        { "c": "Motor web (web, widget, bono)", "v": "3 %", "p": "Tu cliente, como «gastos de gestión» en línea aparte; ve el total desde el primer precio. Si no lo repercutes, lo asumes tú al mismo 3 %" },
-        { "c": "Kiosko con colaborador (hotel, agencia) o instalado fuera de tu base", "v": "3 %", "p": "Tu cliente, igual que en la web" },
-        { "c": "Agente de IA (WhatsApp → motor de reservas)", "v": "1 %", "p": "Tú. Si tu cliente paga online, se suma el 3 % del motor web, que paga él; pagada en efectivo, solo el 1 %" },
-        { "c": "Kiosko en tu base (sin colaborador)", "v": "1 %", "p": "Tú" },
-        { "c": "OTA sincronizada", "v": "1 %", "p": "Tú" },
-        { "c": "Mostrador, teléfono, WhatsApp de tu equipo, enlace de pago que envía tu equipo, colaboradores a mano", "v": "0 %", "p": "—" }
+        {
+          "c": "Motor web (web, widget, bono)",
+          "v": "3 %",
+          "p": "Tu cliente, como «gastos de gestión» en línea aparte; ve el total desde el primer precio. Si no lo repercutes, lo asumes tú al mismo 3 %"
+        },
+        {
+          "c": "Kiosko con colaborador (hotel, agencia) o instalado fuera de tu base",
+          "v": "3 %",
+          "p": "Tu cliente, igual que en la web"
+        },
+        {
+          "c": "Agente de IA (WhatsApp → motor de reservas)",
+          "v": "1 %",
+          "p": "Tú. Si tu cliente paga online, se suma el 3 % del motor web, que paga él; pagada en efectivo, solo el 1 %"
+        },
+        {
+          "c": "Kiosko en tu base (sin colaborador)",
+          "v": "1 %",
+          "p": "Tú"
+        },
+        {
+          "c": "OTA sincronizada",
+          "v": "1 %",
+          "p": "Tú"
+        },
+        {
+          "c": "Mostrador, teléfono, WhatsApp de tu equipo, enlace de pago que envía tu equipo, colaboradores a mano",
+          "v": "0 %",
+          "p": "—"
+        }
       ]
     },
     "calc": {
@@ -1244,7 +1252,7 @@
       "ogTitle": "Precios de Solnow: cobramos por canal"
     },
     "teaser": {
-      "lede": "Cobramos por canal. Lo que hace tu equipo es tuyo.",
+      "lede": "Lo que hace tu equipo es tuyo.",
       "rows": [
         {
           "v": "0 %",
@@ -1307,113 +1315,8 @@
     },
     "billingMonthly": "Pago mensual"
   },
-  "onboarding": {
-    "eyebrow": "09 · Implementación",
-    "title": "En 7 días tu operación digital corre sobre Solnow",
-    "lede": "Nosotros hacemos el 95% del trabajo de implementación. Tú sigues operando.",
-    "yourWork": "Tu trabajo ·",
-    "objective": "Obj.",
-    "steps": [
-      {
-        "day": "Día 1",
-        "label": "Kickoff",
-        "h": "Mapeamos tu operación actual",
-        "points": [
-          "Sesión de 90 minutos",
-          "Identificamos cuellos de botella y flujos críticos",
-          "Particularidades de tu negocio"
-        ],
-        "you": "Estar 90 min en una llamada"
-      },
-      {
-        "day": "Días 2–4",
-        "label": "Configuración",
-        "h": "Cargamos flota, bases, precios y extras",
-        "points": [
-          "Configuramos contratos y plantillas",
-          "Entrenamos al agente de IA con tu información real",
-          "Sin downtime en tu operación actual"
-        ],
-        "you": "Mandarnos fotos y revisar precios"
-      },
-      {
-        "day": "Días 5–6",
-        "label": "Mostrador, web e integraciones",
-        "h": "Montamos el flujo de mostrador, la web y los pagos",
-        "points": [
-          "TPV → QR → contrato listo en cada base",
-          "Motor de reservas integrado a tu web · Stripe",
-          "Distribución (OTAs) y migración de datos históricos"
-        ],
-        "you": "Darnos acceso a tus cuentas"
-      },
-      {
-        "day": "Día 7",
-        "label": "Go-live",
-        "h": "Capacitación y activación",
-        "points": [
-          "Sesión con tu equipo",
-          "Sistema en producción",
-          "Primera reserva real a través de Solnow"
-        ],
-        "you": "Avisar al equipo que hoy es el día"
-      }
-    ],
-    "qa": [
-      {
-        "q": "¿Qué pasa con mi web actual?",
-        "a": "Tres opciones: la conservamos y le integramos el motor de reservas, la rediseñamos si necesita refresh, o partimos de cero. Lo decidimos en el kickoff."
-      },
-      {
-        "q": "¿Y mis datos históricos?",
-        "a": "Migramos clientes, reservas históricas y configuración desde Excel, Google Calendar u otro software. Sin pérdida de datos."
-      },
-      {
-        "q": "¿Qué pasa si en plena temporada algo se rompe?",
-        "a": "Soporte directo con el equipo, no ticket genérico. En temporada alta estamos disponibles fuera de horario. Es parte del modelo de partner."
-      }
-    ],
-    "ctaText": "¿Quieres ver cómo sería tu implementación específica? Te montamos una demo con tu flota real.",
-    "ctaButton": "Pedir demo"
-  },
-  "socialProof": {
-    "eyebrow": "10 · Operadores con Solnow en producción",
-    "title": "Operadores que ya trabajan con Solnow",
-    "testimonials": [
-      {
-        "quote": "Pasamos de 8 a 22 reservas/día sin contratar a nadie. La IA cierra el 70% de las consultas de WhatsApp antes de que abramos.",
-        "kpiLabel": "reservas/día"
-      },
-      {
-        "quote": "Por primera vez en cinco años veo la operación de las tres bases en una sola pantalla. Y lo veo desde el móvil.",
-        "kpiLabel": "paneles → 1"
-      },
-      {
-        "quote": "Quité tres herramientas, dos hojas de cálculo y una persona en backoffice. Solnow paga su % solo con eso.",
-        "kpiLabel": "coste admin."
-      }
-    ],
-    "partners": [
-      {
-        "n": "LANZADERA",
-        "s": "Empresa acelerada"
-      },
-      {
-        "n": "VIATOR",
-        "s": "Partner OTAs"
-      },
-      {
-        "n": "GETYOURGUIDE",
-        "s": "Integración nativa"
-      },
-      {
-        "n": "STRIPE",
-        "s": "Verified partner"
-      }
-    ]
-  },
   "faq": {
-    "eyebrow": "11 · FAQ",
+    "eyebrow": "Preguntas",
     "title": "Preguntas frecuentes",
     "items": [
       {
@@ -1438,7 +1341,7 @@
       },
       {
         "q": "¿Se integra con Viator / GetYourGuide?",
-        "a": "Sí, con inventario sincronizado en tiempo real y sin overbookings entre canales. Pero para nuestro ICP las OTAs son el canal de menor volumen: la prioridad es consolidar el mostrador, WhatsApp y la web en un único flujo. Las OTAs son un complemento, no el centro."
+        "a": "Sí. Las reservas de las OTAs entran con el mismo contrato que las demás y venden del mismo calendario que el resto de canales. Para un operador con mucho mostrador y WhatsApp suelen ser el canal de menor volumen: un complemento, no el centro."
       },
       {
         "q": "¿Puedo configurar precios distintos por temporada?",
@@ -1451,15 +1354,10 @@
     ]
   },
   "finalCta": {
-    "eyebrow": "12 · Demo",
-    "headPre": "¿Te suena alguno de ",
-    "headEm": "estos problemas?",
-    "problems": [
-      "Tu operación tocó techo y sumar reservas significa sumar caos.",
-      "Perdiste el control de lo que pasa en cada base cuando no estás físicamente.",
-      "Cada finde de pico es una carrera contra el reloj y un riesgo legal."
-    ],
-    "cta": "Pedir demo personalizada con tu flota real",
+    "eyebrow": "Demo",
+    "headPre": "Míralo con tu flota y ",
+    "headEm": "tu volumen",
+    "cta": "Pedir demo con tu flota real",
     "note": "Te montamos la demo con tus motos, tus bases y tu volumen real · 30 minutos · sin compromiso",
     "calendar": {
       "label": "Agendar demo",
@@ -1468,10 +1366,16 @@
       "month": "May · 2026",
       "timeLabel": "Hora · CET",
       "confirm": "Confirmar · 15 may · {time}"
-    }
+    },
+    "headPost": ".",
+    "points": [
+      "Tus motos, tus bases y tus precios, cargados para la demo.",
+      "El proceso completo en tus canales: WhatsApp, web, kiosko y mostrador.",
+      "Lo que pagarías, con tus números."
+    ]
   },
   "footer": {
-    "tagline": "El sistema operativo para empresas de alquiler acuático con alto volumen. Hecho en Valencia, operado en el Mediterráneo.",
+    "tagline": "Menos trabajo por reserva, en todos tus canales. Para empresas de actividades acuáticas con alto volumen. Hecho en Valencia.",
     "narrativa": "Ver la narrativa",
     "langLabel": "Idioma",
     "legal": "© 2026 Solnow",
@@ -1816,9 +1720,9 @@
           "d": "y el libro de registro, relleno solo"
         },
         {
-          "k": "≈ 450 h",
+          "k": "≈ 476 h",
           "u": "de trabajo al mes que no hizo nadie",
-          "d": "estimadas, entre mostrador y WhatsApp: tres personas a jornada completa"
+          "d": "estimadas: WhatsApp, contratos y embarque"
         }
       ],
       "caseSlug": "caso-de-exito-marinajets",
@@ -4971,13 +4875,13 @@
     },
     "marinajets": {
       "meta": {
-        "title": "Caso de éxito: Grupo Marina Jets, ≈450 h de trabajo ahorradas en agosto",
-        "description": "Agosto de 2026 en Grupo Marina Jets, 8 bases: la IA responde en 9 segundos, atiende el 60 % de los turnos de venta por WhatsApp y cierra sola el 34 % de las conversaciones. Unas 450 horas al mes de mostrador y WhatsApp que no hizo nadie.",
-        "ogTitle": "Grupo Marina Jets: ≈450 h de trabajo ahorradas en agosto"
+        "title": "Caso de éxito: Grupo Marina Jets, ≈476 h de trabajo ahorradas en agosto",
+        "description": "Agosto de 2026 en Grupo Marina Jets, 8 bases: la IA responde en 9 segundos, atiende el 60 % de los turnos de venta por WhatsApp y cierra sola el 34 % de las conversaciones. Unas 476 horas de trámites que el equipo no hizo en agosto.",
+        "ogTitle": "Grupo Marina Jets: ≈476 h de trabajo ahorradas en agosto"
       },
       "hero": {
         "eyebrow": "CASO DE ÉXITO · GRUPO MARINA JETS",
-        "h1": "Grupo Marina Jets: ≈450 h de trabajo ahorradas en agosto",
+        "h1": "Grupo Marina Jets: ≈476 h de trabajo ahorradas en agosto",
         "lede": "Grupo Marina Jets opera 8 bases de motos de agua y actividades náuticas en el Mediterráneo, con mucho mostrador. Esto es lo que Solnow le quitó de encima al equipo en la temporada de 2026, con datos de producción.",
         "updated": "Datos de agosto de 2026",
         "readingTime": "3 min de lectura",
@@ -5012,9 +4916,9 @@
             },
             {
               "type": "feature",
-              "value": "≈ 450 h",
+              "value": "≈ 476 h",
               "label": "al mes · estimadas",
-              "text": "de mostrador y WhatsApp que en agosto no hizo nadie. Son tres personas a jornada completa que no hubo que contratar, ni formar, ni encajar en un turno de agosto."
+              "text": "de trámites que en agosto no hizo el equipo: 114 de WhatsApp, 232 de contratos firmados desde casa y 130 de embarque."
             },
             {
               "type": "callout",
@@ -6277,7 +6181,7 @@
             "d": "Moraira Boats"
           },
           {
-            "k": "≈ 450 h",
+            "k": "≈ 476 h",
             "u": "al mes que no hizo nadie",
             "d": "Grupo Marina Jets"
           },

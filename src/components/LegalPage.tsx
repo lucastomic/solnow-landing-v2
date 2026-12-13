@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import { Logo } from '@/components/Logo';
 import Link from 'next/link';
 import type { Locale } from '@/i18n/config';
 import { Footer } from '@/components/sections/SectionsEnd';
@@ -42,7 +42,7 @@ export function LegalPage({
           style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 64 }}
         >
           <Link href={`/${locale}`} style={{ display: 'inline-flex', alignItems: 'center' }}>
-            <Image src="/logo_color.png" alt="Solnow" width={104} height={26} style={{ height: 26, width: 'auto' }} />
+            <Logo width={130} />
           </Link>
           <Link
             href={`/${locale}`}

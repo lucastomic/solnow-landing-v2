@@ -10,7 +10,7 @@ export default function manifest(): MetadataRoute.Manifest {
     display: "standalone",
     background_color: "#f7f7f7",
     theme_color: "#106695",
-    // El par habitual, en vez de `solnow-mark.png` con `sizes: "any"`: aquello
+    // El par habitual, en vez del logo anterior con `sizes: "any"`: aquello
     // eran 217 KB que el navegador se descargaba en cada visita —el manifest se
     // pide en todas las páginas— para un icono que casi nunca llega a pintarse.
     icons: [

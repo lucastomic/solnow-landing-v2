@@ -1,6 +1,6 @@
 'use client';
 import { useState, useEffect } from 'react';
-import Image from 'next/image';
+import { Logo } from '@/components/Logo';
 import { usePathname } from 'next/navigation';
 import { useT, useLocale } from '@/i18n/I18nProvider';
 import { pricingPath } from '@/content/pricingRoute';
@@ -11,6 +11,10 @@ export default function Nav() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  // Solo hay un botón ámbar a la vez: el del hero mientras se ve; cuando sale
+  // de pantalla, el de la cabecera toma el relevo. En páginas sin ese botón,
+  // el de la cabecera se queda azul.
+  const [amber, setAmber] = useState(false);
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 24);
@@ -18,6 +22,17 @@ export default function Nav() {
     window.addEventListener('scroll', on, { passive: true });
     return () => window.removeEventListener('scroll', on);
   }, []);
+
+  useEffect(() => {
+    const cta = document.querySelector('.hm-hero .btn-primary');
+    if (!cta) return;
+    const io = new IntersectionObserver(([e]) => setAmber(!e.isIntersecting), { rootMargin: '-76px 0px 0px 0px' });
+    io.observe(cta);
+    return () => {
+      io.disconnect();
+      setAmber(false);
+    };
+  }, [pathname]);
 
   // Cerrar el drawer al volver a desktop para evitar estado bloqueado.
   useEffect(() => {
@@ -39,7 +54,7 @@ export default function Nav() {
 
   const items: [string, string][] = [
     [t('nav.producto'), anchor('#producto')],
-    [t('nav.comparativa'), anchor('#comparativa')],
+    [t('nav.resultados'), anchor('#resultados')],
     [t('nav.pricing'), pricingPath(locale)],
     [t('nav.implementacion'), anchor('#implementacion')],
     [t('nav.faq'), anchor('#faq')],
@@ -53,39 +68,30 @@ export default function Nav() {
         left: 0,
         right: 0,
         zIndex: 50,
-        transition: 'background .25s ease, border-color .25s ease, backdrop-filter .25s ease',
-        background: scrolled || open ? 'rgba(247,247,247,0.82)' : 'transparent',
-        backdropFilter: scrolled || open ? 'blur(20px) saturate(140%)' : 'none',
-        WebkitBackdropFilter: scrolled || open ? 'blur(20px) saturate(140%)' : 'none',
+        // Fondo sólido al hacer scroll, sin desenfoque: el manual de marca
+        // descarta el efecto cristal.
+        transition: 'background .25s ease, border-color .25s ease',
+        // Siempre sólida: el hero de la home es navy y el logo va en azul.
+        background: 'var(--bg)',
         borderBottom: scrolled || open ? '1px solid var(--line)' : '1px solid transparent',
       }}
     >
-      <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 64 }}>
+      <div className="container r-nav-bar" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <a
           href={onHome ? '#top' : home}
           aria-label={t('nav.homeLabel')}
           style={{ display: 'inline-flex', alignItems: 'center' }}
           onClick={() => setOpen(false)}
         >
-          <Image
-            src="/hollow_logo_name_color.webp"
-            alt="Solnow"
-            width={162}
-            height={28}
-            priority
-            // Dimensionado por ancho: `globals.css` aplica `max-width:100%` a
-            // todas las imágenes, así que fijar el alto dejaba las dos
-            // dimensiones en conflicto. El alto sale del ratio (162/5.78 ≈ 28).
-            style={{ width: 162, height: 'auto' }}
-          />
+          <Logo priority width={172} />
         </a>
 
-        <nav className="r-nav-desktop" style={{ display: 'flex', alignItems: 'center', gap: 28 }}>
+        <nav className="r-nav-desktop" style={{ display: 'flex', alignItems: 'center', gap: 34 }}>
           {items.map(([l, h]) => (
             <a
               key={h}
               href={h}
-              style={{ fontSize: 13.5, color: 'var(--fg-2)', transition: 'color .15s' }}
+              style={{ fontSize: 15.5, color: 'var(--fg-2)', transition: 'color .15s' }}
               onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--fg)')}
               onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--fg-2)')}
             >
@@ -94,9 +100,18 @@ export default function Nav() {
           ))}
         </nav>
 
-        <div className="r-nav-desktop" style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-          <a href="https://app.nautisync.com" style={{ fontSize: 13.5, color: 'var(--fg-2)' }}>{t('nav.signIn')}</a>
-          <a className="btn btn-primary" style={{ padding: '9px 16px', fontSize: 13.5 }} href="#cta">
+        <div className="r-nav-desktop" style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
+          <a href="https://app.nautisync.com" style={{ fontSize: 15.5, color: 'var(--fg-2)' }}>{t('nav.signIn')}</a>
+          <a
+            className="btn btn-primary"
+            style={{
+              padding: '12px 22px',
+              fontSize: 15.5,
+              transition: 'background .3s ease, color .3s ease, box-shadow .3s ease',
+              ...(amber && { background: 'var(--amber-ink)', color: 'var(--ink)', boxShadow: '0 10px 24px -12px var(--amber)' }),
+            }}
+            href="#cta"
+          >
             {t('nav.cta')}
           </a>
         </div>

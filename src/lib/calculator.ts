@@ -269,7 +269,7 @@ export function pricingIntegrityError(pricing: Pricing = DEFAULT_PRICING): strin
 /**
  * Una línea de la factura.
  *
- * La comparativa pinta estas mismas líneas para SolNow y para cada competidor,
+ * La comparativa pinta estas mismas líneas para Solnow y para cada competidor,
  * y por eso el desglose de cada barra se lee sin salir de ella: no es un
  * resumen de la barra, es de lo que la barra está hecha.
  */
@@ -331,7 +331,7 @@ const CHANNEL_LABEL: Record<ChannelKey, string> = {
 /**
  * Coste anual de una plataforma cualquiera, línea a línea.
  *
- * Un solo modelo para SolNow y para la competencia: cuota, coste por reserva y
+ * Un solo modelo para Solnow y para la competencia: cuota, coste por reserva y
  * un porcentaje por canal. Que la comparativa salga de la misma función que el
  * resultado es lo que impide que las dos cuentas se separen con el tiempo.
  *
@@ -449,7 +449,7 @@ export interface Quote {
   fixed: number;
   /** Todo lo que no es cuota: la suma de los cinco canales. */
   variable: number;
-  /** Todo lo que cobra SolNow: `youPay + clientPays`. */
+  /** Todo lo que cobra Solnow: `youPay + clientPays`. */
   total: number;
   /**
    * Lo que paga el cliente final como gastos de gestión, aparte del precio:
@@ -652,7 +652,7 @@ export interface Alternative {
 /**
  * El mismo operador en cada alternativa, de menor a mayor.
  *
- * SolNow entra en el ranking como una más y se ordena por lo que cuesta, no por
+ * Solnow entra en el ranking como una más y se ordena por lo que cuesta, no por
  * dónde nos gustaría que saliera: una comparativa amañada se detecta en la
  * primera llamada y cuesta más que el lead que gana. Lo que sí viaja con cada
  * fila es **qué no cubre**, porque el precio a secas compara dos cosas que no
@@ -698,7 +698,7 @@ export function alternatives(
 
   const ours: Alternative[] = quotes.map((q, i) => ({
     key: proposalKey(i),
-    name: quotes.length > 1 ? `SolNow · ${PROPOSAL_LABELS[i]}` : 'SolNow',
+    name: quotes.length > 1 ? `Solnow · ${PROPOSAL_LABELS[i]}` : 'Solnow',
     total: q.total,
     lines: q.lines,
     capabilities: capabilities(SOLNOW_COVERS),

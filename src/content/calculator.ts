@@ -73,7 +73,7 @@ export interface Rate {
 }
 
 /**
- * La tarifa de SolNow en cada canal (Pricing 2027). Depende de **dónde se
+ * La tarifa de Solnow en cada canal (Pricing 2027). Depende de **dónde se
  * vende y quién fija el precio**, nunca del medio de pago, y es la misma en los
  * dos planes:
  *
@@ -266,7 +266,7 @@ export const COMPETITORS: readonly Competitor[] = [
   },
 ];
 
-/** Lo que cubre SolNow. Vive aquí para que la comparativa se lea de una sola tabla. */
+/** Lo que cubre Solnow. Vive aquí para que la comparativa se lea de una sola tabla. */
 export const SOLNOW_COVERS: Record<CapabilityKey, boolean> = {
   card: true,
   whatsapp: true,
@@ -348,7 +348,7 @@ export const HUMAN_WHATSAPP = { min: 0, max: 40, step: 0.1, initial: 11.7 };
  * Lo que su banco le cobra por cobrar con tarjeta, en % (no en tanto por uno:
  * es un deslizador y se lee en porcentaje).
  *
- * Es un coste que el operador ya tiene, con SolNow y sin SolNow, y por eso
+ * Es un coste que el operador ya tiene, con Solnow y sin Solnow, y por eso
  * aparece en **todas** las barras de la comparativa: con las alternativas lo
  * paga a su banco porque ninguna le da terminal; con nosotros paga lo mismo,
  * porque los pagos van al precio de su banco.

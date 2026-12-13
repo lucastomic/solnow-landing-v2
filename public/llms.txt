@@ -1,8 +1,10 @@
 # Solnow
 
-> Solnow is the operating system for high-volume watercraft rental businesses (jet ski rentals, boat tours, parasailing). It digitizes sales with a WhatsApp AI agent, automated paperwork, real-time multi-base operations and after-sales — with POS, QR self-check-in and digital contracts.
+> Solnow helps high-volume water activity operators (jet ski rentals, self-drive boat hire, kayak, parasailing, seat-based boat trips) turn prospects into bookings that are ready to board, with the least human work, on every channel they sell on.
 
-Solnow is a vertical booking and operations platform built for watersports operators, not a generic tours booking engine. It is used by operators running large fleets across Spain and the Mediterranean.
+Solnow takes every booking through the same short process (choose, give the details, pay and sign) whichever way it comes in. On WhatsApp an AI salesperson runs it; on the website and at the kiosk the customer does it; at the front desk an employee does it in seconds; hotels and agencies enter the booking themselves. Every booking ends the same way: the customer arrives with a QR code, boards with one scan and the logbook fills itself in. Solnow does not bring visibility or new customers: it lets whoever has already found the operator book.
+
+It is a vertical platform for water activity operators, not a generic tours booking engine. It is used by operators running large fleets across Spain and the Mediterranean.
 
 ## Key pages
 
@@ -19,7 +21,7 @@ Solnow is a vertical booking and operations platform built for watersports opera
 
 ## Pricing
 
-Three plans on a model aligned with the operator (Solnow grows when your revenue does). See current tiers on the pricing section of the home page: https://www.solnow.io/en#pricing
+A fixed fee per base plus a fee per channel: 0% on what the operator's own team sells, 1% on the AI agent, the kiosk at the operator's base and OTAs, and 3% on the website, paid by the end customer as a management fee. Current figures: https://www.solnow.io/en/pricing
 
 ## Contact
 

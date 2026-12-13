@@ -50,9 +50,6 @@ const TARGETS = [
   { from: 'logos/cocoon.webp', maxHeight: 192 },
   // Sello de Lanzadera: 28 px de alto.
   { from: 'logos/lanzadera.png', maxHeight: 96 },
-  // Wordmark del Nav y las guías: 162×28 vía next/image. El original venía a
-  // 5918 px de ancho, ~36× lo que hace falta.
-  { from: 'hollow_logo_name_color.png', maxHeight: 168 },
   // Wordmark blanco: 104×26 en el footer y una fracción de `em` en los mocks.
   { from: 'assets/solnow-wordmark-white.png', maxHeight: 168 },
   // Caso de éxito de Banana Summer: el logo del cliente en el hero (56 px de
@@ -131,36 +128,38 @@ console.log(
 /**
  * Iconos declarados en el `<head>` y en el manifest.
  *
- * Se servían dos originales de pantalla completa: `logo_color.png` (726×720,
- * 55 KB) como favicon, shortcut y apple-icon a la vez —el navegador lo pedía
- * dos veces por página— y `assets/solnow-mark.png` (963×514, 217 KB) como
- * icono único del manifest, con `sizes: "any"`. Son 277 KB que no pinta nadie y
- * que caían justo en la ventana en la que la landing de anuncios todavía se
- * está pintando.
+ * Salen del símbolo W1 (manual de marca v0.3), en `public/brand/`. El favicon
+ * usa la versión reducida, con menos piezas, que es la que aguanta por debajo
+ * de 32 px; va sobre transparente. El apple-icon y los del manifest van sobre
+ * blanco con margen: iOS y Android recortan y redondean el cuadrado, y el
+ * símbolo a color solo vale sobre blanco o navy (manual, 3.3.4).
  *
- * El manifest quiere cuadrados: `fit: contain` con fondo transparente rellena
- * sin recortar la marca ni deformarla.
+ * PROVISIONAL: el favicon de 16 px sigue siendo una reducción del vector, sin
+ * el ajuste píxel a píxel que pide el manual (3.4). Cambiar aquí el origen
+ * cuando llegue el paquete final de ficheros.
  */
+const WHITE = { r: 255, g: 255, b: 255, alpha: 1 };
+const CLEAR = { r: 0, g: 0, b: 0, alpha: 0 };
 const ICONS = [
-  { from: 'logo_color.png', to: 'icon-32.png', size: 32 },
-  { from: 'logo_color.png', to: 'apple-icon.png', size: 180 },
-  { from: 'assets/solnow-mark.png', to: 'icons/icon-192.png', size: 192 },
-  { from: 'assets/solnow-mark.png', to: 'icons/icon-512.png', size: 512 },
+  { from: 'brand/solnow-w1-simbolo-pequeno.svg', to: 'icon-32.png', size: 32, pad: 0, background: CLEAR },
+  { from: 'brand/solnow-w1-simbolo.svg', to: 'apple-icon.png', size: 180, pad: 0.16, background: WHITE },
+  { from: 'brand/solnow-w1-simbolo.svg', to: 'icons/icon-192.png', size: 192, pad: 0.16, background: WHITE },
+  { from: 'brand/solnow-w1-simbolo.svg', to: 'icons/icon-512.png', size: 512, pad: 0.16, background: WHITE },
 ];
 
 console.log('\nIconos:');
 
-for (const { from, to, size } of ICONS) {
+for (const { from, to, size, pad, background } of ICONS) {
   const input = await readFile(join(PUBLIC_DIR, from));
+  const inner = Math.round(size * (1 - pad * 2));
+  const margin = Math.round((size - inner) / 2);
 
-  const output = await sharp(input)
-    .resize({
-      width: size,
-      height: size,
-      fit: 'contain',
-      background: { r: 0, g: 0, b: 0, alpha: 0 },
-    })
-    .png({ compressionLevel: 9, palette: true })
+  // `density` alto: sharp rasteriza el SVG a su tamaño nominal antes de
+  // escalar, y a 72 ppp los bordes del símbolo salían dentados.
+  const output = await sharp(input, { density: 600 })
+    .resize({ width: inner, height: inner, fit: 'contain', background })
+    .extend({ top: margin, bottom: size - inner - margin, left: margin, right: size - inner - margin, background })
+    .png({ compressionLevel: 9 })
     .toBuffer();
 
   const destination = join(PUBLIC_DIR, to);

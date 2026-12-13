@@ -57,7 +57,7 @@ export type PlacedNode = ProductGraphNode & {
   chased?: boolean;
 };
 
-/** Punto de unión de los canales (el sello de SolNow), solo en vertical. */
+/** Punto de unión de los canales (el sello de Solnow), solo en vertical. */
 export type Hub = { x: number; y: number; size: number };
 
 export type Edge = {

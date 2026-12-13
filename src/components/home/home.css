@@ -1,0 +1,342 @@
+/* ============================================================
+   Home. Una imagen y una frase por sección (ver HomeSections.tsx).
+   Tokens y tipografía, los de globals.css; aquí solo composición.
+   ============================================================ */
+
+.hm-sec { padding: clamp(80px, 9vw, 136px) 0; }
+.hm-title { max-width: 16ch; margin: 0 0 clamp(48px, 6vw, 88px); }
+.hm-sec em.serif, .hm-hero em.serif { color: var(--accent); }
+
+.hm-more {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 15px; font-weight: 500; color: var(--accent);
+}
+.hm-more svg { transition: transform .2s ease; }
+a.hm-more:hover svg, .hm-case:hover .hm-more svg { transform: translateX(3px); }
+
+/* ── Olas (Waves.tsx) ───────────────────────────────────────── */
+.hm-waves {
+  position: absolute; left: 0; right: 0; z-index: 2;
+  height: clamp(44px, 6.5vw, 104px);
+  overflow: hidden; pointer-events: none;
+  color: var(--bg);
+}
+.hm-waves[data-at='bottom'] { bottom: -1px; }
+.hm-waves[data-at='top'] { top: -1px; transform: scaleY(-1); }
+.hm-waves[data-at='crest'] { bottom: calc(100% - 1px); color: inherit; }
+.hm-waves svg {
+  position: absolute; top: 0; left: 0; width: 200%; max-width: none; height: 100%;
+  fill: currentColor;
+  animation: hm-drift 21s linear infinite;
+}
+.hm-waves svg:nth-child(1) { opacity: .3; animation-duration: 44s; }
+.hm-waves svg:nth-child(2) { opacity: .55; animation-duration: 31s; animation-direction: reverse; }
+@keyframes hm-drift { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .hm-waves svg { animation: none; } }
+
+/* ── Hero: texto a la izquierda; a la derecha, un bloque navy a toda la
+   altura con el mock de canales montado en su borde ────────────── */
+.hm-hero { --mock: min(44vw, 660px); position: relative; padding-top: 76px; overflow: hidden; background: var(--bg); }
+/* Degradado con los tres azules de marca: azul claro arriba a la derecha,
+   navy abajo (decisión de Lucas, 13-dic-2026; el manual pedía color plano). */
+.hm-hero-block {
+  position: absolute; top: 0; right: 0; bottom: 0; width: 40%;
+  background: linear-gradient(205deg, var(--accent-2) 0%, var(--accent) 42%, var(--ink) 100%);
+}
+/* «Pedir demo» del hero en ámbar claro con texto navy (4,8:1). */
+.hm-hero .btn-primary { background: var(--amber-ink); color: var(--ink); box-shadow: 0 10px 24px -12px var(--amber); }
+.hm-hero .btn-primary:hover { background: #e9973d; }
+.hm-hero-row { position: relative; z-index: 2; display: flex; align-items: center; min-height: calc(var(--mock) + 72px); padding-top: 32px; padding-bottom: 40px; }
+.hm-hero-copy { width: 43%; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.hm-hero .h-display { margin: 0; font-size: clamp(40px, 4.7vw, 68px); line-height: 1; text-wrap: balance; }
+.hm-hero-lede { margin: 0; max-width: 34ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; color: var(--fg-2); }
+.hm-hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.hm-hero-proof { margin: 0; max-width: 44ch; font-size: 15px; line-height: 1.45; color: var(--fg-2); }
+.hm-hero-proof strong { font-weight: 600; color: var(--fg); }
+.hm-hero-proof small { display: block; margin-top: 2px; font-size: 13px; opacity: .8; }
+.hm-hero-mock { position: absolute; z-index: 2; top: 112px; right: 3.5%; width: var(--mock); }
+.hm-hero-mock img { display: block; width: 100%; height: auto; }
+
+.hm-logos-strip { padding: 8px 0 56px; }
+.hm-logos {
+  display: flex; align-items: center; gap: 40px;
+  margin-top: 0; padding-top: 28px;
+  border-top: 1px solid var(--line-soft);
+}
+.hm-logos-label {
+  flex: none;
+  font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--muted);
+}
+.hm-logos-marquee {
+  flex: 1; min-width: 0; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.hm-logos-track { display: flex; width: max-content; animation: hm-logos-run 70s linear infinite; }
+.hm-logos-marquee:hover .hm-logos-track { animation-play-state: paused; }
+.hm-logos ul { display: flex; flex: none; align-items: center; gap: 64px; margin: 0; padding: 0 64px 0 0; list-style: none; }
+.hm-logos li { flex: none; }
+.hm-logos img { display: block; height: 42px; width: auto; max-width: none; filter: grayscale(1); opacity: .62; mix-blend-mode: multiply; }
+@keyframes hm-logos-run { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .hm-logos-marquee { overflow-x: auto; }
+  .hm-logos-track { animation: none; }
+}
+
+/* ── Hoy: foto a sangre con una frase ───────────────────────── */
+.hm-band {
+  position: relative;
+  min-height: min(78vh, 720px);
+  display: flex; align-items: flex-end;
+  padding: 72px 0;
+  background: var(--ink);
+  overflow: hidden;
+}
+.hm-band > img { object-fit: cover; object-position: 60% 50%; }
+/* Velo oscuro para que el titular se lea sobre la foto. */
+.hm-band::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(0deg, rgba(4, 28, 42, .92), rgba(4, 28, 42, .72) 30%, rgba(4, 28, 42, .2) 68%, rgba(4, 28, 42, .05));
+}
+.hm-band .container { position: relative; z-index: 1; }
+.hm-band h2 {
+  margin: 0; max-width: 15ch;
+  font-weight: 500;
+  font-size: clamp(38px, 6vw, 88px);
+  line-height: 1; letter-spacing: -0.03em;
+  color: var(--ink-fg);
+  text-wrap: balance;
+}
+/* ── Vídeo de presentación ──────────────────────────────────── */
+.hm-video {
+  position: relative; margin-top: clamp(32px, 4vw, 56px);
+  aspect-ratio: 16 / 9; overflow: hidden;
+  border-radius: var(--radius-xl); border: 1px solid var(--line);
+  background: #041c2a;
+}
+.hm-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hm-video-play {
+  position: absolute; inset: 0; width: 100%;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  border: 0; cursor: pointer;
+  background: rgba(4, 28, 42, .28);
+  color: #fff; font: inherit; font-size: clamp(17px, 1.5vw, 21px); font-weight: 600;
+  transition: background .2s ease;
+}
+.hm-video-play:hover { background: rgba(4, 28, 42, .12); }
+.hm-video-play span {
+  display: grid; place-items: center; width: 76px; height: 76px; padding-left: 4px;
+  border-radius: 50%; background: #fff; color: var(--ink);
+  transition: transform .2s ease;
+}
+.hm-video-play:hover span { transform: scale(1.06); }
+.hm-video-play:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+.hm-band-sub {
+  margin: 22px 0 0;
+  font-size: clamp(19px, 1.9vw, 26px); line-height: 1.25; letter-spacing: -0.015em;
+  color: var(--ink-fg-2);
+}
+.hm-band em.serif { color: #fff; }
+
+/* ── Canales: imagen grande y una frase, alternando lado ────── */
+.hm-channels { display: grid; gap: clamp(56px, 8vw, 120px); }
+.hm-channel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 80px);
+  align-items: center;
+}
+.hm-channel:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
+.hm-channel:nth-child(even) .hm-channel-art { order: 2; }
+.hm-channel-art {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+.hm-channel-art[data-kind="photo"] img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.hm-channel-art[data-kind="mock"] {
+  padding: clamp(16px, 2.4vw, 32px);
+  background: var(--surface-2);
+  border: 1px solid var(--line-soft);
+}
+.hm-channel-name {
+  display: inline-block; margin-bottom: 18px;
+  padding: 6px 12px;
+  border: 1px solid var(--line); border-radius: 999px;
+  font-size: 13.5px; font-weight: 500; color: var(--accent);
+}
+.hm-channel-copy h3 {
+  margin: 0;
+  font-weight: 500;
+  font-size: clamp(28px, 3.1vw, 44px);
+  line-height: 1.05; letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.hm-channel-copy p {
+  margin: 16px 0 22px;
+  font-size: clamp(17px, 1.4vw, 20px); line-height: 1.45;
+  color: var(--fg-2);
+}
+
+/* ── Lista para embarcar (el único bloque navy) ─────────────── */
+.hm-ready { position: relative; padding: clamp(150px, 17vw, 250px) 0; background: var(--ink); color: var(--ink-fg); }
+.hm-ready-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+}
+.hm-ready .h-1 { margin: 0 0 24px; color: var(--ink-fg); }
+.hm-ready em.serif { color: #fff; }
+.hm-ready .lede { color: var(--ink-fg-2); max-width: 34ch; }
+.hm-ready-art { position: relative; padding-bottom: 72px; }
+.hm-ready-photo { border-radius: var(--radius-xl); overflow: hidden; }
+.hm-ready-photo img { display: block; width: 100%; height: auto; }
+
+/* El pase: lo que el cliente trae en el móvil. */
+.hm-pass {
+  position: absolute; left: -40px; bottom: 0;
+  display: flex;
+  width: min(440px, 92%);
+  background: #fff; color: var(--fg);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 48px -24px rgba(0, 0, 0, .55);
+}
+.hm-pass-main { flex: 1; padding: 20px 22px; display: flex; flex-direction: column; }
+.hm-pass-label {
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--ok);
+}
+.hm-pass-main strong { margin-top: 8px; font-size: 22px; font-weight: 500; letter-spacing: -0.02em; }
+.hm-pass-what, .hm-pass-when { font-size: 14.5px; color: var(--fg-2); }
+.hm-pass-main ul { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.hm-pass-main li { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.hm-pass-main li svg { color: var(--ok); flex: none; }
+.hm-pass-qr {
+  flex: none; width: 148px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  padding: 18px;
+  border-left: 1px dashed var(--line);
+  text-align: center; font-size: 12px; color: var(--fg-2);
+}
+.hm-qr { width: 100%; height: auto; fill: var(--fg); }
+
+/* ── Resultados: tres cifras y dos casos ────────────────────── */
+.hm-stats {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 64px);
+}
+.hm-stats > div { display: flex; flex-direction: column; gap: 14px; padding-top: 24px; border-top: 1px solid var(--fg); }
+.hm-stats strong {
+  font-weight: 500;
+  font-size: clamp(40px, 4.7vw, 72px);
+  line-height: .95; letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.hm-stats > div:last-child strong { color: var(--amber); }
+.hm-stats span { font-size: clamp(16px, 1.3vw, 19px); line-height: 1.4; color: var(--fg-2); max-width: 26ch; }
+.hm-note { margin: 28px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--fg-2); max-width: 78ch; }
+
+.hm-cases {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px;
+  margin-top: clamp(48px, 6vw, 88px);
+}
+.hm-case {
+  display: flex; flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line-soft); border-radius: var(--radius-xl);
+  overflow: hidden;
+  color: inherit;
+}
+.hm-case-photo { position: relative; aspect-ratio: 16 / 9; overflow: hidden; }
+.hm-case-photo > img { object-fit: cover; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.hm-case:hover .hm-case-photo > img { transform: scale(1.03); }
+.hm-case-logo {
+  position: absolute; left: 20px; bottom: 20px;
+  display: flex; align-items: center;
+  padding: 8px 12px;
+  background: #fff; border-radius: var(--radius);
+}
+.hm-case-logo img { display: block; height: 40px; width: auto; }
+.hm-case-body { padding: 24px 26px 26px; display: flex; flex-direction: column; gap: 16px; }
+.hm-case-body p { margin: 0; font-size: clamp(19px, 1.7vw, 24px); line-height: 1.25; letter-spacing: -0.015em; text-wrap: balance; }
+
+/* ── Implementación ─────────────────────────────────────────── */
+.hm-install {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+.hm-install .h-1 { margin: 0 0 32px; max-width: 13ch; }
+.hm-install ol { margin: 0; padding: 0; list-style: none; counter-reset: step; border-top: 1px solid var(--fg); }
+.hm-install li {
+  counter-increment: step;
+  display: grid; grid-template-columns: 56px 1fr; column-gap: 8px;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+.hm-install li::before {
+  content: counter(step);
+  grid-row: span 2;
+  font-size: 30px; font-weight: 500; line-height: 1; letter-spacing: -0.03em;
+  color: var(--accent);
+}
+.hm-install h3 { margin: 0 0 6px; font-size: 22px; font-weight: 500; letter-spacing: -0.015em; }
+.hm-install p { margin: 0; font-size: 16.5px; line-height: 1.5; color: var(--fg-2); }
+
+/* ── Tablet y móvil ─────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .hm-hero { padding-top: 64px; }
+  .hm-ready-grid, .hm-install { grid-template-columns: 1fr; }
+  .hm-hero-row { min-height: 0; padding-top: 40px; padding-bottom: 8px; }
+  .hm-hero-copy { width: 100%; }
+  .hm-hero-mock { position: relative; top: 0; right: 0; width: 100%; padding: 0 8px 16px; box-sizing: border-box; }
+  .hm-hero-block { top: auto; width: 100%; height: 34%; }
+  .hm-channel, .hm-channel:nth-child(even) { grid-template-columns: 1fr; gap: 24px; }
+  .hm-channel:nth-child(even) .hm-channel-art { order: 0; }
+  .hm-pass { left: 12px; }
+  .hm-stats { grid-template-columns: 1fr; }
+  .hm-stats strong { font-size: clamp(56px, 15vw, 88px); }
+  .hm-cases { grid-template-columns: 1fr; }
+  .hm-logos { flex-direction: column; align-items: flex-start; gap: 18px; }
+  .hm-logos-marquee { width: 100%; flex: none; }
+  .hm-logos ul { gap: 44px; padding-right: 44px; }
+}
+@media (max-width: 480px) {
+  .hm-band { min-height: 68vh; padding: 48px 0; }
+  .hm-video-play { flex-direction: column; gap: 10px; }
+  .hm-video-play span { width: 60px; height: 60px; }
+  .hm-pass { position: static; width: 100%; margin-top: 16px; }
+  .hm-ready-art { padding-bottom: 0; }
+  .hm-pass-qr { width: 116px; padding: 14px; }
+  .hm-logos img { height: 34px; }
+}
+
+/* ── Cómo funciona: el relato sobre el grafo (FlowStory) ───────
+   Es el mismo componente del tour de /narrativa. Aquí la cabecera es fija y
+   tapa 64 px, así que el grafo se centra en lo que queda por debajo. */
+.hm-story { border-top: 1px solid var(--line-soft); }
+/* Menos recorrido: la entrada dura media pantalla (las líneas empiezan a
+   unirse en cuanto llega la sección) y cada paso, dos tercios. */
+.hm-story .tour-story-sentinel { height: 68svh; }
+@media (min-width: 901px) {
+  .hm-story .tour-story-sentinel[data-story-step='-1'] { height: 42svh; margin-top: -100svh; }
+}
+@media (min-width: 901px) {
+  .hm-story .tour-story-graph {
+    --story-w: min(1180px, 100% - 2 * var(--gutter), (100svh - 168px) * var(--graph-ar, 2.8));
+  }
+  .hm-story .tour-story-panel[data-side='right'] .tour-story-graph {
+    --story-w: min(58% - 2 * var(--gutter), (100svh - 168px) * var(--graph-ar, 2.8));
+  }
+  .hm-story .tour-story-panel[data-outro] .tour-story-graph { top: calc(50% + 32px); }
+  .hm-story .tour-story-intro { top: clamp(104px, 15vh, 150px); }
+  .hm-story .tour-story-intro .h-1 { font-size: clamp(34px, 4.4vw, 60px) !important; }
+  .hm-story .tour-story-step .h-2 { font-size: clamp(26px, 2.6vw, 38px) !important; line-height: 1.08; letter-spacing: -0.025em; text-wrap: balance; }
+  .hm-story .tour-story-step li { font-size: clamp(17px, 1.4vw, 20px) !important; line-height: 1.45 !important; }
+}
+@media (max-width: 900px) {
+  /* En móvil el grafo se pega bajo la cabecera de la web, no bajo la del tour. */
+  .hm-story .tour-story-panel { top: 64px; }
+}

@@ -15,7 +15,7 @@ type CalcUI = NarrativaUI['calc'];
  * \`/precios\`) y copy en \`pricing.calc\`. Sin botón de demo (el tour no tiene
  * enlaces) y arranca en pago anual (\`DEFAULTS.billing\`).
  *
- * El retorno se calcula sobre el **total** que cobra SolNow (fijo + 1 % + 3 %),
+ * El retorno se calcula sobre el **total** que cobra Solnow (fijo + 1 % + 3 %),
  * no solo sobre lo que sale del bolsillo del operador: es el criterio del
  * cuadro de ROI de la nota de pricing y es la lectura conservadora.
  */
