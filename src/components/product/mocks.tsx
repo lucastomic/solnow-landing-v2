@@ -11,6 +11,7 @@ import { WhatsAppMock } from './whatsappMock';
 import { RecoveryScreen } from './recoveryMock';
 import type { ProductKey } from '@/content/products';
 import { hasSecondaryMock, type SecondaryKey } from './secondaryMocks';
+import { hasAreaPhoto, type PhotoKey } from './areaPhotos';
 
 /**
  * Mockups interactivos de cada área de producto.
@@ -22,10 +23,11 @@ import { hasSecondaryMock, type SecondaryKey } from './secondaryMocks';
  */
 
 /**
- * Mapa exhaustivo área → mockup. Al ser un `Record<ProductKey, …>`, añadir un
- * área sin mockup rompe la compilación en lugar de enseñar el gráfico de otra.
+ * Mapa exhaustivo área → mockup. Al ser un `Record` contra todas las áreas
+ * salvo las que se enseñan con foto (`areaPhotos.ts`), añadir un área sin
+ * mockup ni foto rompe la compilación en lugar de enseñar el gráfico de otra.
  */
-const MOCKS: Record<ProductKey, () => ReactElement> = {
+const MOCKS: Record<Exclude<ProductKey, PhotoKey>, () => ReactElement> = {
   tpv: () => <TpvSale />,
   contratos: () => <ContractsMock />,
   whatsapp: () => <WhatsAppMock />,
@@ -47,8 +49,9 @@ const SECONDARY: Record<SecondaryKey, () => ReactElement> = {
   operacion: () => <OpsCheckInMock />,
 };
 
+/** Las áreas con foto no tienen mockup: quien las pinta usa `AREA_PHOTOS`. */
 export function AreaMock({ areaKey }: { areaKey: ProductKey }) {
-  return MOCKS[areaKey]();
+  return hasAreaPhoto(areaKey) ? null : MOCKS[areaKey]();
 }
 
 export function AreaMockSecondary({ areaKey }: { areaKey: ProductKey }) {

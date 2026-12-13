@@ -47,7 +47,8 @@ export function FlowStory({
   intro: { title: string; sub?: string };
   steps: StoryStep[];
   /** Ficha de cada área, para el zoom sobre los nodos. */
-  areas: Record<ProductKey, ZoomArea>;
+  /** Ficha por área; las que ningún nodo abre pueden faltar (ver `storyGraph.ts`). */
+  areas: Partial<Record<ProductKey, ZoomArea>>;
   /** Fichas propias de un nodo (por id): mandan sobre la de su área. */
   nodeCards?: Record<string, ZoomArea>;
   zoom: { close: string; hint: string; nodeAria: string };
@@ -127,9 +128,11 @@ export function FlowStory({
     </>
   );
 
+  const zoomArea = zoomed && (nodeCards?.[zoomed.node] ?? areas[zoomed.area]);
+
   return (
     <div className="tour-story">
-      {zoomed && <ZoomOverlay areaKey={zoomed.area} area={nodeCards?.[zoomed.node] ?? areas[zoomed.area]} labels={zoom} onClose={closeZoom} />}
+      {zoomArea && zoomed && <ZoomOverlay areaKey={zoomed.area} area={zoomArea} labels={zoom} onClose={closeZoom} />}
       {/* Móvil: el titular va en el flujo, antes del grafo fijo. */}
       <div className="tour-story-intro-flow container">
         <h3 className="h-1" style={{ margin: 0, fontSize: 'clamp(26px, 3.2vw, 42px)' }}>

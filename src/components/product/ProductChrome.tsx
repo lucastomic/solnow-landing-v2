@@ -6,6 +6,7 @@ import { ChaseThumb } from '@/components/product/thumbs';
 import type { Locale } from '@/i18n/config';
 import { productByKey, productHubPath, productPath, type ProductHubContent, type ProductKey } from '@/content/products';
 import { PRODUCTS } from '@/content/products';
+import { AREA_PHOTOS } from '@/components/product/areaPhotos';
 
 /**
  * Cabecera, migas y bloques compartidos por el hub de producto y las cuatro
@@ -116,9 +117,10 @@ export function Breadcrumb({
  * Al ser un `Record<ProductKey, …>`, añadir un área obliga a colocarla, y la
  * unión discriminada impide declarar una destacada sin su portada.
  *
- * La portada es una miniatura del mockup o una foto a sangre.
+ * La portada es una miniatura del mockup o una foto a sangre. El texto
+ * alternativo va en un idioma o en los dos (`Record<Locale, string>`).
  */
-type Shot = { kind: 'mock'; node: ReactElement } | { kind: 'photo'; src: string; alt: string };
+type Shot = { kind: 'mock'; node: ReactElement } | { kind: 'photo'; src: string; alt: string | Record<Locale, string> };
 type Slot = { order: number; size: 'small' | 'wide' } | { order: number; size: 'big'; shot: Shot };
 
 const LAYOUT: Record<ProductKey, Slot> = {
@@ -138,10 +140,13 @@ const LAYOUT: Record<ProductKey, Slot> = {
   },
   colaboradores: { order: 7, size: 'wide' },
   datos: { order: 8, size: 'wide' },
+  // La novena destacada abre la última fila, con las dos anchas apiladas a su
+  // lado: el mismo dibujo que la primera fila (ver `AreaCards`).
+  kiosko: { order: 9, size: 'big', shot: { kind: 'photo', src: AREA_PHOTOS.kiosko.src, alt: AREA_PHOTOS.kiosko.alt } },
 };
 
 /**
- * Índice de áreas. Con las ocho es la rejilla bento con miniaturas; como
+ * Índice de áreas. Con todas es la rejilla bento con miniaturas; como
  * "otras áreas" dentro de una landing (`exclude`) se degrada a tarjetas
  * uniformes: falta un área, así que el bento no cuadraría, y ahí el bloque es
  * secundario y no debe competir con el contenido de la propia landing.
@@ -172,7 +177,7 @@ export function AreaCards({
             <div className="feature-shot feature-shot-photo">
               <Image
                 src={slot.shot.src}
-                alt={slot.shot.alt}
+                alt={typeof slot.shot.alt === 'string' ? slot.shot.alt : slot.shot.alt[locale]}
                 fill
                 sizes="(max-width: 560px) 100vw, (max-width: 1000px) 100vw, 50vw"
                 style={{ objectFit: 'cover' }}
@@ -217,6 +222,10 @@ export function AreaCards({
   const bigs = ordered.filter((k) => LAYOUT[k].size === 'big');
   const stack = ordered.filter((k) => LAYOUT[k].size === 'small');
   const wides = ordered.filter((k) => LAYOUT[k].size === 'wide');
+  // Las destacadas van en parejas. Si sobra una, no se queda sola en su fila:
+  // abre la de las anchas, que se apilan a su lado como las pequeñas de arriba.
+  const pairs = bigs.slice(1);
+  const last = pairs.length % 2 === 1 ? pairs.pop() : undefined;
 
   return (
     <div className="feature-rows">
@@ -224,8 +233,15 @@ export function AreaCards({
         {card(bigs[0], true, 0)}
         <div className="feature-stack">{stack.map((k, i) => card(k, false, i + 1))}</div>
       </div>
-      <div className="feature-grid">{bigs.slice(1).map((k, i) => card(k, true, i))}</div>
-      <div className="feature-grid">{wides.map((k, i) => card(k, false, i))}</div>
+      <div className="feature-grid">{pairs.map((k, i) => card(k, true, i))}</div>
+      {last ? (
+        <div className="feature-grid">
+          {card(last, true, 0)}
+          <div className="feature-stack">{wides.map((k, i) => card(k, false, i + 1))}</div>
+        </div>
+      ) : (
+        <div className="feature-grid">{wides.map((k, i) => card(k, false, i))}</div>
+      )}
     </div>
   );
 }

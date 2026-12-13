@@ -1,9 +1,12 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { Footer } from '@/components/sections/SectionsEnd';
 import RevealProvider from '@/components/RevealProvider';
 import { BulletList } from '@/components/atoms';
 import { AreaMock, AreaMockSecondary } from '@/components/product/mocks';
 import { hasSecondaryMock } from '@/components/product/secondaryMocks';
+import { AREA_PHOTOS, type PhotoKey, hasAreaPhoto } from '@/components/product/areaPhotos';
+import { W as FRAME_W } from '@/components/product/appMock';
 import { ARROW, AreaCards, Breadcrumb, ProductCta, ProductHeader } from '@/components/product/ProductChrome';
 import { getProductArea } from '@/lib/getProduct';
 import { productByKey, productHubPath, type ProductBlock, type ProductKey } from '@/content/products';
@@ -69,6 +72,39 @@ function Block({ block }: { block: ProductBlock }) {
   );
 }
 
+/**
+ * Foto real del área, en el sitio del mockup y con el marco de `AppFrame`:
+ * mismo radio y misma sombra, medidos en la misma base `em` proporcional al
+ * ancho, para que la columna se vea igual que en el resto de landings.
+ */
+function AreaPhotoFrame({ areaKey, locale }: { areaKey: PhotoKey; locale: Locale }) {
+  const photo = AREA_PHOTOS[areaKey];
+  return (
+    <div style={{ containerType: 'inline-size', width: '100%' }}>
+      <div
+        style={{
+          fontSize: `calc(100cqw / ${FRAME_W} * 100)`,
+          borderRadius: '0.2em',
+          overflow: 'hidden',
+          boxShadow: '0 0.01em 0.02em rgba(17,24,39,.05), 0 0.24em 0.6em rgba(16,102,149,.14)',
+          lineHeight: 0,
+        }}
+      >
+        <Image
+          src={photo.src}
+          alt={photo.alt[locale]}
+          width={photo.w}
+          height={photo.h}
+          sizes="(max-width: 1000px) 100vw, 600px"
+          loading="eager"
+          fetchPriority="high"
+          style={{ display: 'block', width: '100%', height: 'auto' }}
+        />
+      </div>
+    </div>
+  );
+}
+
 export default async function ProductLanding({
   areaKey,
   locale,
@@ -130,7 +166,7 @@ export default async function ProductLanding({
                 </div>
               </div>
               <div className="hero-rise" style={{ ['--reveal-delay' as string]: '140ms', minWidth: 0 }}>
-                <AreaMock areaKey={areaKey} />
+                {hasAreaPhoto(areaKey) ? <AreaPhotoFrame areaKey={areaKey} locale={locale} /> : <AreaMock areaKey={areaKey} />}
               </div>
             </div>
           </div>

@@ -25,15 +25,18 @@ export async function getStoryGraph(locale: Locale) {
       h: 916,
     },
   };
+  // Sin el kiosko: su landing es posterior al grafo y ningún nodo la abre (el
+  // nodo «Kiosko» de `storyLoop` sigue apuntando al TPV y tiene ficha propia en
+  // `nodeCards`). Su ficha solo engordaría la carga de la home y de /narrativa.
   const areas = Object.fromEntries(
-    PRODUCTS.map((a) => {
+    PRODUCTS.filter((a) => a.key !== 'kiosko').map((a) => {
       const c = hubAreas[a.key];
       return [
         a.key,
         { eyebrow: c.hero.eyebrow, title: c.hero.h1, lede: c.hero.lede, bullets: c.bullets, photo: photos[a.key] },
       ];
     }),
-  ) as Record<ProductKey, ZoomArea>;
+  ) as Partial<Record<ProductKey, ZoomArea>>;
 
   // El mismo grafo del hub, con el bucle del persigue y los canales que el hub
   // aún no pinta: kiosko, OTAs y asistentes de IA.

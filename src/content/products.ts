@@ -87,6 +87,14 @@ export const PRODUCTS = [
     en: 'unified-data',
     priority: 0.7,
   },
+  {
+    key: 'kiosko',
+    n: '5.9',
+    core: false,
+    es: 'kiosko-autoservicio',
+    en: 'self-service-kiosk',
+    priority: 0.9,
+  },
 ] as const;
 
 export type ProductArea = (typeof PRODUCTS)[number];

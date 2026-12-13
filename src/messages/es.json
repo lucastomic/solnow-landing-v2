@@ -172,7 +172,7 @@
   "product": {
     "meta": {
       "title": "Producto | Solnow — TPV, contratos digitales, IA en WhatsApp y operación",
-      "description": "Las ocho áreas de Solnow en detalle: TPV de mostrador, contratos con firma digital, agente de IA en WhatsApp, recuperación de reservas, portal de colaboradores, control de flota, motor de reservas y datos unificados.",
+      "description": "Las nueve áreas de Solnow en detalle: TPV de mostrador, contratos con firma digital, agente de IA en WhatsApp, recuperación de reservas, portal de colaboradores, control de flota, motor de reservas, datos unificados y kiosko de autoservicio.",
       "ogTitle": "Cómo funciona Solnow, área por área"
     },
     "hero": {
@@ -262,7 +262,7 @@
       "breadcrumbProduct": "Producto",
       "backHome": "Volver al inicio",
       "backToProduct": "Ver todo el producto",
-      "areasTitle": "Las ocho áreas",
+      "areasTitle": "Las nueve áreas",
       "otherAreasTitle": "El resto del producto",
       "faqTitle": "Preguntas frecuentes",
       "guidesTitle": "Guías relacionadas",
@@ -1120,6 +1120,131 @@
           {
             "label": "Los mejores software de reservas para actividades acuáticas",
             "slug": "mejores-software-reservas-actividades-acuaticas"
+          },
+          {
+            "label": "Software de alquiler de motos de agua: guía completa",
+            "slug": "software-alquiler-motos-de-agua"
+          }
+        ]
+      },
+      "kiosko": {
+        "meta": {
+          "title": "Kiosko de autoservicio para actividades acuáticas: vende y cobra solo | Solnow",
+          "description": "Un kiosko en tu base o en un hotel donde el cliente elige actividad y hora, paga con tarjeta y recibe un QR para completar sus datos en su móvil. Mismos precios y plazas que tu web.",
+          "ogTitle": "El kiosko que vende sin nadie al lado"
+        },
+        "card": {
+          "title": "Kiosko de autoservicio",
+          "sub": "El cliente que llega sin reserva compra y paga solo en la pantalla.",
+          "tag": "Autoservicio"
+        },
+        "hero": {
+          "eyebrow": "Kiosko · autoservicio",
+          "h1": "El kiosko que vende sin nadie al lado",
+          "lede": "El cliente que llega a tu base sin reserva elige actividad y hora en una pantalla táctil, paga con tarjeta y se lleva un QR para completar sus datos en su móvil. Sin hacer cola y sin ocupar a nadie de tu equipo. Y el que ya tenía reserva se registra ahí mismo."
+        },
+        "bullets": [
+          "El cliente sin reserva elige, paga con tarjeta y recibe su QR sin pasar por el mostrador",
+          "Mismos precios, cupones y disponibilidad que tu web: no hay un catálogo aparte",
+          "El cliente con reserva hace el check-in en el kiosko y, si dejó el pago online a medias, lo termina ahí",
+          "En tu base o en un punto de venta fuera de ella, como la recepción de un hotel"
+        ],
+        "sections": [
+          {
+            "h": "La cola de la caseta, en hora punta",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "En temporada alta el cliente sin reserva llega en oleadas, justo cuando tu equipo está en el pantalán entregando y recogiendo. Y la venta es siempre la misma: qué actividad, a qué hora y cuántas personas. Es la parte del mostrador que mejor se presta a que el cliente la haga solo."
+              },
+              {
+                "type": "p",
+                "text": "El kiosko no sustituye a tu equipo. Le quita la venta repetitiva para que se quede en lo que no se automatiza: las explicaciones, la entrega y la vuelta."
+              }
+            ]
+          },
+          {
+            "h": "Cómo compra un cliente en el kiosko",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  "Elige la actividad, el día y la hora entre las salidas con plazas libres, cuántas personas son y los extras.",
+                  "Ve el resumen con el precio y paga con tarjeta en el terminal del kiosko. Mientras paga, su plaza queda guardada cinco minutos para que no se la lleve otro canal.",
+                  "Al terminar le sale un QR en la pantalla, y un ticket impreso si el kiosko lleva impresora.",
+                  "Con ese QR completa sus datos desde su móvil mientras espera."
+                ]
+              },
+              {
+                "type": "p",
+                "text": "Si alguien deja la compra a medias, al minuto el kiosko vuelve a la portada y la plaza queda libre para otro cliente."
+              }
+            ]
+          },
+          {
+            "h": "También para quien ya tiene reserva",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "El cliente que reservó por la web o por WhatsApp escanea su QR en el kiosko, o escribe su número de reserva o su teléfono, y queda registrado. Si su pago online no llegó a completarse, lo paga ahí con tarjeta."
+              },
+              {
+                "type": "list",
+                "items": [
+                  "Encuentra la reserva con el teléfono de quien reservó o de cualquier acompañante",
+                  "Una reserva cancelada, de otro día o ya usada no pasa: el kiosko la frena antes del embarque"
+                ]
+              }
+            ]
+          },
+          {
+            "h": "En tu base o fuera de ella",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Un kiosko puede estar en tu base o en un punto de venta fuera, como la recepción de un hotel o el local de un colaborador. Desde el panel decides qué actividades enseña cada uno, sus fotos y su idioma, lo pausas con un mensaje y ves lo que ha vendido hoy."
+              },
+              {
+                "type": "p",
+                "text": "En cada reserva queda apuntado qué kiosko la vendió, así sabes qué ubicación te funciona. Y si lo activas, recibes un aviso por email o WhatsApp cuando un kiosko se queda sin conexión."
+              }
+            ]
+          }
+        ],
+        "faq": [
+          {
+            "q": "¿Cuánto cuesta vender por el kiosko?",
+            "a": "No hay cuota por kiosko. La venta en un kiosko de tu base lleva un 1 %, y en un kiosko con un colaborador o instalado fuera de tu base, un 3 % que paga tu cliente como gastos de gestión. Los kioskos van en el plan Escalar y el equipo lo compras tú."
+          },
+          {
+            "q": "¿Cómo paga el cliente?",
+            "a": "Con tarjeta, en el terminal de pago del kiosko. Un kiosko sin su terminal conectado no cobra."
+          },
+          {
+            "q": "¿El cliente tiene que teclear sus datos en la pantalla?",
+            "a": "No hace falta. Paga en el kiosko y completa sus datos después en su móvil con el QR. Si prefieres pedírselos en la pantalla, se puede activar."
+          },
+          {
+            "q": "¿Puede vender una plaza que ya se vendió por la web?",
+            "a": "No. El kiosko vende del mismo calendario que la web, WhatsApp y el mostrador, y guarda la plaza mientras el cliente paga."
+          },
+          {
+            "q": "¿Qué sigue haciendo mi equipo?",
+            "a": "La entrega, las explicaciones de seguridad y comprobar quién puede conducir. El kiosko recoge la venta y el cobro; no decide quién embarca."
+          },
+          {
+            "q": "¿Funciona sin conexión a internet?",
+            "a": "No. El kiosko necesita conexión para vender y para registrar a un cliente."
+          }
+        ],
+        "guides": [
+          {
+            "label": "Quiosco de autoservicio para motos de agua",
+            "slug": "quiosco-autoservicio-alquiler-motos-de-agua"
+          },
+          {
+            "label": "Cómo digitalizar el mostrador de tu alquiler de motos de agua",
+            "slug": "digitalizar-mostrador-alquiler-motos-de-agua"
           },
           {
             "label": "Software de alquiler de motos de agua: guía completa",
