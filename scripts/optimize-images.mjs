@@ -171,3 +171,27 @@ for (const { from, to, size, pad, background } of ICONS) {
       `${(input.byteLength / 1024).toFixed(0)} KB → ${(output.byteLength / 1024).toFixed(1)} KB`
   );
 }
+
+/**
+ * `/favicon.ico`: lo piden los navegadores y los buscadores aunque el `<head>`
+ * declare otro icono, y sin él la ruta daba 404. Es el mismo `icon-32.png`,
+ * tal cual, metido en un contenedor ICO (un ICO puede llevar un PNG dentro),
+ * así que el icono que se ve no cambia. Va en `src/app/` porque es la
+ * convención de Next para el favicon (solo en la raíz de `app/`).
+ */
+const png32 = await readFile(join(PUBLIC_DIR, 'icon-32.png'));
+const icoHeader = Buffer.alloc(6 + 16);
+icoHeader.writeUInt16LE(0, 0); // reservado
+icoHeader.writeUInt16LE(1, 2); // tipo: icono
+icoHeader.writeUInt16LE(1, 4); // una imagen
+icoHeader.writeUInt8(32, 6); // ancho
+icoHeader.writeUInt8(32, 7); // alto
+icoHeader.writeUInt8(0, 8); // sin paleta
+icoHeader.writeUInt8(0, 9); // reservado
+icoHeader.writeUInt16LE(1, 10); // planos
+icoHeader.writeUInt16LE(32, 12); // bits por píxel
+icoHeader.writeUInt32LE(png32.byteLength, 14); // tamaño de la imagen
+icoHeader.writeUInt32LE(6 + 16, 18); // desplazamiento de la imagen
+const favicon = join(PUBLIC_DIR, '..', 'src', 'app', 'favicon.ico');
+await writeFile(favicon, Buffer.concat([icoHeader, png32]));
+console.log(`${'src/app/favicon.ico'.padEnd(42)} 32x32 (icon-32.png)`);
