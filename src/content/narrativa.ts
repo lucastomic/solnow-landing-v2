@@ -167,12 +167,12 @@ export const STORY_LOOP = {
   loopPosition: 'above' as const,
   loop: { id: 'persigue', label: 'Persigue', sub: 'recupera lo que se enfría', area: 'persigue' as ProductKey },
   /**
-   * Canales que el tour añade a los del hub: el kiosko (en la base y en
+   * Canales que el tour añade a los del hub: el kiosco (en la base y en
    * hoteles), las OTAs y los asistentes de IA, que reservan por la web. Los dos
    * últimos se pintan con los logos de sus marcas (`flowIcons.tsx`).
    */
   extraChannels: [
-    { id: 'kiosko', label: 'Kiosko', sub: 'autoservicio · base y hoteles', area: 'tpv' as ProductKey },
+    { id: 'kiosko', label: 'Kiosco', sub: 'autoservicio · base y hoteles', area: 'tpv' as ProductKey },
     { id: 'ota', label: 'OTAs', sub: 'GetYourGuide, Viator y otras', area: 'colaboradores' as ProductKey },
     { id: 'ia', label: 'Asistentes IA', sub: 'ChatGPT, Claude y otros', area: 'motor' as ProductKey },
   ],
@@ -180,12 +180,12 @@ export const STORY_LOOP = {
   channelOrder: ['wa', 'web', 'ia', 'kiosko', 'most', 'colab', 'ota'],
   /**
    * Fichas propias de un nodo, para el zoom: mandan sobre la de su área. El
-   * kiosko no es el mostrador, y un asistente de IA no es el motor web aunque
+   * kiosco no es el mostrador, y un asistente de IA no es el motor web aunque
    * reserve por él.
    */
   nodeCards: {
     kiosko: {
-      eyebrow: 'Kiosko',
+      eyebrow: 'Kiosco',
       title: 'Un punto de venta tuyo, sin poner a nadie allí',
       lede: 'El cliente elige, paga y firma en la pantalla, y tu equipo entrega la moto.',
       bullets: [
@@ -194,8 +194,8 @@ export const STORY_LOOP = {
         'Vende del mismo calendario que el resto de canales, y la reserva termina igual: QR, embarque con un escaneo y libro de registro.',
       ],
       photos: [
-        { src: '/assets/kiosko-base.jpg', alt: 'Un kiosko de autoservicio junto a la puerta de una base de alquiler de motos de agua', w: 1344, h: 768 },
-        { src: '/assets/kiosko-hotel.jpg', alt: 'Un kiosko de autoservicio de actividades acuáticas en una zona de paso, lejos de la base', w: 768, h: 1365 },
+        { src: '/assets/kiosko-base.jpg', alt: 'Un kiosco de autoservicio junto a la puerta de una base de alquiler de motos de agua', w: 1344, h: 768 },
+        { src: '/assets/kiosko-hotel.jpg', alt: 'Un kiosco de autoservicio de actividades acuáticas en una zona de paso, lejos de la base', w: 768, h: 1365 },
       ],
       noMock: true,
     },
@@ -610,7 +610,7 @@ export const CHAPTERS: Chapter[] = [
           {
             k: 'Cambio 1',
             h: 'El cliente ya hace el trámite él solo',
-            p: 'Firmar, pagar e identificarse en el móvil o en una pantalla es normal para todo el mundo: lo hace en el banco, en el aeropuerto y en la hamburguesería. Por eso el contrato, el libro de registro y el cobro pueden salir de la cola del mostrador, y por eso **un kiosko puede vender sin un vendedor al lado**.',
+            p: 'Firmar, pagar e identificarse en el móvil o en una pantalla es normal para todo el mundo: lo hace en el banco, en el aeropuerto y en la hamburguesería. Por eso el contrato, el libro de registro y el cobro pueden salir de la cola del mostrador, y por eso **un kiosco puede vender sin un vendedor al lado**.',
           },
           {
             k: 'Cambio 2',
@@ -646,7 +646,7 @@ export const CHAPTERS: Chapter[] = [
               '**En WhatsApp lo lleva un vendedor de IA.** Contesta en segundos a cualquier hora, cotiza, confirma la disponibilidad en el chat y manda un enlace para pagar y firmar. Tu equipo entra solo cuando hace falta.',
               '**En la web lo hace el cliente,** de día y de noche.',
               '**Si un asistente como ChatGPT o Claude encuentra tu web, puede reservar él mismo.** Nadie de tu equipo tiene que contestar.',
-              '**En el kiosko lo hace el cliente.** En la base quita cola. En un hotel con el que tú tengas acuerdo, es un punto de venta tuyo sin poner a nadie allí.',
+              '**En el kiosco lo hace el cliente.** En la base quita cola. En un hotel con el que tú tengas acuerdo, es un punto de venta tuyo sin poner a nadie allí.',
               '**En el mostrador lo hace tu empleado, en segundos.** Carga la venta y el cliente mete sus datos y firma en su móvil.',
               '**Hoteles y agencias** ven qué hay libre y cargan la reserva ellos mismos. Las de **las OTAs** (GetYourGuide, Viator) entran con el mismo contrato que las demás.',
             ],
@@ -821,12 +821,12 @@ export const CHAPTERS: Chapter[] = [
         rows: [
           {
             k: pct(RATES.web),
-            h: 'Web y kiosko en hoteles o colaboradores',
+            h: 'Web y kiosco en hoteles o colaboradores',
             p: 'Lo paga tu cliente como gastos de gestión, igual que hace FareHarbor con su 6 %.',
           },
           {
             k: pct(RATES.agent),
-            h: 'Agente de IA, kiosko en tu base y OTAs',
+            h: 'Agente de IA, kiosco en tu base y OTAs',
             p: 'Donde Solnow participa en tu venta.',
           },
           {
@@ -837,7 +837,7 @@ export const CHAPTERS: Chapter[] = [
         ],
         note: 'En invierno la factura baja sola.',
         calculator: 'Calcula tu cuota',
-        alt: `Los dos planes llevan el mismo núcleo y los mismos porcentajes. Despegue: ${eur(PLANS.despegue.season.first)} al año (${eur(PLANS.despegue.monthly.first)} al mes), una base. Escalar abre todos los canales: kiosko, TPV, colaboradores y OTAs.`,
+        alt: `Los dos planes llevan el mismo núcleo y los mismos porcentajes. Despegue: ${eur(PLANS.despegue.season.first)} al año (${eur(PLANS.despegue.monthly.first)} al mes), una base. Escalar abre todos los canales: kiosco, TPV, colaboradores y OTAs.`,
       },
     ],
   },
@@ -851,7 +851,7 @@ export const CLOSING = {
   id: 'frase',
   label: 'La frase',
   quote:
-    'Cada reserva pide demasiado trabajo humano, y a decenas al día eso convierte a tu equipo en el cuello de botella. Solnow lleva a cada interesado hasta una reserva lista para embarcar por el mismo proceso (elegir, dar los datos, pagar y firmar) en el WhatsApp, el mostrador, un kiosko o la web, con el mínimo trabajo de tu equipo. Tu gente deja los trámites y se dedica al cliente. En Banana, en agosto, fueron 476 horas.',
+    'Cada reserva pide demasiado trabajo humano, y a decenas al día eso convierte a tu equipo en el cuello de botella. Solnow lleva a cada interesado hasta una reserva lista para embarcar por el mismo proceso (elegir, dar los datos, pagar y firmar) en el WhatsApp, el mostrador, un kiosco o la web, con el mínimo trabajo de tu equipo. Tu gente deja los trámites y se dedica al cliente. En Banana, en agosto, fueron 476 horas.',
 };
 
 /**

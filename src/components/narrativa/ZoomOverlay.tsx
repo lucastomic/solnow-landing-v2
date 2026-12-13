@@ -15,7 +15,7 @@ export interface ZoomArea {
   /** Foto real del sistema en uso; va antes que el mock cuando existe. */
   photo?: { src: string; alt: string; w: number; h: number };
   /**
-   * Fotos de una ficha propia de un nodo (el kiosko): van lado a lado, cada
+   * Fotos de una ficha propia de un nodo (el kiosco): van lado a lado, cada
    * una con el ancho que le pide su proporción, para que midan lo mismo de alto.
    */
   photos?: { src: string; alt: string; w: number; h: number }[];

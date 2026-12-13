@@ -61,7 +61,7 @@ function solnow(row: RowKey, locale: Locale): string {
     category: { es: 'Sistema operativo de alquiler acuático', en: 'Watercraft rental operating system' },
     online: { es: 'Sí, motor integrado', en: 'Yes, integrated engine' },
     website: { es: 'Sí, motor integrado', en: 'Yes, integrated engine' },
-    walkin: { es: 'TPV + kiosko', en: 'POS + kiosk' },
+    walkin: { es: 'TPV + kiosco', en: 'POS + kiosk' },
     deskPayment: { es: 'Integrado', en: 'Integrated' },
     contracts: { es: 'Integrado, incluye menores', en: 'Integrated, includes minors' },
     logbook: { es: 'Automático', en: 'Automatic' },
