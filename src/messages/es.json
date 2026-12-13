@@ -10,7 +10,7 @@
   },
   "jsonLd": {
     "orgName": "Solnow",
-    "orgDescription": "Solnow es un software de reservas para empresas de actividades acuáticas con alto volumen (motos de agua, alquiler de barcos, kayak, parasailing y excursiones en barco por plazas). Lleva cada reserva por el mismo proceso en WhatsApp, web, kiosko, mostrador y colaboradores, hasta dejarla lista para embarcar, con el mínimo trabajo del equipo.",
+    "orgDescription": "Solnow es un software de reservas para empresas de actividades acuáticas con alto volumen (motos de agua, alquiler de barcos, kayak, parasailing y excursiones en barco por plazas). Lleva cada reserva por el mismo proceso en WhatsApp, web, kiosco, mostrador y colaboradores, hasta dejarla lista para embarcar, con el mínimo trabajo del equipo.",
     "appName": "Solnow",
     "appDescription": "Software de reservas para empresas de actividades acuáticas con alto volumen: el mismo proceso (elegir, dar los datos, pagar y firmar) en WhatsApp con un vendedor de IA, web, kiosko, mostrador y colaboradores, hasta la reserva lista para embarcar.",
     "appCategory": "BusinessApplication"
@@ -1446,18 +1446,18 @@
     "items": [
       {
         "q": "¿Qué es Solnow?",
-        "a": "Solnow es un software de reservas para empresas de actividades acuáticas con alto volumen: motos de agua, alquiler de barcos con y sin patrón, kayak, parasailing y excursiones en barco por plazas. Lleva cada reserva por el mismo proceso (elegir, dar los datos, pagar y firmar) entre por donde entre: WhatsApp, web, kiosko, mostrador o colaboradores. El cliente llega con la reserva lista para embarcar y tu equipo hace el mínimo trabajo en cada una."
+        "a": "Solnow es un software de reservas para empresas de actividades acuáticas con alto volumen: motos de agua, alquiler de barcos con y sin patrón, kayak, parasailing y excursiones en barco por plazas. Lleva cada reserva por el mismo proceso (elegir, dar los datos, pagar y firmar) entre por donde entre: WhatsApp, web, kiosco, mostrador o colaboradores. El cliente llega con la reserva lista para embarcar y tu equipo hace el mínimo trabajo en cada una."
       },
       {
         "q": "¿En qué se diferencia de un motor de reservas como FareHarbor o TuriTop?",
-        "a": "Un motor de reservas resuelve la reserva por la web. Solnow reduce el trabajo de tu equipo en cada reserva, entre por donde entre (mostrador, WhatsApp, web, kiosko o colaboradores), y la deja lista para embarcar: datos, pago y contrato firmado. Y a quien preguntó y no terminó de reservar, la IA le vuelve a escribir."
+        "a": "Un motor de reservas resuelve la reserva por la web. Solnow reduce el trabajo de tu equipo en cada reserva, entre por donde entre (mostrador, WhatsApp, web, kiosco o colaboradores), y la deja lista para embarcar: datos, pago y contrato firmado. Y a quien preguntó y no terminó de reservar, la IA le vuelve a escribir."
       },
       {
         "q": "¿Qué hace la IA de WhatsApp?",
         "a": "Atiende el WhatsApp de tu negocio como un vendedor conectado a tu operación: confirma la disponibilidad en el chat, recoge los datos del cliente y le manda un enlace que es solo para pagar. Si tú lo permites, también deja reservas confirmadas para pagar en la base. Y si el cliente se queda en silencio, le vuelve a escribir."
       },
       {
-        "q": "¿Qué es el kiosko?",
+        "q": "¿Qué es el kiosco?",
         "a": "Una pantalla de autoservicio en tu base o en un punto de venta tuyo. El cliente que llega sin reserva elige y paga solo, sin hacer cola ni ocupar a un empleado, y completa sus datos en su móvil con el QR que le sale al terminar."
       },
       {
