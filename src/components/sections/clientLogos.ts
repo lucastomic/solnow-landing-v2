@@ -25,4 +25,8 @@ export const CLIENT_LOGOS: ClientLogo[] = [
   { src: '/logos/primeyachtmallorca.webp', alt: 'Prime Yacht Mallorca', w: 206, h: 192 },
   { src: '/logos/rentboatinalicante.webp', alt: 'Rent Boat in Alicante', w: 256, h: 192 },
   { src: '/logos/trulovesailing.webp', alt: 'Trulove Sailing', w: 698, h: 192 },
+  { src: '/logos/jetskiclub.webp', alt: 'jetski.club', w: 180, h: 180 },
+  { src: '/logos/loveparasailing.webp', alt: 'Love Parasailing', w: 110, h: 108 },
+  { src: '/logos/bluewavemalaga.webp', alt: 'Bluewave Málaga', w: 443, h: 85 },
+  { src: '/logos/soldemayo.webp', alt: 'Sol de Mayo · Catamarán Valencia', w: 203, h: 192 },
 ];

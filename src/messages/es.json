@@ -33,18 +33,20 @@
       "tag": "En todos tus canales. En automático.",
       "ctaPrimary": "Pedir demo",
       "ctaSecondary": "Ver cómo funciona",
-      "imageAlt": "Un empleado entrega un chaleco a dos clientes en un muelle con motos de agua; alrededor, la reserva por web, WhatsApp, kiosko, mostrador y OTAs",
+      "imageAlt": "Una moto de agua sobre el mar en calma al atardecer",
       "logosLabel": "En producción en",
       "proofK": "9 de cada 10",
       "proofText": "reservas del vendedor de IA se pagan sin que tu equipo escriba una palabra.",
-      "proofSource": "Moraira Boats Adventures, agosto de 2026"
+      "proofSource": "Moraira Boats Adventures, agosto de 2026",
+      "lede": "Solnow lleva a cada cliente desde el primer mensaje hasta el muelle, con pago, contrato firmado y QR de embarque. En WhatsApp, web, kiosko, mostrador y colaboradores, con el mínimo trabajo de tu equipo.",
+      "mockAlt": "Un empleado entrega un chaleco a dos clientes en un muelle con motos de agua; alrededor, la reserva por web, WhatsApp, kiosko, mostrador y OTAs"
     },
     "today": {
       "pre": "Hoy, cada reserva pasa por ",
       "em": "las manos de tu equipo",
       "post": ".",
-      "alt": "Un empleado rellena contratos en papel en la caseta mientras una cola de clientes espera en la playa",
-      "sub": "Solnow existe para eso: menos trabajo por reserva."
+      "sub": "Solnow existe para eso: menos trabajo por reserva.",
+      "alt": "Un empleado rellena contratos en papel en la caseta mientras una cola de clientes espera en la playa"
     },
     "story": {
       "title": "Todos tus canales se unen en Solnow.",
@@ -65,22 +67,23 @@
       ]
     },
     "channels": {
-      "pre": "Donde más ",
-      "em": "trabajo te quita",
+      "pre": "Lo que más ",
+      "em": "quieren nuestros clientes",
       "post": ".",
       "more": "Ver cómo funciona",
       "items": [
         {
-          "id": "whatsapp",
-          "name": "WhatsApp",
-          "h": "Un vendedor de IA que cierra a las 3 de la mañana.",
-          "p": "Da precio, confirma el hueco y manda el enlace de pago en el mismo chat."
+          "id": "kiosko",
+          "name": "Kiosko",
+          "h": "El cliente elige, paga y firma en la pantalla.",
+          "p": "En tu base quita cola: tu equipo solo entrega la moto. Y en un hotel con el que tengas acuerdo, es un punto de venta tuyo sin poner a nadie allí.",
+          "alt": "Un kiosko de autoservicio junto a la puerta de una base de alquiler de motos de agua"
         },
         {
-          "id": "contratos",
-          "name": "Contrato",
-          "h": "El cliente firma en su móvil, también en el mostrador.",
-          "p": "Tu empleado solo carga la venta. Sin papel, y los menores salen con el contrato de su tutor."
+          "id": "whatsapp",
+          "name": "Vendedor de IA",
+          "h": "Un vendedor de IA que cierra a las 3 de la mañana.",
+          "p": "Responde por WhatsApp, da precio, confirma el hueco y manda el enlace de pago en el mismo chat."
         }
       ]
     },
@@ -158,6 +161,12 @@
           "p": "Una sesión con tu gente y la primera reserva real por Solnow."
         }
       ]
+    },
+    "watch": {
+      "pre": "Todo Solnow, ",
+      "em": "en dos minutos y medio",
+      "post": ".",
+      "play": "Ver la presentación"
     }
   },
   "product": {

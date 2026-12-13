@@ -11,6 +11,10 @@ export default function Nav() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  // Solo hay un botón ámbar a la vez: el del hero mientras se ve; cuando sale
+  // de pantalla, el de la cabecera toma el relevo. En páginas sin ese botón,
+  // el de la cabecera se queda azul.
+  const [amber, setAmber] = useState(false);
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 24);
@@ -18,6 +22,17 @@ export default function Nav() {
     window.addEventListener('scroll', on, { passive: true });
     return () => window.removeEventListener('scroll', on);
   }, []);
+
+  useEffect(() => {
+    const cta = document.querySelector('.hm-hero .btn-primary');
+    if (!cta) return;
+    const io = new IntersectionObserver(([e]) => setAmber(!e.isIntersecting), { rootMargin: '-76px 0px 0px 0px' });
+    io.observe(cta);
+    return () => {
+      io.disconnect();
+      setAmber(false);
+    };
+  }, [pathname]);
 
   // Cerrar el drawer al volver a desktop para evitar estado bloqueado.
   useEffect(() => {
@@ -61,22 +76,22 @@ export default function Nav() {
         borderBottom: scrolled || open ? '1px solid var(--line)' : '1px solid transparent',
       }}
     >
-      <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 64 }}>
+      <div className="container r-nav-bar" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <a
           href={onHome ? '#top' : home}
           aria-label={t('nav.homeLabel')}
           style={{ display: 'inline-flex', alignItems: 'center' }}
           onClick={() => setOpen(false)}
         >
-          <Logo priority />
+          <Logo priority width={172} />
         </a>
 
-        <nav className="r-nav-desktop" style={{ display: 'flex', alignItems: 'center', gap: 28 }}>
+        <nav className="r-nav-desktop" style={{ display: 'flex', alignItems: 'center', gap: 34 }}>
           {items.map(([l, h]) => (
             <a
               key={h}
               href={h}
-              style={{ fontSize: 13.5, color: 'var(--fg-2)', transition: 'color .15s' }}
+              style={{ fontSize: 15.5, color: 'var(--fg-2)', transition: 'color .15s' }}
               onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--fg)')}
               onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--fg-2)')}
             >
@@ -85,9 +100,18 @@ export default function Nav() {
           ))}
         </nav>
 
-        <div className="r-nav-desktop" style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-          <a href="https://app.nautisync.com" style={{ fontSize: 13.5, color: 'var(--fg-2)' }}>{t('nav.signIn')}</a>
-          <a className="btn btn-primary" style={{ padding: '9px 16px', fontSize: 13.5 }} href="#cta">
+        <div className="r-nav-desktop" style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
+          <a href="https://app.nautisync.com" style={{ fontSize: 15.5, color: 'var(--fg-2)' }}>{t('nav.signIn')}</a>
+          <a
+            className="btn btn-primary"
+            style={{
+              padding: '12px 22px',
+              fontSize: 15.5,
+              transition: 'background .3s ease, color .3s ease, box-shadow .3s ease',
+              ...(amber && { background: 'var(--amber-ink)', color: 'var(--ink)', boxShadow: '0 10px 24px -12px var(--amber)' }),
+            }}
+            href="#cta"
+          >
             {t('nav.cta')}
           </a>
         </div>

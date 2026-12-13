@@ -1,3 +1,4 @@
+import { PresentationVideo } from './PresentationVideo';
 import Image from 'next/image';
 import Link from 'next/link';
 import { getT } from '@/i18n/dictionaries';
@@ -60,13 +61,16 @@ export async function HomeHero({ locale }: { locale: Locale }) {
   const t = await getT(locale);
   return (
     <>
+      {/* Texto a la izquierda sobre el fondo de marca; a la derecha, un bloque
+          navy a toda la altura con el mock de canales montado en su borde. */}
       <section id="top" className="hm-hero">
-        <div className="container hm-hero-grid">
+        <div className="hm-hero-block" aria-hidden />
+        <div className="container hm-hero-row">
           <div className="hm-hero-copy hero-rise">
             <h1 className="h-display">
               <Title pre={t('home.hero.pre')} em={t('home.hero.em')} post={t('home.hero.post')} />
             </h1>
-            <p className="hm-hero-tag">{t('home.hero.tag')}</p>
+            <p className="hm-hero-lede">{t('home.hero.lede')}</p>
             <div className="hm-hero-cta">
               <a className="btn btn-primary" href="#cta">
                 {t('home.hero.ctaPrimary')}
@@ -76,41 +80,41 @@ export async function HomeHero({ locale }: { locale: Locale }) {
                 {t('home.hero.ctaSecondary')}
               </a>
             </div>
-            {/* Una cifra de confianza junto al hero, con su fuente. */}
             <p className="hm-hero-proof">
-              <strong>{t('home.hero.proofK')}</strong>
-              <span>
-                {t('home.hero.proofText')} <small>{t('home.hero.proofSource')}</small>
-              </span>
+              <strong>{t('home.hero.proofK')}</strong> {t('home.hero.proofText')} <small>{t('home.hero.proofSource')}</small>
             </p>
           </div>
-          {/* La imagen de canales del hero anterior: la escena del muelle con una
-            superficie de cada canal alrededor. */}
-          <div className="hm-hero-art hero-rise" style={{ ['--reveal-delay' as string]: '120ms' }}>
-            <Image
-              src="/assets/solnow-canales.webp"
-              alt={t('home.hero.imageAlt')}
-              width={1400}
-              height={1400}
-              priority
-              sizes="(max-width: 900px) 100vw, 820px"
-            />
-          </div>
         </div>
-
-        <Waves at="bottom" />
+        <div className="hm-hero-mock hero-rise" style={{ ['--reveal-delay' as string]: '120ms' }}>
+          <Image
+            src="/assets/solnow-canales.webp"
+            alt={t('home.hero.mockAlt')}
+            width={1400}
+            height={1400}
+            priority
+            sizes="(max-width: 900px) 100vw, 660px"
+          />
+        </div>
       </section>
       <div className="hm-logos-strip">
         <div className="container">
           <div className="hm-logos">
             <span className="hm-logos-label">{t('home.hero.logosLabel')}</span>
-            <ul>
-              {CLIENT_LOGOS.map((l) => (
-                <li key={l.src}>
-                  <Image src={l.src} alt={l.alt} width={l.w} height={l.h} unoptimized />
-                </li>
-              ))}
-            </ul>
+            {/* Marquesina: la lista va dos veces seguidas y la pista se desplaza
+                justo la mitad, así el bucle no tiene salto. La copia es decorativa. */}
+            <div className="hm-logos-marquee">
+              <div className="hm-logos-track">
+                {[0, 1].map((copy) => (
+                  <ul key={copy} aria-hidden={copy === 1 || undefined}>
+                    {CLIENT_LOGOS.map((l) => (
+                      <li key={l.src}>
+                        <Image src={l.src} alt={copy ? '' : l.alt} width={l.w} height={l.h} unoptimized />
+                      </li>
+                    ))}
+                  </ul>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -131,6 +135,23 @@ export async function Today({ locale }: { locale: Locale }) {
           <Title {...c} />
         </h2>
         <p className="hm-band-sub reveal">{c.sub}</p>
+      </div>
+    </section>
+  );
+}
+
+/* ── La presentación en vídeo, justo antes de pedir la demo ───────────── */
+
+export async function Watch({ locale }: { locale: Locale }) {
+  const t = await getT(locale);
+  const c = t<Head & { play: string }>('home.watch');
+  return (
+    <section className="hm-sec hm-watch">
+      <div className="container">
+        <h2 className="h-1 hm-title reveal">
+          <Title {...c} />
+        </h2>
+        <PresentationVideo src="/video/presentacion.mp4" poster="/video/presentacion-poster.webp" playLabel={c.play} />
       </div>
     </section>
   );
@@ -172,31 +193,24 @@ export async function Story({ locale }: { locale: Locale }) {
         nodeCards={nodeCards}
         zoom={zoom}
         captions
-        backdrop={
-          <div key="sea" className="hm-sea" aria-hidden>
-            <div className="hm-sea-water">
-              <Waves at="crest" />
-            </div>
-          </div>
-        }
       />
-      <Waves at="bottom" />
     </section>
   );
 }
 
 /* ── Los canales ──────────────────────────────────────────────────────── */
 
-type ChannelId = 'whatsapp' | 'contratos';
+type ChannelId = 'kiosko' | 'whatsapp';
 
 /**
- * Los dos saltos que más pesan en las demos (nota «Saltos de calidad» del
- * vault), cada uno con su pantalla del producto. El tercero, el embarque con
- * QR y el libro de registro, es el bloque navy de debajo (`Ready`).
+ * Las dos funcionalidades más queridas por los clientes: el kiosko, con una
+ * foto real del equipo, y el vendedor de IA, con su pantalla del producto.
+ * La tercera, el embarque con QR y el libro de registro, es el bloque navy de
+ * debajo (`Ready`).
  */
-const CHANNELS: Record<ChannelId, { mock: ProductKey; page: ProductKey }> = {
-  whatsapp: { mock: 'whatsapp', page: 'whatsapp' },
-  contratos: { mock: 'contratos', page: 'contratos' },
+const CHANNELS: Record<ChannelId, { page: ProductKey; mock?: ProductKey; photo?: { src: string; w: number; h: number } }> = {
+  kiosko: { page: 'tpv', photo: { src: '/assets/kiosko-base.jpg', w: 1344, h: 768 } },
+  whatsapp: { page: 'whatsapp', mock: 'whatsapp' },
 };
 
 export async function Channels({ locale }: { locale: Locale }) {
@@ -224,9 +238,21 @@ export async function Channels({ locale }: { locale: Locale }) {
             const v = CHANNELS[it.id];
             return (
               <article key={it.id} className="hm-channel reveal">
-                <div className="hm-channel-art" data-kind="mock">
-                  <LazyAreaMock areaKey={v.mock} />
-                </div>
+                {v.photo ? (
+                  <div className="hm-channel-art" data-kind="photo">
+                    <Image
+                      src={v.photo.src}
+                      alt={it.alt ?? ''}
+                      width={v.photo.w}
+                      height={v.photo.h}
+                      sizes="(max-width: 900px) 100vw, 760px"
+                    />
+                  </div>
+                ) : (
+                  <div className="hm-channel-art" data-kind="mock">
+                    {v.mock && <LazyAreaMock areaKey={v.mock} />}
+                  </div>
+                )}
                 <div className="hm-channel-copy">
                   <span className="hm-channel-name">{it.name}</span>
                   <h3>{it.h}</h3>

@@ -494,6 +494,9 @@ section[id] { scroll-margin-top: 72px; }
    ─────────────────────────────────────────────────────────────────────── */
 
 /* Drawer del nav (controlado por estado React) */
+/* Alto de la cabecera: 64 px en móvil, 76 px en escritorio. */
+.r-nav-bar { height: 76px; }
+@media (max-width: 768px) { .r-nav-bar { height: 64px; } }
 .r-nav-toggle { display: none; }
 .r-nav-drawer {
   position: fixed;

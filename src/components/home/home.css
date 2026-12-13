@@ -32,62 +32,57 @@ a.hm-more:hover svg, .hm-case:hover .hm-more svg { transform: translateX(3px); }
 .hm-waves svg:nth-child(1) { opacity: .3; animation-duration: 44s; }
 .hm-waves svg:nth-child(2) { opacity: .55; animation-duration: 31s; animation-direction: reverse; }
 @keyframes hm-drift { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .hm-waves svg { animation: none; } .hm-sea-water { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .hm-waves svg { animation: none; } }
 
-/* ── Hero: en el mar (navy de marca); la página sale a la superficie ─────────────── */
-.hm-hero { position: relative; padding: 104px 0 clamp(96px, 11vw, 176px); overflow: hidden; background: var(--ink); color: var(--ink-fg); }
-.hm-hero .h-display { color: var(--ink-fg); }
-.hm-hero em.serif { color: var(--accent-2); }
-.hm-logos-strip { padding: 4px 0 44px; }
-.hm-hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
-  gap: 24px;
-  align-items: center;
+/* ── Hero: texto a la izquierda; a la derecha, un bloque navy a toda la
+   altura con el mock de canales montado en su borde ────────────── */
+.hm-hero { --mock: min(44vw, 660px); position: relative; padding-top: 76px; overflow: hidden; background: var(--bg); }
+/* Degradado con los tres azules de marca: azul claro arriba a la derecha,
+   navy abajo (decisión de Lucas, 13-dic-2026; el manual pedía color plano). */
+.hm-hero-block {
+  position: absolute; top: 0; right: 0; bottom: 0; width: 40%;
+  background: linear-gradient(205deg, var(--accent-2) 0%, var(--accent) 42%, var(--ink) 100%);
 }
-.hm-hero .h-display {
-  margin: 0;
-  font-size: clamp(44px, 5.6vw, 86px);
-  line-height: .98;
-  text-wrap: balance;
-}
-.hm-hero-tag {
-  margin: 28px 0 36px;
-  font-size: clamp(21px, 2.1vw, 30px);
-  line-height: 1.2;
-  letter-spacing: -0.015em;
-  color: var(--ink-fg-2);
-}
+/* «Pedir demo» del hero en ámbar claro con texto navy (4,8:1). */
+.hm-hero .btn-primary { background: var(--amber-ink); color: var(--ink); box-shadow: 0 10px 24px -12px var(--amber); }
+.hm-hero .btn-primary:hover { background: #e9973d; }
+.hm-hero-row { position: relative; z-index: 2; display: flex; align-items: center; min-height: calc(var(--mock) + 72px); padding-top: 32px; padding-bottom: 40px; }
+.hm-hero-copy { width: 43%; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.hm-hero .h-display { margin: 0; font-size: clamp(40px, 4.7vw, 68px); line-height: 1; text-wrap: balance; }
+.hm-hero-lede { margin: 0; max-width: 34ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; color: var(--fg-2); }
 .hm-hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
-.hm-hero-proof {
-  display: flex; align-items: center; gap: 18px;
-  margin: 36px 0 0; padding-top: 22px; max-width: 540px;
-  border-top: 1px solid var(--ink-line);
-}
-.hm-hero-proof strong {
-  flex: none;
-  font-weight: 500; font-size: clamp(30px, 2.8vw, 40px); line-height: 1; letter-spacing: -0.03em; white-space: nowrap;
-}
-.hm-hero-proof span { font-size: 15.5px; line-height: 1.4; color: var(--ink-fg-2); }
-.hm-hero-proof small { display: block; margin-top: 4px; font-size: 13px; color: var(--ink-muted); }
-/* La imagen se sale del contenedor por la derecha: es lo primero que se ve. */
-.hm-hero-art { margin: -24px -72px -40px 0; }
-.hm-hero-art img { display: block; width: 100%; height: auto; }
+.hm-hero-proof { margin: 0; max-width: 44ch; font-size: 15px; line-height: 1.45; color: var(--fg-2); }
+.hm-hero-proof strong { font-weight: 600; color: var(--fg); }
+.hm-hero-proof small { display: block; margin-top: 2px; font-size: 13px; opacity: .8; }
+.hm-hero-mock { position: absolute; z-index: 2; top: 112px; right: 3.5%; width: var(--mock); }
+.hm-hero-mock img { display: block; width: 100%; height: auto; }
 
+.hm-logos-strip { padding: 8px 0 56px; }
 .hm-logos {
   display: flex; align-items: center; gap: 40px;
   margin-top: 0; padding-top: 28px;
+  border-top: 1px solid var(--line-soft);
 }
 .hm-logos-label {
   flex: none;
   font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase;
   color: var(--muted);
 }
-.hm-logos ul {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 20px 40px;
-  margin: 0; padding: 0; list-style: none;
+.hm-logos-marquee {
+  flex: 1; min-width: 0; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
 }
-.hm-logos img { display: block; height: 30px; width: auto; filter: grayscale(1); opacity: .62; }
+.hm-logos-track { display: flex; width: max-content; animation: hm-logos-run 70s linear infinite; }
+.hm-logos-marquee:hover .hm-logos-track { animation-play-state: paused; }
+.hm-logos ul { display: flex; flex: none; align-items: center; gap: 64px; margin: 0; padding: 0 64px 0 0; list-style: none; }
+.hm-logos li { flex: none; }
+.hm-logos img { display: block; height: 42px; width: auto; max-width: none; filter: grayscale(1); opacity: .62; mix-blend-mode: multiply; }
+@keyframes hm-logos-run { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .hm-logos-marquee { overflow-x: auto; }
+  .hm-logos-track { animation: none; }
+}
 
 /* ── Hoy: foto a sangre con una frase ───────────────────────── */
 .hm-band {
@@ -99,10 +94,10 @@ a.hm-more:hover svg, .hm-case:hover .hm-more svg { transform: translateX(3px); }
   overflow: hidden;
 }
 .hm-band > img { object-fit: cover; object-position: 60% 50%; }
-/* Velo de navy para que el titular se lea sobre la foto. */
+/* Velo oscuro para que el titular se lea sobre la foto. */
 .hm-band::after {
   content: ""; position: absolute; inset: 0;
-  background: linear-gradient(0deg, var(--ink), rgba(8, 57, 84, .82) 22%, rgba(8, 57, 84, .28) 62%, rgba(8, 57, 84, .12));
+  background: linear-gradient(0deg, rgba(4, 28, 42, .92), rgba(4, 28, 42, .72) 30%, rgba(4, 28, 42, .2) 68%, rgba(4, 28, 42, .05));
 }
 .hm-band .container { position: relative; z-index: 1; }
 .hm-band h2 {
@@ -113,12 +108,36 @@ a.hm-more:hover svg, .hm-case:hover .hm-more svg { transform: translateX(3px); }
   color: var(--ink-fg);
   text-wrap: balance;
 }
+/* ── Vídeo de presentación ──────────────────────────────────── */
+.hm-video {
+  position: relative; margin-top: clamp(32px, 4vw, 56px);
+  aspect-ratio: 16 / 9; overflow: hidden;
+  border-radius: var(--radius-xl); border: 1px solid var(--line);
+  background: #041c2a;
+}
+.hm-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hm-video-play {
+  position: absolute; inset: 0; width: 100%;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  border: 0; cursor: pointer;
+  background: rgba(4, 28, 42, .28);
+  color: #fff; font: inherit; font-size: clamp(17px, 1.5vw, 21px); font-weight: 600;
+  transition: background .2s ease;
+}
+.hm-video-play:hover { background: rgba(4, 28, 42, .12); }
+.hm-video-play span {
+  display: grid; place-items: center; width: 76px; height: 76px; padding-left: 4px;
+  border-radius: 50%; background: #fff; color: var(--ink);
+  transition: transform .2s ease;
+}
+.hm-video-play:hover span { transform: scale(1.06); }
+.hm-video-play:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
 .hm-band-sub {
   margin: 22px 0 0;
   font-size: clamp(19px, 1.9vw, 26px); line-height: 1.25; letter-spacing: -0.015em;
   color: var(--ink-fg-2);
 }
-.hm-band em.serif { color: var(--accent-2); }
+.hm-band em.serif { color: #fff; }
 
 /* ── Canales: imagen grande y una frase, alternando lado ────── */
 .hm-channels { display: grid; gap: clamp(56px, 8vw, 120px); }
@@ -134,6 +153,7 @@ a.hm-more:hover svg, .hm-case:hover .hm-more svg { transform: translateX(3px); }
   border-radius: var(--radius-xl);
   overflow: hidden;
 }
+.hm-channel-art[data-kind="photo"] img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
 .hm-channel-art[data-kind="mock"] {
   padding: clamp(16px, 2.4vw, 32px);
   background: var(--surface-2);
@@ -167,7 +187,7 @@ a.hm-more:hover svg, .hm-case:hover .hm-more svg { transform: translateX(3px); }
   align-items: center;
 }
 .hm-ready .h-1 { margin: 0 0 24px; color: var(--ink-fg); }
-.hm-ready em.serif { color: var(--accent-2); }
+.hm-ready em.serif { color: #fff; }
 .hm-ready .lede { color: var(--ink-fg-2); max-width: 34ch; }
 .hm-ready-art { position: relative; padding-bottom: 72px; }
 .hm-ready-photo { border-radius: var(--radius-xl); overflow: hidden; }
@@ -267,9 +287,12 @@ a.hm-more:hover svg, .hm-case:hover .hm-more svg { transform: translateX(3px); }
 
 /* ── Tablet y móvil ─────────────────────────────────────────── */
 @media (max-width: 900px) {
-  .hm-hero { padding-top: 96px; }
-  .hm-hero-grid, .hm-ready-grid, .hm-install { grid-template-columns: 1fr; }
-  .hm-hero-art { margin: 8px -16px -16px; }
+  .hm-hero { padding-top: 64px; }
+  .hm-ready-grid, .hm-install { grid-template-columns: 1fr; }
+  .hm-hero-row { min-height: 0; padding-top: 40px; padding-bottom: 8px; }
+  .hm-hero-copy { width: 100%; }
+  .hm-hero-mock { position: relative; top: 0; right: 0; width: 100%; padding: 0 8px 16px; box-sizing: border-box; }
+  .hm-hero-block { top: auto; width: 100%; height: 34%; }
   .hm-channel, .hm-channel:nth-child(even) { grid-template-columns: 1fr; gap: 24px; }
   .hm-channel:nth-child(even) .hm-channel-art { order: 0; }
   .hm-pass { left: 12px; }
@@ -277,49 +300,29 @@ a.hm-more:hover svg, .hm-case:hover .hm-more svg { transform: translateX(3px); }
   .hm-stats strong { font-size: clamp(56px, 15vw, 88px); }
   .hm-cases { grid-template-columns: 1fr; }
   .hm-logos { flex-direction: column; align-items: flex-start; gap: 18px; }
-  .hm-logos ul { gap: 18px 28px; }
+  .hm-logos-marquee { width: 100%; flex: none; }
+  .hm-logos ul { gap: 44px; padding-right: 44px; }
 }
 @media (max-width: 480px) {
   .hm-band { min-height: 68vh; padding: 48px 0; }
+  .hm-video-play { flex-direction: column; gap: 10px; }
+  .hm-video-play span { width: 60px; height: 60px; }
   .hm-pass { position: static; width: 100%; margin-top: 16px; }
   .hm-ready-art { padding-bottom: 0; }
   .hm-pass-qr { width: 116px; padding: 14px; }
-  .hm-logos img { height: 24px; }
+  .hm-logos img { height: 34px; }
 }
 
 /* ── Cómo funciona: el relato sobre el grafo (FlowStory) ───────
    Es el mismo componente del tour de /narrativa. Aquí la cabecera es fija y
    tapa 64 px, así que el grafo se centra en lo que queda por debajo. */
-/* En la home el relato pasa en el agua: fondo navy, las tarjetas del grafo en
-   blanco y las líneas en azul claro. Las variables se cambian solo donde hacen
-   falta, para no teñir la ficha que se abre al pulsar un nodo. */
-.hm-story { position: relative; background: var(--ink); }
-.hm-story .tour-story-intro, .hm-story .tour-story-intro-flow,
-.hm-story .tour-story-text, .hm-story .tour-story-steps {
-  --fg: var(--ink-fg); --fg-2: var(--ink-fg-2); --muted: var(--ink-muted); --line-soft: var(--ink-line);
-  color: var(--ink-fg);
+.hm-story { border-top: 1px solid var(--line-soft); }
+/* Menos recorrido: la entrada dura media pantalla (las líneas empiezan a
+   unirse en cuanto llega la sección) y cada paso, dos tercios. */
+.hm-story .tour-story-sentinel { height: 68svh; }
+@media (min-width: 901px) {
+  .hm-story .tour-story-sentinel[data-story-step='-1'] { height: 42svh; margin-top: -100svh; }
 }
-.hm-story .tour-story-step li, .hm-story .tour-story-block li { color: var(--ink-fg-2) !important; }
-.hm-story .tour-story-step strong, .hm-story .tour-story-block strong { color: var(--ink-fg); }
-.hm-story .lede { color: var(--ink-fg-2); }
-.hm-story .flow-graph-stage > svg { --line: rgba(255, 255, 255, .4); --accent: var(--accent-2); --muted-2: rgba(255, 255, 255, .55); }
-.hm-story .flow-node { --bg: #fff; --line: transparent; }
-.hm-story .flow-band-label { color: var(--ink-muted); }
-.hm-story .flow-hub { background: #fff; box-shadow: 0 0 0 9px #fff, 0 0 0 15px rgba(255, 255, 255, .16); }
-.hm-story .tour-story-graph, .hm-story .tour-story-text, .hm-story .tour-story-intro { z-index: 1; }
-
-/* El agua del panel: sube un poco con cada paso. */
-.hm-sea { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-.hm-sea-water {
-  position: absolute; left: 0; right: 0; bottom: 0; height: 60svh;
-  background: var(--ink-2); color: var(--ink-2);
-  transform: translateY(var(--sea-y, 62%));
-  transition: transform 1.4s cubic-bezier(.2, .7, .2, 1);
-}
-.tour-story-panel[data-step='0'] { --sea-y: 48%; }
-.tour-story-panel[data-step='1'] { --sea-y: 34%; }
-.tour-story-panel[data-step='2'] { --sea-y: 20%; }
-.tour-story-panel[data-step='3'] { --sea-y: 8%; }
 @media (min-width: 901px) {
   .hm-story .tour-story-graph {
     --story-w: min(1180px, 100% - 2 * var(--gutter), (100svh - 168px) * var(--graph-ar, 2.8));
@@ -335,7 +338,5 @@ a.hm-more:hover svg, .hm-case:hover .hm-more svg { transform: translateX(3px); }
 }
 @media (max-width: 900px) {
   /* En móvil el grafo se pega bajo la cabecera de la web, no bajo la del tour. */
-  .hm-story .tour-story-panel { top: 64px; background: var(--ink); border-bottom-color: var(--ink-line); }
-  .hm-sea { display: none; }
-  .hm-story .tour-story-steps { padding-bottom: 96px; }
+  .hm-story .tour-story-panel { top: 64px; }
 }

@@ -33,18 +33,20 @@
       "tag": "On every channel. On autopilot.",
       "ctaPrimary": "Book a demo",
       "ctaSecondary": "See how it works",
-      "imageAlt": "A staff member hands a life jacket to two customers on a dock with jet skis; around them, booking by website, WhatsApp, kiosk, front desk and OTAs",
+      "imageAlt": "A jet ski on a calm sea at sunset",
       "logosLabel": "In production at",
       "proofK": "9 in 10",
       "proofText": "bookings from the AI sales agent get paid without your team typing a word.",
-      "proofSource": "Moraira Boats Adventures, August 2026"
+      "proofSource": "Moraira Boats Adventures, August 2026",
+      "lede": "Solnow takes every customer from the first message to the dock, with payment, signed contract and boarding QR. On WhatsApp, website, kiosk, front desk and partners, with the least work from your team.",
+      "mockAlt": "A staff member hands a life jacket to two customers on a dock with jet skis; around them, booking by website, WhatsApp, kiosk, front desk and OTAs"
     },
     "today": {
       "pre": "Today, every booking goes through ",
       "em": "your team's hands",
       "post": ".",
-      "alt": "A staff member fills in paper contracts at the booth while a queue of customers waits on the beach",
-      "sub": "That is what Solnow is for: less work per booking."
+      "sub": "That is what Solnow is for: less work per booking.",
+      "alt": "A staff member fills in paper contracts at the booth while a queue of customers waits on the beach"
     },
     "story": {
       "title": "Every channel comes together in Solnow.",
@@ -65,22 +67,23 @@
       ]
     },
     "channels": {
-      "pre": "Where it takes ",
-      "em": "the most work off you",
+      "pre": "What our customers ",
+      "em": "love most",
       "post": ".",
       "more": "See how it works",
       "items": [
         {
-          "id": "whatsapp",
-          "name": "WhatsApp",
-          "h": "An AI sales agent that closes at 3 a.m.",
-          "p": "It quotes, confirms the slot and sends the payment link in the same chat."
+          "id": "kiosko",
+          "name": "Kiosk",
+          "h": "The customer picks, pays and signs on the screen.",
+          "p": "At your base it clears the queue: your team just hands over the jet ski. And in a hotel you have a deal with, it is your own point of sale with nobody posted there.",
+          "alt": "A self-service kiosk next to the door of a jet-ski rental base"
         },
         {
-          "id": "contratos",
-          "name": "Contract",
-          "h": "The customer signs on their phone, at the front desk too.",
-          "p": "Your staff only enter the sale. No paper, and minors go out on their guardian's contract."
+          "id": "whatsapp",
+          "name": "AI sales agent",
+          "h": "An AI sales agent that closes at 3 a.m.",
+          "p": "It answers on WhatsApp, quotes, confirms the slot and sends the payment link in the same chat."
         }
       ]
     },
@@ -158,6 +161,12 @@
           "p": "One session with your people and the first real booking through Solnow."
         }
       ]
+    },
+    "watch": {
+      "pre": "All of Solnow, ",
+      "em": "in two and a half minutes",
+      "post": ".",
+      "play": "Watch the presentation (in Spanish)"
     }
   },
   "product": {
