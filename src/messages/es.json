@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "Solnow · Reservas en automático para empresas de actividades acuáticas",
-    "description": "Solnow lleva a cada interesado hasta una reserva lista para embarcar por el mismo proceso, en WhatsApp, web, kiosko, mostrador y colaboradores, con el mínimo trabajo de tu equipo.",
+    "description": "Solnow lleva a cada interesado hasta una reserva lista para embarcar por el mismo proceso, en WhatsApp, web, kiosco, mostrador y colaboradores, con el mínimo trabajo de tu equipo.",
     "siteName": "Solnow",
     "ogImageAlt": "Solnow: todos tus canales de reserva, en automático",
     "ogTitlePre": "Todos tus canales, ",
@@ -12,7 +12,7 @@
     "orgName": "Solnow",
     "orgDescription": "Solnow es un software de reservas para empresas de actividades acuáticas con alto volumen (motos de agua, alquiler de barcos, kayak, parasailing y excursiones en barco por plazas). Lleva cada reserva por el mismo proceso en WhatsApp, web, kiosco, mostrador y colaboradores, hasta dejarla lista para embarcar, con el mínimo trabajo del equipo.",
     "appName": "Solnow",
-    "appDescription": "Software de reservas para empresas de actividades acuáticas con alto volumen: el mismo proceso (elegir, dar los datos, pagar y firmar) en WhatsApp con un vendedor de IA, web, kiosko, mostrador y colaboradores, hasta la reserva lista para embarcar.",
+    "appDescription": "Software de reservas para empresas de actividades acuáticas con alto volumen: el mismo proceso (elegir, dar los datos, pagar y firmar) en WhatsApp con un vendedor de IA, web, kiosco, mostrador y colaboradores, hasta la reserva lista para embarcar.",
     "appCategory": "BusinessApplication"
   },
   "nav": {
@@ -38,8 +38,8 @@
       "proofK": "9 de cada 10",
       "proofText": "reservas del vendedor de IA se pagan sin que tu equipo escriba una palabra.",
       "proofSource": "Moraira Boats Adventures, agosto de 2026",
-      "lede": "Solnow lleva a cada cliente desde el primer mensaje hasta el muelle, con pago, contrato firmado y QR de embarque. En WhatsApp, web, kiosko, mostrador y colaboradores, con el mínimo trabajo de tu equipo.",
-      "mockAlt": "Un empleado entrega un chaleco a dos clientes en un muelle con motos de agua; alrededor, la reserva por web, WhatsApp, kiosko, mostrador y OTAs"
+      "lede": "Solnow lleva a cada cliente desde el primer mensaje hasta el muelle, con pago, contrato firmado y QR de embarque. En WhatsApp, web, kiosco, mostrador y colaboradores, con el mínimo trabajo de tu equipo.",
+      "mockAlt": "Un empleado entrega un chaleco a dos clientes en un muelle con motos de agua; alrededor, la reserva por web, WhatsApp, kiosco, mostrador y OTAs"
     },
     "today": {
       "pre": "Hoy, cada reserva pasa por ",
@@ -54,7 +54,7 @@
       "steps": [
         {
           "title": "Entre por donde entre, entra en Solnow.",
-          "p": "WhatsApp, web, asistentes de IA, kiosko, mostrador, colaboradores y OTAs venden del mismo calendario."
+          "p": "WhatsApp, web, asistentes de IA, kiosco, mostrador, colaboradores y OTAs venden del mismo calendario."
         },
         {
           "title": "Y todas siguen el mismo camino.",
@@ -74,10 +74,10 @@
       "items": [
         {
           "id": "kiosko",
-          "name": "Kiosko",
+          "name": "Kiosco de autoservicio",
           "h": "El cliente elige, paga y firma en la pantalla.",
           "p": "En tu base quita cola: tu equipo solo entrega la moto. Y en un hotel con el que tengas acuerdo, es un punto de venta tuyo sin poner a nadie allí.",
-          "alt": "Un kiosko de autoservicio junto a la puerta de una base de alquiler de motos de agua"
+          "alt": "Un kiosco de autoservicio junto a la puerta de una base de alquiler de motos de agua"
         },
         {
           "id": "whatsapp",
@@ -294,7 +294,7 @@
           "Carga la venta en segundos: producto, franja, número de motos y extras",
           "Cobro con tarjeta o efectivo en el acto, integrado en la misma pantalla",
           "QR al móvil del cliente para que se autogestione datos, documento y firma",
-          "Modo mostrador para el personal y modo kiosko para autoservicio, en el mismo equipo"
+          "Modo mostrador para el personal y modo kiosco para autoservicio, en el mismo equipo"
         ],
         "sections": [
           {
@@ -325,11 +325,11 @@
             ]
           },
           {
-            "h": "Modo mostrador y modo kiosko",
+            "h": "Modo mostrador y modo kiosco",
             "blocks": [
               {
                 "type": "p",
-                "text": "El mismo equipo funciona de dos formas según el momento del día. En modo mostrador lo maneja tu personal y va optimizado para despachar rápido en hora punta. En modo kiosko se deja de cara al cliente para que la venta simple se resuelva sola, y el personal solo interviene cuando hace falta."
+                "text": "El mismo equipo funciona de dos formas según el momento del día. En modo mostrador lo maneja tu personal y va optimizado para despachar rápido en hora punta. En modo kiosco se deja de cara al cliente para que la venta simple se resuelva sola, y el personal solo interviene cuando hace falta."
               },
               {
                 "type": "list",
@@ -1132,14 +1132,14 @@
   "pricing": {
     "eyebrow": "Precios",
     "title": "Cobramos por canal.",
-    "lede": "Lo que hace tu equipo es tuyo: 0 %. Una cuota fija por base y una tarifa por canal, igual en los dos planes.",
+    "lede": "Una cuota al mes y un porcentaje solo de lo que vende Solnow.",
     "perMonth": "/ mes",
     "perYear": "/ año",
     "extraBase": "+ {price} / mes por cada base adicional",
     "extraBaseYear": "+ {price} / año por cada base adicional",
     "billingAnnual": "Pago anual",
     "core": "En los dos planes: motor web, contratos, check-in, libro de registro, panel, pagos y agente de IA.",
-    "noExtras": "Sin mínimo, sin cuota por kiosko, sin cobro por conversación, sin tramos por volumen.",
+    "noExtras": "Sin mínimo, sin cuota por kiosco, sin cobro por conversación, sin tramos por volumen.",
     "plans": {
       "despegue": {
         "name": "Despegue",
@@ -1149,7 +1149,7 @@
           "Canales digitales: motor web y agente de IA en WhatsApp",
           "OTAs, si las conectas",
           "Implantación asistida en remoto",
-          "Sin kiosko"
+          "Sin kiosco"
         ],
         "cta": "Empezar con Despegue"
       },
@@ -1158,54 +1158,13 @@
         "badge": "Recomendado",
         "audience": "Todos los canales y varias bases.",
         "features": [
-          "Todos los canales: + kioskos en tu base y con colaboradores",
+          "Todos los canales: + kioscos en tu base y con colaboradores",
           "TPV / Tap to Pay, OTAs y colaboradores",
           "Varias bases",
-          "Implantación incluida, kioskos incluidos (el hardware lo compras tú)"
+          "Implantación incluida, kioscos incluidos (el hardware lo compras tú)"
         ],
         "cta": "Pedir demo de Escalar"
       }
-    },
-    "channels": {
-      "eyebrow": "Tarifa por canal",
-      "title": "El mismo porcentaje en los dos planes.",
-      "head": {
-        "channel": "Canal",
-        "fee": "Tarifa",
-        "payer": "Quién la paga"
-      },
-      "rows": [
-        {
-          "c": "Motor web (web, widget, bono)",
-          "v": "3 %",
-          "p": "Tu cliente, como «gastos de gestión» en línea aparte; ve el total desde el primer precio. Si no lo repercutes, lo asumes tú al mismo 3 %"
-        },
-        {
-          "c": "Kiosko con colaborador (hotel, agencia) o instalado fuera de tu base",
-          "v": "3 %",
-          "p": "Tu cliente, igual que en la web"
-        },
-        {
-          "c": "Agente de IA (WhatsApp → motor de reservas)",
-          "v": "1 %",
-          "p": "Tú. Si tu cliente paga online, se suma el 3 % del motor web, que paga él; pagada en efectivo, solo el 1 %"
-        },
-        {
-          "c": "Kiosko en tu base (sin colaborador)",
-          "v": "1 %",
-          "p": "Tú"
-        },
-        {
-          "c": "OTA sincronizada",
-          "v": "1 %",
-          "p": "Tú"
-        },
-        {
-          "c": "Mostrador, teléfono, WhatsApp de tu equipo, enlace de pago que envía tu equipo, colaboradores a mano",
-          "v": "0 %",
-          "p": "—"
-        }
-      ]
     },
     "calc": {
       "title": "Cuánto te costaría",
@@ -1227,7 +1186,7 @@
         "despegue": "Una base y los canales digitales.",
         "escalar": "Con dos o más bases, Escalar."
       },
-      "kioskNote": "¿Kioskos? Van en Escalar: 1 % en tu base, 3 % con colaborador.",
+      "kioskNote": "¿Kioscos? Van en Escalar: 1 % en tu base, 3 % con colaborador.",
       "lines": {
         "web": "Motor web",
         "agent": "Agente de IA",
@@ -1242,7 +1201,7 @@
       "clientPays": "Paga tu cliente",
       "clientPaysHint": "3 % de gastos de gestión, en línea aparte: la web y lo que el agente cobra online.",
       "absorb": "Lo asumo yo: no repercuto los gastos de gestión",
-      "absorbNote": "Si no repercutes los gastos de gestión, los asumes tú al mismo 3 %. Sin mínimo, sin cuota por kiosko, sin cobro por conversación, sin tramos por volumen.",
+      "absorbNote": "Si no repercutes los gastos de gestión, los asumes tú al mismo 3 %. Sin mínimo, sin cuota por kiosco, sin cobro por conversación, sin tramos por volumen.",
       "ofBilling": "de tu facturación",
       "cta": "Pide la demo con tu número"
     },
@@ -1260,11 +1219,11 @@
         },
         {
           "v": "1 %",
-          "l": "agente de IA, kiosko en tu base y OTAs; lo pagas tú"
+          "l": "agente de IA, kiosco en tu base y OTAs; lo pagas tú"
         },
         {
           "v": "3 %",
-          "l": "motor web, kioskos con colaborador y lo que el agente cobra online; lo paga tu cliente como gastos de gestión"
+          "l": "motor web, kioscos con colaborador y lo que el agente cobra online; lo paga tu cliente como gastos de gestión"
         }
       ],
       "from": "desde {price}/mes",
@@ -1296,8 +1255,12 @@
           "a": "Lo mismo que en tu banco, con tarjeta española."
         },
         {
+          "q": "¿El kiosco está incluido?",
+          "a": "El software del kiosco sí, en Escalar y sin cuota por kiosco. El equipo lo compras tú, en un pago único."
+        },
+        {
           "q": "¿Hay mínimo o permanencia?",
-          "a": "No hay mínimo, ni cuota por kiosko, ni cobro por conversación. El contrato es de 12 meses y no se pausa en invierno."
+          "a": "No hay mínimo, ni cuota por kiosco, ni cobro por conversación. El contrato es de 12 meses y no se pausa en invierno."
         },
         {
           "q": "¿Qué pasa con las cancelaciones y los reembolsos?",
@@ -1313,7 +1276,64 @@
         }
       ]
     },
-    "billingMonthly": "Pago mensual"
+    "billingMonthly": "Pago mensual",
+    "simple": {
+      "plans": {
+        "despegue": {
+          "name": "Despegue",
+          "under": {
+            "monthly": "1 base",
+            "season": "1 base"
+          },
+          "features": [
+            "Web",
+            "Agente de IA en WhatsApp",
+            "OTAs",
+            "Implantación en remoto"
+          ],
+          "cta": "Pedir demo"
+        },
+        "escalar": {
+          "name": "Escalar",
+          "badge": "Recomendado",
+          "under": {
+            "monthly": "+ {extra} por base adicional",
+            "season": "+ {extra} por base adicional"
+          },
+          "lead": "Todo lo de Despegue, más:",
+          "features": [
+            "Kioscos de autoservicio",
+            "TPV en el mostrador",
+            "Colaboradores y varias bases",
+            "Implantación hecha por nosotros"
+          ],
+          "cta": "Pedir demo"
+        }
+      },
+      "per": {
+        "monthly": "al mes",
+        "season": "al año"
+      },
+      "rates": {
+        "label": "Más, por cada reserva:",
+        "rows": [
+          {
+            "v": "3 %",
+            "p": "Web y kioscos en hoteles o colaboradores",
+            "tag": "Repercutible al cliente final"
+          },
+          {
+            "v": "1 %",
+            "p": "Agente de IA, kiosco en tu base y OTAs"
+          },
+          {
+            "v": "0 %",
+            "p": "Lo que vende tu equipo: mostrador, teléfono y WhatsApp"
+          }
+        ]
+      },
+      "note": "Los dos planes incluyen contratos, check-in con QR, libro de registro, panel y pagos. Sin mínimo."
+    }
   },
   "faq": {
     "eyebrow": "Preguntas",
@@ -1341,11 +1361,11 @@
       },
       {
         "q": "¿Cuánto cuesta Solnow?",
-        "a": "Una cuota fija por base, desde 99 € al mes, y una tarifa por canal igual en los dos planes: 0 % en lo que vende tu equipo, también con el enlace de pago que envía; 1 % en el agente de IA, el kiosko en tu base y las OTAs, y 3 % en la web y en lo que el agente cobra online, que paga tu cliente como gastos de gestión, en línea aparte."
+        "a": "Una cuota fija por base, desde 99 € al mes, y una tarifa por canal igual en los dos planes: 0 % en lo que vende tu equipo, también con el enlace de pago que envía; 1 % en el agente de IA, el kiosco en tu base y las OTAs, y 3 % en la web y en lo que el agente cobra online, que paga tu cliente como gastos de gestión, en línea aparte."
       },
       {
         "q": "¿Cómo funciona la tarifa por canal?",
-        "a": "Depende de dónde se vende y de quién fija el precio, nunca del medio de pago. Sin mínimo, sin cuota por kiosko, sin cobro por conversación y sin tramos por volumen."
+        "a": "Depende de dónde se vende y de quién fija el precio, nunca del medio de pago. Sin mínimo, sin cuota por kiosco, sin cobro por conversación y sin tramos por volumen."
       },
       {
         "q": "¿Funciona si no tengo internet estable en la base?",
@@ -1390,7 +1410,7 @@
     "headPost": ".",
     "points": [
       "Tus motos, tus bases y tus precios, cargados para la demo.",
-      "El proceso completo en tus canales: WhatsApp, web, kiosko y mostrador.",
+      "El proceso completo en tus canales: WhatsApp, web, kiosco y mostrador.",
       "Lo que pagarías, con tus números."
     ]
   },
@@ -1793,7 +1813,7 @@
         },
         {
           "q": "¿Cuánto cuesta?",
-          "a": "Una cuota fija por base, desde {price} al mes, y 0 % de lo que vendes en el mostrador. Cobramos por canal: 1 % en el agente de IA, el kiosko en tu base y las OTAs, y 3 % en la web y en lo que el agente cobra online, que paga tu cliente como gastos de gestión."
+          "a": "Una cuota fija por base, desde {price} al mes, y 0 % de lo que vendes en el mostrador. Cobramos por canal: 1 % en el agente de IA, el kiosco en tu base y las OTAs, y 3 % en la web y en lo que el agente cobra online, que paga tu cliente como gastos de gestión."
         },
         {
           "q": "Ya uso TuriTop o FareHarbor. ¿Tengo que dejarlo?",
@@ -1896,7 +1916,7 @@
                   "label": "Cola de walk-in",
                   "cells": [
                     "Mostrador a mano en hora punta",
-                    "TPV + kiosko: alta, cobro y firma en minutos"
+                    "TPV + kiosco: alta, cobro y firma en minutos"
                   ]
                 },
                 {
@@ -2045,7 +2065,7 @@
                   "label": "Walk-in en Puerto Rico / Mogán",
                   "cells": [
                     "Mostrador a mano",
-                    "TPV + kiosko: alta, cobro y firma en minutos"
+                    "TPV + kiosco: alta, cobro y firma en minutos"
                   ]
                 },
                 {
@@ -2201,7 +2221,7 @@
                   "label": "Walk-in en cada base",
                   "cells": [
                     "Mostrador a mano",
-                    "TPV + kiosko"
+                    "TPV + kiosco"
                   ]
                 },
                 {
@@ -2350,7 +2370,7 @@
                   "label": "Walk-in en playa o lago",
                   "cells": [
                     "Mostrador a mano",
-                    "TPV + kiosko: alta, cobro y firma"
+                    "TPV + kiosco: alta, cobro y firma"
                   ]
                 },
                 {
@@ -2492,7 +2512,7 @@
                   "label": "Walk-in altísimo en la playa",
                   "cells": [
                     "Mostrador a mano",
-                    "TPV + kiosko: alta, cobro y firma"
+                    "TPV + kiosco: alta, cobro y firma"
                   ]
                 },
                 {
@@ -2651,7 +2671,7 @@
                   "label": "Walk-in en mostrador",
                   "cells": [
                     "Manual",
-                    "TPV + kiosko"
+                    "TPV + kiosco"
                   ]
                 },
                 {
@@ -2827,7 +2847,7 @@
                   "label": "Walk-in en mostrador",
                   "cells": [
                     "Manual",
-                    "TPV + kiosko"
+                    "TPV + kiosco"
                   ]
                 },
                 {
@@ -3367,7 +3387,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Sistema operativo para alquiler acuático de alto volumen: venta por WhatsApp con IA, mostrador (TPV + kiosko), operación en vivo multi-base y postventa (libro de registro, reseñas, CRM). Pensado para operadores de motos de agua con volumen, con cuota por base y tarifa por canal: 0 % en el mostrador."
+              "text": "Sistema operativo para alquiler acuático de alto volumen: venta por WhatsApp con IA, mostrador (TPV + kiosco), operación en vivo multi-base y postventa (libro de registro, reseñas, CRM). Pensado para operadores de motos de agua con volumen, con cuota por base y tarifa por canal: 0 % en el mostrador."
             }
           ]
         },
@@ -3399,7 +3419,7 @@
                     "Manual",
                     "Manual",
                     "Manual",
-                    "TPV + kiosko"
+                    "TPV + kiosco"
                   ]
                 },
                 {
@@ -3710,7 +3730,7 @@
             {
               "type": "steps",
               "items": [
-                "Da de alta al cliente en una tablet o en un kiosko de autoservicio.",
+                "Da de alta al cliente en una tablet o en un kiosco de autoservicio.",
                 "Selecciona moto y franja con la disponibilidad en vivo (sin overbookings con las reservas online).",
                 "Cobra dentro del mismo flujo, con pago integrado por tarjeta.",
                 "Genera el contrato ya relleno y recoge la firma electrónica en pantalla.",
@@ -3721,11 +3741,11 @@
           ]
         },
         {
-          "h": "Modo mostrador (Staff) y kiosko",
+          "h": "Modo mostrador (Staff) y kiosco",
           "blocks": [
             {
               "type": "p",
-              "text": "Puedes resolverlo de dos formas: en modo TPV, donde tu equipo gestiona el alquiler en segundos, o en kiosko, donde el propio cliente se autogestiona mientras tu staff atiende a otro. Es el mismo sistema que las reservas online, así que la disponibilidad es única y no hay overbookings."
+              "text": "Puedes resolverlo de dos formas: en modo TPV, donde tu equipo gestiona el alquiler en segundos, o en kiosco, donde el propio cliente se autogestiona mientras tu staff atiende a otro. Es el mismo sistema que las reservas online, así que la disponibilidad es única y no hay overbookings."
             }
           ]
         },
@@ -3756,11 +3776,11 @@
         },
         {
           "q": "¿Por qué cuesta tanto digitalizar el mostrador?",
-          "a": "Porque la mayoría del software solo cubre la reserva online y deja el walk-in fuera. Hace falta un sistema con modo mostrador (TPV) y kiosko conectado a la misma disponibilidad."
+          "a": "Porque la mayoría del software solo cubre la reserva online y deja el walk-in fuera. Hace falta un sistema con modo mostrador (TPV) y kiosco conectado a la misma disponibilidad."
         },
         {
           "q": "¿Puede el cliente autogestionarse?",
-          "a": "Sí. Con un kiosko de autoservicio el cliente se da de alta, paga y firma solo, mientras tu equipo atiende a otros. En modo Staff lo hace tu personal en segundos."
+          "a": "Sí. Con un kiosco de autoservicio el cliente se da de alta, paga y firma solo, mientras tu equipo atiende a otros. En modo Staff lo hace tu personal en segundos."
         },
         {
           "q": "¿Se evita el overbooking entre walk-in y reservas online?",
@@ -5732,7 +5752,7 @@
         },
         {
           "q": "¿Se puede vender en la playa sin personal en caja?",
-          "a": "Sí. Con el modo kiosko o el QR, el cliente compra el turno, rellena sus datos y firma desde su móvil."
+          "a": "Sí. Con el modo kiosco o el QR, el cliente compra el turno, rellena sus datos y firma desde su móvil."
         },
         {
           "q": "¿Qué pasa si sopla viento y hay que cerrar?",

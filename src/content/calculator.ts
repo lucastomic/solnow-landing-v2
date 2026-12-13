@@ -49,7 +49,7 @@ export const CHANNEL_ORDER: readonly ChannelKey[] = ['online', 'otas', 'card', '
 /* ── 1 · El fijo ──────────────────────────────────────────────────────── */
 
 /**
- * Cuota por base del plan **Escalar** (todos los canales: TPV, kioskos, OTAs,
+ * Cuota por base del plan **Escalar** (todos los canales: TPV, kioscos, OTAs,
  * colaboradores, agente de IA), que es el que cubre lo que esta comparativa
  * mide —el mostrador con tarjeta—. Despegue (99 €/mes, 1 base, solo canales
  * digitales) no cubre TPV, así que no se modela aquí; el porcentaje por canal
@@ -91,7 +91,7 @@ export interface Rate {
  *   que el cliente paga online pasa por el motor web y suma además el 3 % de
  *   `online` (ver `AGENT_ONLINE`); en efectivo, solo el 1 %.
  *
- * Los kioskos (1 % en la base, 3 % con colaborador) no tienen canal propio en
+ * Los kioscos (1 % en la base, 3 % con colaborador) no tienen canal propio en
  * esta comparativa.
  *
  * Invariante del modelo: `manual` es el más barato de los cinco. Si dejara de

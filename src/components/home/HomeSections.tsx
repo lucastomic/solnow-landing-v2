@@ -203,7 +203,7 @@ export async function Story({ locale }: { locale: Locale }) {
 type ChannelId = 'kiosko' | 'whatsapp';
 
 /**
- * Las dos funcionalidades más queridas por los clientes: el kiosko, con una
+ * Las dos funcionalidades más queridas por los clientes: el kiosco, con una
  * foto real del equipo, y el vendedor de IA, con su pantalla del producto.
  * La tercera, el embarque con QR y el libro de registro, es el bloque navy de
  * debajo (`Ready`).

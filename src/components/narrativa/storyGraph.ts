@@ -36,7 +36,7 @@ export async function getStoryGraph(locale: Locale) {
   ) as Record<ProductKey, ZoomArea>;
 
   // El mismo grafo del hub, con el bucle del persigue y los canales que el hub
-  // aún no pinta: kiosko, OTAs y asistentes de IA.
+  // aún no pinta: kiosco, OTAs y asistentes de IA.
   // Además, la monitorización pasa a la cadena y el reporting es el dato.
   const { extraChannels, channelOrder, nodeCards, toChain, asData, ...loop } = storyLoop;
   const at = (id: string) => channelOrder.indexOf(id) + 1 || channelOrder.length + 1;
