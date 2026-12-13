@@ -34,13 +34,17 @@
       "ctaPrimary": "Book a demo",
       "ctaSecondary": "See how it works",
       "imageAlt": "A staff member hands a life jacket to two customers on a dock with jet skis; around them, booking by website, WhatsApp, kiosk, front desk and OTAs",
-      "logosLabel": "In production at"
+      "logosLabel": "In production at",
+      "proofK": "9 in 10",
+      "proofText": "bookings from the AI sales agent get paid without your team typing a word.",
+      "proofSource": "Moraira Boats Adventures, August 2026"
     },
     "today": {
       "pre": "Today, every booking goes through ",
       "em": "your team's hands",
       "post": ".",
-      "alt": "A staff member fills in paper contracts at the booth while a queue of customers waits on the beach"
+      "alt": "A staff member fills in paper contracts at the booth while a queue of customers waits on the beach",
+      "sub": "That is what Solnow is for: less work per booking."
     },
     "story": {
       "title": "Every channel comes together in Solnow.",
@@ -61,42 +65,22 @@
       ]
     },
     "channels": {
-      "pre": "However they come in, ",
-      "em": "they leave booked",
+      "pre": "Where it takes ",
+      "em": "the most work off you",
       "post": ".",
       "more": "See how it works",
       "items": [
         {
           "id": "whatsapp",
           "name": "WhatsApp",
-          "h": "An AI salesperson that closes at 3 a.m.",
-          "p": "It replies in 9 seconds, quotes, takes payment and gets the contract signed."
+          "h": "An AI sales agent that closes at 3 a.m.",
+          "p": "It quotes, confirms the slot and sends the payment link in the same chat."
         },
         {
-          "id": "web",
-          "name": "Website",
-          "h": "Your customer books, pays and signs on their phone.",
-          "p": "No calls, no back-and-forth messages."
-        },
-        {
-          "id": "kiosko",
-          "name": "Kiosk",
-          "h": "A point of sale with no salesperson.",
-          "p": "At your base or in the hotel next door.",
-          "alt": "Self-service kiosk at the door of a jet ski rental"
-        },
-        {
-          "id": "mostrador",
-          "name": "Front desk",
-          "h": "Your staff takes payment in seconds.",
-          "p": "And the customer signs on their phone, no paper.",
-          "alt": "A staff member takes payment for a booking on the Solnow POS at the front desk"
-        },
-        {
-          "id": "colaboradores",
-          "name": "Partners",
-          "h": "Hotels and agencies enter the booking themselves.",
-          "p": "With their own link and commission, without calling you."
+          "id": "contratos",
+          "name": "Contract",
+          "h": "The customer signs on their phone, at the front desk too.",
+          "p": "Your staff only enter the sale. No paper, and minors go out on their guardian's contract."
         }
       ]
     },

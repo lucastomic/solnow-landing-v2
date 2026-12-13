@@ -34,13 +34,17 @@
       "ctaPrimary": "Pedir demo",
       "ctaSecondary": "Ver cómo funciona",
       "imageAlt": "Un empleado entrega un chaleco a dos clientes en un muelle con motos de agua; alrededor, la reserva por web, WhatsApp, kiosko, mostrador y OTAs",
-      "logosLabel": "En producción en"
+      "logosLabel": "En producción en",
+      "proofK": "9 de cada 10",
+      "proofText": "reservas del vendedor de IA se pagan sin que tu equipo escriba una palabra.",
+      "proofSource": "Moraira Boats Adventures, agosto de 2026"
     },
     "today": {
       "pre": "Hoy, cada reserva pasa por ",
       "em": "las manos de tu equipo",
       "post": ".",
-      "alt": "Un empleado rellena contratos en papel en la caseta mientras una cola de clientes espera en la playa"
+      "alt": "Un empleado rellena contratos en papel en la caseta mientras una cola de clientes espera en la playa",
+      "sub": "Solnow existe para eso: menos trabajo por reserva."
     },
     "story": {
       "title": "Todos tus canales se unen en Solnow.",
@@ -61,8 +65,8 @@
       ]
     },
     "channels": {
-      "pre": "Entre por donde entre, ",
-      "em": "sale reservado",
+      "pre": "Donde más ",
+      "em": "trabajo te quita",
       "post": ".",
       "more": "Ver cómo funciona",
       "items": [
@@ -70,33 +74,13 @@
           "id": "whatsapp",
           "name": "WhatsApp",
           "h": "Un vendedor de IA que cierra a las 3 de la mañana.",
-          "p": "Contesta en 9 segundos, cotiza, cobra y deja el contrato firmado."
+          "p": "Da precio, confirma el hueco y manda el enlace de pago en el mismo chat."
         },
         {
-          "id": "web",
-          "name": "Web",
-          "h": "Tu cliente reserva, paga y firma desde el móvil.",
-          "p": "Sin llamadas ni mensajes de ida y vuelta."
-        },
-        {
-          "id": "kiosko",
-          "name": "Kiosko",
-          "h": "Un punto de venta sin vendedor.",
-          "p": "En tu base o en el hotel de al lado.",
-          "alt": "Kiosko de autoservicio en la puerta de un alquiler de motos de agua"
-        },
-        {
-          "id": "mostrador",
-          "name": "Mostrador",
-          "h": "Tu empleado cobra en segundos.",
-          "p": "Y el cliente firma en su móvil, sin papel.",
-          "alt": "Una empleada cobra una reserva en el TPV de Solnow en el mostrador"
-        },
-        {
-          "id": "colaboradores",
-          "name": "Colaboradores",
-          "h": "Hoteles y agencias meten la reserva ellos mismos.",
-          "p": "Con su enlace, su comisión y sin llamarte."
+          "id": "contratos",
+          "name": "Contrato",
+          "h": "El cliente firma en su móvil, también en el mostrador.",
+          "p": "Tu empleado solo carga la venta. Sin papel, y los menores salen con el contrato de su tutor."
         }
       ]
     },

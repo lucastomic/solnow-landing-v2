@@ -59,6 +59,17 @@ a.hm-more:hover svg, .hm-case:hover .hm-more svg { transform: translateX(3px); }
   color: var(--ink-fg-2);
 }
 .hm-hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.hm-hero-proof {
+  display: flex; align-items: center; gap: 18px;
+  margin: 36px 0 0; padding-top: 22px; max-width: 540px;
+  border-top: 1px solid var(--ink-line);
+}
+.hm-hero-proof strong {
+  flex: none;
+  font-weight: 500; font-size: clamp(30px, 2.8vw, 40px); line-height: 1; letter-spacing: -0.03em; white-space: nowrap;
+}
+.hm-hero-proof span { font-size: 15.5px; line-height: 1.4; color: var(--ink-fg-2); }
+.hm-hero-proof small { display: block; margin-top: 4px; font-size: 13px; color: var(--ink-muted); }
 /* La imagen se sale del contenedor por la derecha: es lo primero que se ve. */
 .hm-hero-art { margin: -24px -72px -40px 0; }
 .hm-hero-art img { display: block; width: 100%; height: auto; }
@@ -102,6 +113,11 @@ a.hm-more:hover svg, .hm-case:hover .hm-more svg { transform: translateX(3px); }
   color: var(--ink-fg);
   text-wrap: balance;
 }
+.hm-band-sub {
+  margin: 22px 0 0;
+  font-size: clamp(19px, 1.9vw, 26px); line-height: 1.25; letter-spacing: -0.015em;
+  color: var(--ink-fg-2);
+}
 .hm-band em.serif { color: var(--accent-2); }
 
 /* ── Canales: imagen grande y una frase, alternando lado ────── */
@@ -118,7 +134,6 @@ a.hm-more:hover svg, .hm-case:hover .hm-more svg { transform: translateX(3px); }
   border-radius: var(--radius-xl);
   overflow: hidden;
 }
-.hm-channel-art[data-kind="photo"] img { display: block; width: 100%; height: auto; }
 .hm-channel-art[data-kind="mock"] {
   padding: clamp(16px, 2.4vw, 32px);
   background: var(--surface-2);
