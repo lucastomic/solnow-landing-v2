@@ -67,3 +67,19 @@ npm run seo:lastmod:check
   que añadirlo también al script.
 - El script cachea instantáneas del historial en `.cache/seo-lastmod/`
   (ignorada por git); se puede borrar sin problema.
+
+## SEO: `public/llms.txt`
+
+`public/llms.txt` (formato [llms.txt](https://llmstxt.org)) se genera con
+`scripts/seo/llms.mjs` a partir de los mismos registros que el sitemap
+(`PRODUCTS`, `GUIDES`, `PAGINAS`, precios, índice de guías). Cada enlace lleva
+la URL canónica en inglés si la página existe en inglés, y si no la española;
+el título y la descripción salen del H1 y del `meta.description` de la página.
+El resumen y los párrafos de texto están escritos a mano en el propio script.
+
+```bash
+npm run seo:llms          # regenerar
+npm run seo:llms:check    # comprobar (sale con código 1 si está desactualizado)
+```
+
+Hay que regenerarlo al publicar, renombrar o retitular una página.

@@ -6,22 +6,88 @@ Solnow takes every booking through the same short process (choose, give the deta
 
 It is a vertical platform for water activity operators, not a generic tours booking engine. It is used by operators running large fleets across Spain and the Mediterranean.
 
-## Key pages
+## Product
 
-- [Home](https://www.solnow.io/en): What Solnow is and who it's for.
-- [Best watersports booking software (2026)](https://www.solnow.io/en/best-watersports-booking-software): Comparison of FareHarbor, Peek Pro, Bokun, TuriTop, Regiondo, Xola and Solnow.
-- [FareHarbor alternative for watersports](https://www.solnow.io/en/fareharbor-alternative-watersports): Why high-volume jet ski and watersports operators switch from FareHarbor to Solnow.
-- [FareHarbor vs Solnow](https://www.solnow.io/en/fareharbor-vs-solnow): Head-to-head on fees, POS, walk-in check-in, WhatsApp AI agent and OTA integrations.
-- [TuriTop vs Solnow](https://www.solnow.io/en/turitop-vs-solnow): Fees, POS and bookings compared for watersports operators.
-- [Jet ski rental software](https://www.solnow.io/en/jet-ski-rental-software): Booking engine, POS with QR check-in, digital contracts and fleet management.
-- [Digitize the jet ski rental front desk](https://www.solnow.io/en/digitize-jet-ski-rental-front-desk): How to move the walk-in counter to a digital, QR-based flow.
-- [Jet ski booking software in the Canary Islands](https://www.solnow.io/en/jet-ski-booking-software-canary-islands): Multi-base operations for Tenerife, Gran Canaria, Lanzarote and Fuerteventura.
-- [Jet ski rental contract template](https://www.solnow.io/en/jet-ski-rental-contract-template): Digital rental contracts and signatures.
-- [Jet ski rental regulations in Spain](https://www.solnow.io/en/jet-ski-rental-regulations-spain): Regulatory reference for jet ski rental operators in Spain.
+- [How Solnow works, area by area](https://www.solnow.io/en/product): The eight areas of Solnow in detail: front-desk POS, digitally signed rental contracts, WhatsApp AI agent, booking recovery, partner portal, live fleet control, booking engine and unified data.
+- [POS system for jet ski and watersports rental](https://www.solnow.io/en/product/pos-jet-ski-rental): The POS that digitises your rental front desk: load the sale, take card payment and generate the QR code the customer completes on their own phone.
+- [Digital rental contracts for jet skis: signed in seconds](https://www.solnow.io/en/product/digital-rental-contracts): Watersports rental contracts with an electronic signature on the customer's phone: sector-specific clauses, contracts for minors, consents and automatic filing with legal validity.
+- [AI agent for WhatsApp: answers and closes bookings 24/7](https://www.solnow.io/en/product/whatsapp-ai-agent): An AI agent on your WhatsApp Business that replies in under 30 seconds, in any language, checks real availability, takes payment and gets the contract signed.
+- [Recover abandoned checkouts and unanswered enquiries on WhatsApp](https://www.solnow.io/en/product/recover-abandoned-bookings): Chase mode spots the checkout that dropped and the enquiry that never closed, and recovers them over WhatsApp with an automatic follow-up that stops the moment the customer pays.
+- [Partner portal: hotel and agency bookings with automatic commissions](https://www.solnow.io/en/product/partner-portal): A portal where your hotels, agencies and sales reps see real availability and book directly, with the commission calculated on its own and the outstanding balance always current.
+- [Real-time fleet control for jet ski rental](https://www.solnow.io/en/product/real-time-fleet-control): QR check-in, live status of every craft and every base, and automatic delay alerts.
+- [Booking engine for watersports activities with payments and contracts](https://www.solnow.io/en/product/booking-engine): A booking engine for your website with real availability, seasonal pricing, Stripe payments and the contract signed in the same checkout.
+- [Analytics and unified data across all your bases and channels](https://www.solnow.io/en/product/unified-data): Revenue by channel, base, product and partner in one dashboard, with outstanding balances calculated on their own and automatic closing of the official register and reviews.
 
 ## Pricing
 
-A fixed fee per base plus a fee per channel: 0% on what the operator's own team sells, 1% on the AI agent, the kiosk at the operator's base and OTAs, and 3% on the website, paid by the end customer as a management fee. Current figures: https://www.solnow.io/en/pricing
+A fixed fee per base, from €99 a month, plus a fee per channel: 0% on what the operator's own team sells (payment links it sends included), 1% on the AI agent, the kiosk at the operator's base and OTAs, and 3% on the website and on what the agent collects online, paid by the end customer as a booking fee.
+
+- [Solnow pricing · A rate per channel](https://www.solnow.io/en/pricing): Two plans from €99/mo. 0% on what your team sells, 1% on the channels you pay for and a 3% booking fee paid by your customer, on a separate line.
+
+## By activity
+
+- [Jet ski rental software](https://www.solnow.io/en/jet-ski-rental-software): Jet ski rental software for high-volume operators: online and WhatsApp bookings, contracts signed on the customer's phone, walk-in POS and a live view of every craft.
+- [Parasailing booking software](https://www.solnow.io/en/parasailing-booking-software): Parasailing booking and ticketing software: sell seats per flight by boat capacity, collect waivers before the dock and rebook weather-cancelled flights in one go.
+- [Jet ski booking software in the Canary Islands](https://www.solnow.io/en/jet-ski-booking-software-canary-islands): Booking and operations software for jet ski rental in the Canary Islands: run Tenerife, Gran Canaria, Lanzarote and Fuerteventura with WhatsApp AI, a digital front desk and multi-base.
+- [Kayak and paddle board rental software](https://www.solnow.io/en/kayak-paddle-board-rental-software): What kayak and SUP rental software has to do: hourly stock per board and boat, online payment, waivers signed before the beach, and fast walk-up sales at the stand.
+- [Boat and yacht charter software](https://www.solnow.io/en/boat-yacht-charter-software): What boat and yacht charter software needs: availability per boat, seasonal and duration pricing, online deposits, a signed charter agreement with skipper details before departure, and WhatsApp in any language.
+- [Catamaran cruise booking software](https://www.solnow.io/en/catamaran-cruise-booking-software): Sell catamaran cruises by the seat on each departure, run shared and private charters on the same boat, let hotels and agents book with their commission, and board with QR codes.
+- [Inflatable water park booking software](https://www.solnow.io/en/inflatable-water-park-booking-software): Sell timed sessions with capacity at an inflatable water park, get every participant's waiver (and the guardian's for minors) signed before they enter, and clear the beach queue without paper.
+
+## Comparisons
+
+- [FareHarbor: an alternative for jet ski rental](https://www.solnow.io/en/fareharbor-alternative-watersports): If you rent jet skis or boats with walk-ins, several bases and WhatsApp enquiries, here is what it leaves out and what to use instead.
+- [TuriTop: an alternative for jet ski operators](https://www.solnow.io/en/turitop-alternative-watersports): Why moving from an online booking system to an operating system that covers the front desk, live operation and after-sales.
+- [FareHarbor vs Solnow](https://www.solnow.io/en/fareharbor-vs-solnow): Side-by-side comparison: booking fees, POS & walk-in check-in, WhatsApp AI agent, fleet management and OTA integrations.
+- [TuriTop vs Solnow](https://www.solnow.io/en/turitop-vs-solnow): TuriTop vs Solnow compared for jet ski operators: bookings, walk-in, live operation, sector paperwork, multi-base and pricing.
+- [Best booking software for water activities](https://www.solnow.io/en/best-watersports-booking-software): Solnow, FareHarbor, TuriTop, Bookeo and Regiondo compared for rental operators: walk-in sales, live fleet control, WhatsApp bookings and multi-base.
+
+## Customer stories
+
+- [Grupo Marina Jets: ≈476 h of work saved in August](https://www.solnow.io/en/marinajets-case-study): August 2026 at Grupo Marina Jets, 8 bases: the AI replies in 9 seconds, handles 60% of sales turns on WhatsApp and closes 34% of conversations on its own. Around 476 hours of paperwork the team did not do in August.
+- [Moraira Boats: the WhatsApp that sells on its own](https://www.solnow.io/en/moraira-boats-case-study): August 2026 at Moraira Boats Adventures: the AI handles 80% of WhatsApp turns, replies in 14 seconds, and 9 out of 10 agent bookings get paid without anyone on the team writing a word.
+
+## Operator guides and templates
+
+- [Guides and templates for watersports rental businesses](https://www.solnow.io/en/guides): Every Solnow guide for watersports operators: downloadable contract and waiver templates, software by activity, business plans, comparisons with FareHarbor and Turitop, and case studies.
+- [How to digitize the front desk (walk-in) in jet ski rental](https://www.solnow.io/en/digitize-jet-ski-rental-front-desk): How to digitize the front desk (walk-in) step by step: registration, payment, contract and signature in minutes, no paper or queues.
+- [How to manage several jet ski bases without losing control](https://www.solnow.io/en/multi-base-jet-ski-management): Multi-base management for jet ski rental: availability, till, contracts and operation of all your bases on a single screen, in real time and from your phone too.
+- [How to answer bookings on WhatsApp 24/7 without hiring more staff](https://www.solnow.io/en/whatsapp-booking-jet-ski): An AI agent that closes bookings on WhatsApp 24/7, connected to your availability, pricing and fleet.
+- [How to eliminate paperwork in peak season of nautical rental](https://www.solnow.io/en/eliminate-paperwork-boat-rental): How to eliminate paperwork with digital contracts and e-signature that come out on their own.
+- [Jet ski rental contract template (free download)](https://www.solnow.io/en/jet-ski-rental-contract-template): Download a free jet ski rental contract template and learn which clauses it must include to protect you: deposit, insurance, minors and data.
+- [Jet ski rental regulations in Spain](https://www.solnow.io/en/jet-ski-rental-regulations-spain): Legal requirements to rent jet skis in Spain: licenses, mandatory insurance, Harbour Master authorizations, navigation zones and logbook.
+- [Jet ski logbook: what it is and how to keep it](https://www.solnow.io/en/jet-ski-logbook): What the jet ski logbook is, whether it's mandatory, what data each entry must contain and how to keep it step by step.
+- [Boat charter agreement template (free PDF)](https://www.solnow.io/en/boat-charter-agreement-template): Download a free boat charter agreement template for skippered and bareboat charters: parties, vessel, deposit, insurance, licence, cruising area and return.
+- [Watersports liability waiver template](https://www.solnow.io/en/watersports-liability-waiver-template): Download a free liability waiver and release template for watersports, with annexes for jet ski, kayak/SUP and parasailing and guardian consent for minors.
+- [How to start a jet ski rental business](https://www.solnow.io/en/how-to-start-a-jet-ski-rental-business): Steps, startup costs and the numbers that decide whether a jet ski rental business is profitable, with a free business plan template built for jet ski operators.
+- [How to start a kayak rental business](https://www.solnow.io/en/how-to-start-a-kayak-rental-business): How to start a kayak and paddle board rental business: site, fleet mix, costs, pricing and what makes it profitable.
+- [How to start a boat charter business](https://www.solnow.io/en/how-to-start-a-boat-charter-business): How to start a boat charter business: skippered or bareboat, licences, berths, pricing and the numbers behind profitability.
+- [Jet ski rental insurance for operators](https://www.solnow.io/en/jet-ski-rental-insurance): The insurance a jet ski rental business usually needs, what insurers ask about your operation and how to compare quotes.
+- [Kayak rental insurance for operators](https://www.solnow.io/en/kayak-rental-insurance): The insurance a kayak and paddle board rental business usually needs, what insurers ask about rentals and guided tours, and how to compare quotes.
+- [How to start a parasailing business](https://www.solnow.io/en/how-to-start-a-parasailing-business): What it takes to start a parasailing business: winch boat, canopies, a licensed captain, flying area, wind policy, insurance and a flight-based business plan.
+- [How to start a paddle board rental business](https://www.solnow.io/en/how-to-start-a-paddle-board-rental-business): Starting a paddle board (SUP) rental: sheltered water, inflatable vs hard boards, lessons and tours, wind days, insurance and a business plan template made for SUP.
+- [How to start an inflatable water park business](https://www.solnow.io/en/how-to-start-an-inflatable-water-park-business): Starting an inflatable (floating) water park: water concession, modules and anchoring, lifeguards, timed sessions, insurance and a business plan template for floating parks.
+- [Kayak rental agreement template](https://www.solnow.io/en/kayak-rental-agreement-template): Free kayak and paddle board rental agreement template: renter details, equipment, deposit, paddling zone, return time, declarations, release and signatures for every paddler.
+- [Jet ski safety checklist for rental operators](https://www.solnow.io/en/jet-ski-safety-checklist): The safety checklist a jet ski rental runs on every ride: the craft before launch, the renter, the briefing and the return.
+
+## Self-service kiosk
+
+Pages in Spanish.
+
+- [Quiosco de autoservicio para motos de agua](https://www.solnow.io/es/quiosco-autoservicio-alquiler-motos-de-agua): Quiosco, tótem o terminal de autoservicio para alquiler de motos de agua: el cliente elige franja, firma el contrato y recibe su QR sin hacer cola.
+- [Quiosco de autoservicio para parasailing](https://www.solnow.io/es/quiosco-autoservicio-parasailing): Tótem o quiosco de autoservicio para parasailing: el cliente ve los próximos vuelos con plazas, compra la suya y firma la exención en la pantalla.
+- [Quiosco de autoservicio para kayak](https://www.solnow.io/es/quiosco-autoservicio-alquiler-kayak): Quiosco, tótem o punto de autoservicio para alquiler de kayak y paddle surf: el cliente elige horas, firma el contrato y sale al agua sin esperar al personal.
+- [Quiosco de autoservicio para barcos](https://www.solnow.io/es/quiosco-autoservicio-alquiler-barcos): Tótem o quiosco de autoservicio para alquiler de barcos: el cliente consulta disponibilidad, reserva y firma el contrato en la pantalla, y el personal solo revisa titulación y fianza.
+- [Quiosco de autoservicio para catamaranes](https://www.solnow.io/es/quiosco-autoservicio-excursiones-catamaran): Quiosco o tótem de autoservicio para vender billetes de excursiones en catamarán en el puerto: plazas por salida en tiempo real, compra en la pantalla y embarque con QR.
+- [Quiosco de autoservicio para alquiler de activos](https://www.solnow.io/es/quiosco-autoservicio-alquiler-activos): Quiosco, tótem o terminal de autoservicio para negocios que alquilan activos por horas: disponibilidad por unidad, contrato firmado en la pantalla y QR de recogida.
+
+## Spanish-only pages
+
+- [Software de reservas para motos de agua en Tenerife](https://www.solnow.io/es/software-reservas-motos-de-agua-tenerife): Software de reservas y operación para alquiler de motos de agua en Tenerife: walk-in en Costa Adeje y Los Cristianos, IA en WhatsApp multi-idioma, multi-base en la costa sur y contratos digitales.
+- [Software de reservas para motos de agua en Gran Canaria](https://www.solnow.io/es/software-reservas-motos-de-agua-gran-canaria): Software de reservas y operación para alquiler de motos de agua en Gran Canaria: walk-in en Puerto Rico y Mogán, IA en WhatsApp multi-idioma, multi-base en el sur y contratos digitales.
+- [Software para alquiler de motos de agua en Argentina](https://www.solnow.io/es/software-alquiler-motos-de-agua-argentina): Software de reservas y operación para alquiler de motos de agua en Argentina: temporada de verano intensa en la costa atlántica y los lagos, mostrador digital, IA en WhatsApp y multi-base.
+- [Software para alquiler de motos de agua en México](https://www.solnow.io/es/software-alquiler-motos-de-agua-mexico): Software de reservas y operación para alquiler de motos de agua en México: Cancún, Riviera Maya y Los Cabos, IA en WhatsApp multi-idioma, mostrador digital, multi-base y pagos integrados.
+- [Calcula lo que te costaría Solnow](https://www.solnow.io/es/calculator): Cinco datos y ves tu precio: coste anual, desglose por canal, calendario de pagos mes a mes y lo que pagarías con FareHarbor, Regiondo o TuriTop —y qué cubre cada una.
 
 ## Contact
 
