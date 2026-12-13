@@ -1,7 +1,7 @@
 'use client';
 import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState } from 'react';
-import type { LpProductMock } from '@/content/lp';
+import type { ProductKey } from '@/content/products';
 
 /**
  * El mockup del producto, cargado cuando se acerca a la pantalla y encajado
@@ -25,7 +25,7 @@ const CANVAS_RATIO = 1194 / 834;
 /** Alto total de `WhatsAppMock` (600 de pantalla + 10 de marco arriba y abajo + 1 de borde). */
 const WHATSAPP_HEIGHT = 622;
 
-export function LazyAreaMock({ areaKey }: { areaKey: LpProductMock }) {
+export function LazyAreaMock({ areaKey }: { areaKey: ProductKey }) {
   const ref = useRef<HTMLDivElement>(null);
   const [show, setShow] = useState(false);
   const [height, setHeight] = useState(0);

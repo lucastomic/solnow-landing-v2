@@ -3,7 +3,7 @@ import { isLocale, type Locale } from '@/i18n/config';
 import { getDictionary } from '@/i18n/dictionaries';
 import RevealProvider from '@/components/RevealProvider';
 import Nav from '@/components/Nav';
-import { HomeHero, Problem, Cost, Today, Changed, How, Proof, Install } from '@/components/home/HomeSections';
+import { HomeHero, Today, Channels, Ready, Proof, Install } from '@/components/home/HomeSections';
 import { PricingTeaser } from '@/components/sections/SectionsPricing';
 import { FinalCTA, Footer } from '@/components/sections/SectionsEnd';
 import { FAQ } from '@/components/sections/FAQ';
@@ -34,11 +34,11 @@ async function HomeFaqJsonLd({ locale }: { locale: Locale }) {
 }
 
 /**
- * La home se compone aquí, en servidor, en el orden de la narrativa: problema,
- * coste, cómo se resuelve hoy, qué cambió, cómo funciona, prueba, precio e
- * implementación. Cada sección resuelve sus textos con `getT` y se queda en el
- * HTML; las islas cliente (`Nav`, la pieza del hero, el grafo, la FAQ, el
- * selector de idioma y el calendario) se montan como hijos.
+ * La home se compone aquí, en servidor. Es una página para mirar: la imagen
+ * de canales, la foto del mostrador de hoy, cada canal con su pantalla o su
+ * foto, la reserva lista para embarcar y tres cifras. Las islas cliente
+ * (`Nav`, las pantallas del producto, la FAQ, el selector de idioma y el
+ * calendario) se montan como hijos.
  */
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -52,11 +52,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <Nav />
       <main>
         <HomeHero locale={locale} />
-        <Problem locale={locale} />
-        <Cost locale={locale} />
         <Today locale={locale} />
-        <Changed locale={locale} />
-        <How locale={locale} />
+        <Channels locale={locale} />
+        <Ready locale={locale} />
         <Proof locale={locale} />
         <PricingTeaser locale={locale} eyebrow={t('home.pricingEyebrow')} />
         <Install locale={locale} />

@@ -27,424 +27,121 @@
   },
   "home": {
     "hero": {
-      "pre": "Todos tus canales, ",
-      "em": "en automático",
+      "pre": "De interesado a ",
+      "em": "reserva lista para embarcar",
       "post": ".",
-      "sub": "Solnow lleva a cada interesado hasta una reserva lista para embarcar por el mismo proceso (elegir, dar los datos, pagar y firmar) en WhatsApp, la web, el kiosko, el mostrador y tus colaboradores. Tu equipo entra solo cuando hace falta.",
+      "tag": "En todos tus canales. En automático.",
       "ctaPrimary": "Pedir demo",
       "ctaSecondary": "Ver cómo funciona",
+      "imageAlt": "Un empleado entrega un chaleco a dos clientes en un muelle con motos de agua; alrededor, la reserva por web, WhatsApp, kiosko, mostrador y OTAs",
       "logosLabel": "En producción en"
     },
-    "piece": {
-      "label": "El mismo proceso, canal a canal",
-      "tabsLabel": "Canal de entrada",
-      "steps": [
-        "Elegir",
-        "Dar los datos",
-        "Pagar",
-        "Firmar"
-      ],
-      "doneTitle": "Lista para embarcar",
-      "doneSub": "QR, embarque con un escaneo y libro de registro relleno.",
-      "teamLabel": "Tu equipo",
-      "pause": "Pausar",
-      "play": "Reanudar",
-      "actors": {
-        "ia": "IA",
-        "client": "Cliente",
-        "team": "Tu equipo",
-        "partner": "Colaborador",
-        "assistant": "Asistente"
-      },
-      "channels": [
+    "today": {
+      "pre": "Hoy, cada reserva pasa por ",
+      "em": "las manos de tu equipo",
+      "post": ".",
+      "alt": "Un empleado rellena contratos en papel en la caseta mientras una cola de clientes espera en la playa"
+    },
+    "channels": {
+      "pre": "Entre por donde entre, ",
+      "em": "sale reservado",
+      "post": ".",
+      "more": "Ver cómo funciona",
+      "items": [
         {
-          "id": "wa",
-          "label": "WhatsApp",
-          "lead": "Lo lleva un vendedor de IA, a cualquier hora.",
-          "team": "Entra solo cuando hace falta.",
-          "steps": [
-            {
-              "by": "ia",
-              "t": "Cotiza y confirma la disponibilidad en el chat."
-            },
-            {
-              "by": "ia",
-              "t": "Los recoge en la conversación."
-            },
-            {
-              "by": "client",
-              "t": "Con el enlace que recibe en el chat."
-            },
-            {
-              "by": "client",
-              "t": "En su móvil, antes de llegar."
-            }
-          ]
+          "id": "whatsapp",
+          "name": "WhatsApp",
+          "h": "Un vendedor de IA que cierra a las 3 de la mañana.",
+          "p": "Contesta en 9 segundos, cotiza, cobra y deja el contrato firmado."
         },
         {
           "id": "web",
-          "label": "Web",
-          "lead": "Lo hace el cliente, de día y de noche.",
-          "team": "No interviene.",
-          "steps": [
-            {
-              "by": "client",
-              "t": "Ve lo que hay libre, con tus precios."
-            },
-            {
-              "by": "client",
-              "t": "Los rellena él."
-            },
-            {
-              "by": "client",
-              "t": "En el mismo paso."
-            },
-            {
-              "by": "client",
-              "t": "En su móvil, antes de llegar."
-            }
-          ]
-        },
-        {
-          "id": "ia",
-          "label": "Asistente de IA",
-          "lead": "Si un asistente como ChatGPT encuentra tu web, puede reservar él mismo.",
-          "team": "Nadie tiene que contestar.",
-          "steps": [
-            {
-              "by": "assistant",
-              "t": "Consulta tu catálogo y lo que hay libre."
-            },
-            {
-              "by": "assistant",
-              "t": "Arma la reserva hasta el enlace de pago."
-            },
-            {
-              "by": "client",
-              "t": "Con el enlace."
-            },
-            {
-              "by": "client",
-              "t": "En su móvil."
-            }
-          ]
+          "name": "Web",
+          "h": "Tu cliente reserva, paga y firma desde el móvil.",
+          "p": "Sin llamadas ni mensajes de ida y vuelta."
         },
         {
           "id": "kiosko",
-          "label": "Kiosko",
-          "lead": "Lo hace el cliente en la pantalla, en tu base o en un hotel con el que tengas acuerdo.",
-          "team": "Entrega la moto.",
-          "steps": [
-            {
-              "by": "client",
-              "t": "En la pantalla."
-            },
-            {
-              "by": "client",
-              "t": "En la pantalla."
-            },
-            {
-              "by": "client",
-              "t": "Con tarjeta, en el kiosko."
-            },
-            {
-              "by": "client",
-              "t": "En la pantalla."
-            }
-          ]
+          "name": "Kiosko",
+          "h": "Un punto de venta sin vendedor.",
+          "p": "En tu base o en el hotel de al lado.",
+          "alt": "Kiosko de autoservicio en la puerta de un alquiler de motos de agua"
         },
         {
-          "id": "most",
-          "label": "Mostrador",
-          "lead": "Lo hace tu empleado, en segundos.",
-          "team": "Carga la venta y cobra.",
-          "steps": [
-            {
-              "by": "team",
-              "t": "Carga la venta en el TPV."
-            },
-            {
-              "by": "client",
-              "t": "Los mete en su móvil, con un QR."
-            },
-            {
-              "by": "team",
-              "t": "Cobra en el acto."
-            },
-            {
-              "by": "client",
-              "t": "En su móvil."
-            }
-          ]
+          "id": "mostrador",
+          "name": "Mostrador",
+          "h": "Tu empleado cobra en segundos.",
+          "p": "Y el cliente firma en su móvil, sin papel.",
+          "alt": "Una empleada cobra una reserva en el TPV de Solnow en el mostrador"
         },
         {
-          "id": "colab",
-          "label": "Colaboradores",
-          "lead": "Hoteles y agencias ven qué hay libre y cargan la reserva ellos mismos.",
-          "team": "No interviene; la comisión se calcula sola.",
-          "steps": [
-            {
-              "by": "partner",
-              "t": "Ve tu disponibilidad."
-            },
-            {
-              "by": "partner",
-              "t": "Carga la reserva."
-            },
-            {
-              "by": "client",
-              "t": "Según tu acuerdo con el colaborador."
-            },
-            {
-              "by": "client",
-              "t": "En su móvil, con el mismo contrato."
-            }
-          ]
+          "id": "colaboradores",
+          "name": "Colaboradores",
+          "h": "Hoteles y agencias meten la reserva ellos mismos.",
+          "p": "Con su enlace, su comisión y sin llamarte."
         }
       ]
     },
-    "problem": {
-      "eyebrow": "01 · El problema",
-      "pre": "Cada reserva pide ",
-      "em": "demasiado trabajo humano",
+    "ready": {
+      "pre": "Todas terminan igual: ",
+      "em": "listas para embarcar",
       "post": ".",
-      "lede": "Entre por donde entre, hay que contestar, cotizar, tomar los datos, firmar el contrato y cobrar. Son minutos de una persona por reserva.",
-      "tasks": [
-        "Contestar",
-        "Cotizar",
-        "Tomar los datos",
-        "Firmar el contrato",
-        "Cobrar"
-      ],
-      "tasksNote": "Minutos de una persona, en cada reserva, cada día.",
-      "beats": [
-        {
-          "h": "A decenas de reservas al día, eso se come al equipo.",
-          "p": "Pasa la jornada en trámites en vez de en lo que solo puede hacer una persona: recibir al cliente, explicarle la moto y sacar barcos al agua."
-        },
-        {
-          "h": "Y el equipo se convierte en el cuello de botella.",
-          "p": "Hay cola en el mostrador, el WhatsApp se queda sin contestar de noche y un punto de venta fuera de la base te pediría otra persona."
-        }
-      ],
-      "photoAlt": "Un empleado rellena un contrato en papel en la caseta mientras la cola espera al sol"
-    },
-    "cost": {
-      "eyebrow": "02 · Qué cuesta",
-      "pre": "Qué cuesta ",
-      "em": "no resolverlo",
-      "post": ".",
-      "items": [
-        {
-          "k": "8 h",
-          "h": "cada 100 reservas",
-          "p": "De trabajo a mano: 5 minutos por reserva. A decenas de reservas al día, entre media jornada y una jornada entera de tu equipo."
-        },
-        {
-          "k": "53 de cada 100",
-          "h": "conversaciones de WhatsApp se quedan a medias",
-          "p": "Y nadie las persigue."
-        },
-        {
-          "k": "1 de cada 10",
-          "h": "clientes espera más de una hora",
-          "p": "Y de noche nadie contesta. Aquí el que responde primero se lleva la reserva."
-        },
-        {
-          "k": "1 persona",
-          "h": "todo el día, por cada punto de venta fuera de la base",
-          "p": "Por eso casi nadie los abre."
-        }
-      ],
-      "note": "Las tres primeras, medidas en nuestros clientes antes de automatizar. La cuarta es cómo se cubre hoy un punto de venta, no una medición."
-    },
-    "today": {
-      "eyebrow": "03 · Cómo se resuelve hoy",
-      "pre": "Todo lo que hay pone más gente, o resuelve ",
-      "em": "la web y nada más",
-      "post": ".",
-      "sub": "Dónde le quita trabajo a tu equipo cada opción.",
-      "columns": [
-        "Web",
-        "Caseta",
-        "WhatsApp"
-      ],
-      "yes": "le quita trabajo",
-      "no": "no le quita trabajo",
-      "optionLabel": "Opción",
-      "rows": [
-        {
-          "h": "A mano",
-          "p": "Calendario, pizarra, Excel, papel y el móvil del dueño. Es como funciona la mayoría. Aguanta hasta unas 30 reservas al día.",
-          "covers": [
-            false,
-            false,
-            false
-          ]
-        },
-        {
-          "h": "Más gente",
-          "p": "Absorbe el pico, pero hay que formarla cada año y sigue sin cubrir la noche ni el fin de semana.",
-          "covers": [
-            false,
-            false,
-            false
-          ]
-        },
-        {
-          "h": "Un motor de reservas",
-          "p": "Hace bien la web y conecta las OTAs. Pero está hecho para tours y museos: no sabe qué es una moto, un contrato con menores ni un libro de registro, así que en la caseta no le quita trabajo a nadie.",
-          "covers": [
-            true,
-            false,
-            false
-          ]
-        },
-        {
-          "h": "Un bot de WhatsApp",
-          "p": "Contesta pero no cierra: manda a la web, no sabe qué hay libre y no registra al que quiere pagar en la base.",
-          "covers": [
-            false,
-            false,
-            false
-          ]
-        },
-        {
-          "h": "Hacerlo uno mismo",
-          "p": "Vale para una pieza. Llevar un canal entero hasta el final son años de desarrollo.",
-          "covers": [
-            false,
-            false,
-            false
-          ]
-        }
-      ],
-      "us": {
-        "h": "Solnow",
-        "p": "El mismo proceso en la web, en la caseta y en el WhatsApp.",
-        "covers": [
-          true,
-          true,
-          true
-        ]
-      },
-      "note": "Ninguna de las cinco reduce el trabajo que pide cada reserva en la caseta ni en el WhatsApp."
-    },
-    "changed": {
-      "eyebrow": "04 · Qué ha cambiado",
-      "pre": "Han cambiado dos cosas, y ",
-      "em": "las dos son recientes",
-      "post": ".",
-      "lede": "Hasta hace poco, lo único que el software resolvía era la reserva por la web.",
-      "items": [
-        {
-          "h": "El cliente ya hace el trámite él solo.",
-          "p": "Firmar, pagar e identificarse en el móvil o en una pantalla es normal para todo el mundo: lo hace en el banco, en el aeropuerto y en la hamburguesería. Por eso el contrato, el libro de registro y el cobro pueden salir de la cola del mostrador, y por eso un kiosko puede vender sin un vendedor al lado."
-        },
-        {
-          "h": "Una IA ya vende de verdad.",
-          "p": "No sigue un árbol de flujos: mantiene una conversación, cotiza, mira disponibilidad y deja al cliente pagando. Por primera vez se puede atender el WhatsApp a las 3 de la mañana."
-        }
-      ],
-      "note": "Con esas dos piezas, la caseta y el WhatsApp pueden funcionar como hasta ahora solo funcionaba la web."
-    },
-    "how": {
-      "eyebrow": "05 · Cómo funciona",
-      "pre": "",
-      "em": "El mismo proceso",
-      "post": " en todos los canales.",
-      "lede": "Solnow lleva a cada interesado hasta una reserva lista para embarcar: elegir, dar los datos, pagar y firmar. Lo que cambia de un canal a otro es quién lo hace.",
-      "points": [
-        {
-          "h": "Todas terminan igual",
-          "p": "El cliente llega con su QR, embarca con un escaneo y el libro de registro se rellena solo."
-        },
-        {
-          "h": "Por qué se puede",
-          "p": "En este sector reservar nunca fue corto: hay contrato legal, datos obligatorios, menores y libro de registro. Solnow lleva todo eso dentro del proceso, y todos los canales venden del mismo calendario."
-        },
-        {
-          "h": "Lo ves todo sin estar",
-          "p": "Cuántos escribieron, cuántos pagaron, qué hay en caja en cada base y qué está en el agua. Y el vendedor de IA persigue las conversaciones que se enfrían."
-        }
-      ],
-      "areasTitle": "Cada pieza, en detalle"
+      "lede": "El cliente llega con su QR, embarca con un escaneo y el libro de registro se rellena solo.",
+      "alt": "Una empleada consulta en una tableta la operación del día junto a la pantalla de salidas",
+      "pass": {
+        "label": "Reserva lista",
+        "who": "Laura M.",
+        "what": "2 motos de agua · 30 min",
+        "when": "Hoy, 19:00",
+        "checks": [
+          "Pagada",
+          "Contrato firmado",
+          "Datos del libro de registro"
+        ],
+        "scan": "Embarca con un escaneo"
+      }
     },
     "proof": {
-      "eyebrow": "06 · Cómo sabemos que es mejor",
-      "pre": "Está ",
-      "em": "en producción",
+      "pre": "Ya funciona, ",
+      "em": "en temporada alta",
       "post": ".",
-      "lede": "Cifras de agosto de 2026, el mes más fuerte del año, en Grupo Marina Jets (8 bases, mucho mostrador) y Moraira Boats Adventures (1 base, web y agente).",
-      "response": {
-        "title": "Tiempo de respuesta en WhatsApp",
-        "a": {
+      "stats": [
+        {
           "k": "9 s",
-          "h": "la IA, de día y de noche"
+          "h": "tarda la IA en contestar un WhatsApp. Una persona, 1 h 50."
         },
-        "b": {
-          "k": "1 h 50",
-          "h": "una persona del equipo, de media"
+        {
+          "k": "9 de cada 10",
+          "h": "reservas del agente se pagan sin que tu equipo escriba una palabra."
+        },
+        {
+          "k": "≈ 476 h",
+          "h": "de trámites que el equipo de Marina Jets no hizo en agosto."
         }
-      },
-      "turns": {
-        "title": "Conversaciones que cierran, según los turnos que la IA lleva sola antes de que entre una persona",
-        "xLabel": "turnos que la IA llevó sola",
-        "caption": "Cuanto más se la deja sola, más cierra."
-      },
-      "alone": {
-        "k": "9 de cada 10",
-        "h": "reservas del agente en Moraira se pagan sin que nadie del equipo escriba una palabra.",
-        "p": "En Marina Jets, casi 6 de cada 10."
-      },
-      "chase": {
-        "title": "Perseguir funciona",
-        "sub": "El cliente que calló con el enlace de pago en la mano.",
-        "before": "Si no se le escribe",
-        "after": "Si se le escribe",
-        "groups": [
-          "Vuelve",
-          "Reserva"
-        ]
-      },
-      "contracts": {
-        "k": "36 %",
-        "h": "de los contratos ya llega firmado desde casa.",
-        "p": "El cliente firma en su móvil, ni un papel."
-      },
-      "hours": {
-        "k": "≈ 476 h",
-        "h": "que en agosto el equipo de Marina Jets no gastó en trámites.",
-        "p": "114 de WhatsApp, 232 de contratos firmados desde casa y 130 de embarque."
-      },
-      "kiosk": "Los kioskos en hoteles empiezan esta temporada. Todavía no hay cifras.",
-      "method": "Todo sale de los datos de producción de los dos clientes. Las horas son una estimación por minutos de tarea, sin cronometrar. El seguimiento de Marina Jets se hizo a mano durante 90 días; el automático está activo desde septiembre.",
-      "casesTitle": "Dos clientes, con nombre",
+      ],
+      "note": "Agosto de 2026. La primera y la tercera cifra, en Grupo Marina Jets; la segunda, en Moraira Boats Adventures. Las horas son una estimación por minutos de tarea.",
       "caseCta": "Leer el caso",
       "cases": [
         {
           "key": "marinajets",
           "name": "Grupo Marina Jets",
-          "profile": "8 bases, mucho mostrador",
-          "line": "≈ 476 horas de trámites que el equipo no hizo en agosto.",
-          "photoAlt": "La flota de motos de agua de Grupo Marina Jets en el pantalán"
+          "line": "8 bases y mucho mostrador: ≈ 476 horas de trámites menos en agosto.",
+          "photoAlt": "Motos de agua de Marina Jets amarradas en el pantalán"
         },
         {
           "key": "moraira",
           "name": "Moraira Boats Adventures",
-          "profile": "1 base, web y agente",
-          "line": "9 de cada 10 reservas del agente se pagan solas.",
-          "photoAlt": "Una excursión de Moraira Boats entrando en una cueva"
+          "line": "1 base, web y agente: 9 de cada 10 reservas se pagan solas.",
+          "photoAlt": "Kayak en una cueva de la costa de Moraira"
         }
       ]
     },
-    "pricingEyebrow": "07 · Y cuesta",
+    "pricingEyebrow": "Precios",
     "install": {
-      "eyebrow": "08 · Implementación",
-      "pre": "Lo instalamos ",
-      "em": "nosotros",
+      "pre": "Lo instalamos nosotros, ",
+      "em": "en dos semanas",
       "post": ".",
-      "lede": "Flota, configuración y formación del equipo, en dos semanas. Tú sigues operando.",
+      "cta": "Pedir demo",
       "steps": [
         {
           "h": "Flota",
@@ -456,10 +153,9 @@
         },
         {
           "h": "Formación del equipo",
-          "p": "Una sesión con tu gente, y la primera reserva real por Solnow."
+          "p": "Una sesión con tu gente y la primera reserva real por Solnow."
         }
-      ],
-      "cta": "Pedir demo"
+      ]
     }
   },
   "product": {
@@ -1609,7 +1305,7 @@
     "billingMonthly": "Pago mensual"
   },
   "faq": {
-    "eyebrow": "09 · Preguntas",
+    "eyebrow": "Preguntas",
     "title": "Preguntas frecuentes",
     "items": [
       {
