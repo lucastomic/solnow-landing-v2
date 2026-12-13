@@ -249,3 +249,25 @@ a.hm-more:hover svg, .hm-case:hover .hm-more svg { transform: translateX(3px); }
   .hm-pass-qr { width: 116px; padding: 14px; }
   .hm-logos img { height: 24px; }
 }
+
+/* ── Cómo funciona: el relato sobre el grafo (FlowStory) ───────
+   Es el mismo componente del tour de /narrativa. Aquí la cabecera es fija y
+   tapa 64 px, así que el grafo se centra en lo que queda por debajo. */
+.hm-story { border-top: 1px solid var(--line-soft); }
+@media (min-width: 901px) {
+  .hm-story .tour-story-graph {
+    --story-w: min(1180px, 100% - 2 * var(--gutter), (100svh - 168px) * var(--graph-ar, 2.8));
+  }
+  .hm-story .tour-story-panel[data-side='right'] .tour-story-graph {
+    --story-w: min(58% - 2 * var(--gutter), (100svh - 168px) * var(--graph-ar, 2.8));
+  }
+  .hm-story .tour-story-panel[data-outro] .tour-story-graph { top: calc(50% + 32px); }
+  .hm-story .tour-story-intro { top: clamp(104px, 15vh, 150px); }
+  .hm-story .tour-story-intro .h-1 { font-size: clamp(34px, 4.4vw, 60px) !important; }
+  .hm-story .tour-story-step .h-2 { font-size: clamp(26px, 2.6vw, 38px) !important; line-height: 1.08; letter-spacing: -0.025em; text-wrap: balance; }
+  .hm-story .tour-story-step li { font-size: clamp(17px, 1.4vw, 20px) !important; line-height: 1.45 !important; }
+}
+@media (max-width: 900px) {
+  /* En móvil el grafo se pega bajo la cabecera de la web, no bajo la del tour. */
+  .hm-story .tour-story-panel { top: 64px; }
+}

@@ -42,6 +42,24 @@
       "post": ".",
       "alt": "A staff member fills in paper contracts at the booth while a queue of customers waits on the beach"
     },
+    "story": {
+      "title": "Every channel comes together in Solnow.",
+      "sub": "Keep scrolling and watch it build.",
+      "steps": [
+        {
+          "title": "However they come in, they come into Solnow.",
+          "p": "WhatsApp, website, AI assistants, kiosk, front desk, partners and OTAs all sell from the same calendar."
+        },
+        {
+          "title": "And they all follow the same path.",
+          "p": "Payment, signed contract and QR check-in: the booking arrives **ready to board**."
+        },
+        {
+          "title": "You see everything, without being there.",
+          "p": "What has sold, what is in the till and what is on the water. And the AI salesperson **follows up** with anyone who dropped off."
+        }
+      ]
+    },
     "channels": {
       "pre": "However they come in, ",
       "em": "they leave booked",

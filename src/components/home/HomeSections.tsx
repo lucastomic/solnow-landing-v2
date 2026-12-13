@@ -5,6 +5,8 @@ import type { Locale } from '@/i18n/config';
 import { localizedSlug } from '@/content/guides';
 import { productPath, type ProductKey } from '@/content/products';
 import { LazyAreaMock } from '@/components/lp/LazyAreaMock';
+import { FlowStory } from '@/components/narrativa/FlowStory';
+import { getStoryGraph } from '@/components/narrativa/storyGraph';
 import { CLIENT_LOGOS } from '@/components/sections/clientLogos';
 import './home.css';
 
@@ -120,6 +122,39 @@ export async function Today({ locale }: { locale: Locale }) {
   );
 }
 
+/* ── Cómo funciona: el grafo que se arma al bajar ─────────────────────── */
+
+/**
+ * Nodos que enciende cada paso (ids de `product.graph` y de `STORY_LOOP`).
+ * Los mismos tres tiempos del relato de `/narrativa`: los canales se unen en
+ * Solnow, siguen la misma cadena y todo queda a la vista.
+ */
+const STORY_NODES = [
+  ['wa', 'web', 'ia', 'kiosko', 'most', 'colab', 'ota'],
+  ['cobro', 'contrato', 'qr'],
+  ['rep', 'mon', 'persigue'],
+];
+
+export async function Story({ locale }: { locale: Locale }) {
+  const t = await getT(locale);
+  const c = t<{ title: string; sub: string; steps: { title: string; p: string }[] }>('home.story');
+  const { graph, areas, nodeCards, zoom } = await getStoryGraph(locale);
+  return (
+    <section id="producto" className="hm-story">
+      <FlowStory
+        graph={graph}
+        locale={locale}
+        intro={{ title: c.title, sub: c.sub }}
+        steps={c.steps.map((st, i) => ({ title: st.title, bullets: [st.p], nodes: STORY_NODES[i] ?? [] }))}
+        areas={areas}
+        nodeCards={nodeCards}
+        zoom={zoom}
+        captions
+      />
+    </section>
+  );
+}
+
 /* ── Los canales ──────────────────────────────────────────────────────── */
 
 type ChannelId = 'whatsapp' | 'web' | 'kiosko' | 'mostrador' | 'colaboradores';
@@ -146,7 +181,7 @@ export async function Channels({ locale }: { locale: Locale }) {
     Head & { more: string; items: { id: ChannelId; name: string; h: string; p: string; alt?: string }[] }
   >('home.channels');
   return (
-    <section id="producto" className="hm-sec">
+    <section id="canales" className="hm-sec">
       <div className="container">
         <h2 className="h-1 hm-title reveal">
           <Title {...c} />

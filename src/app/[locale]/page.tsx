@@ -3,7 +3,7 @@ import { isLocale, type Locale } from '@/i18n/config';
 import { getDictionary } from '@/i18n/dictionaries';
 import RevealProvider from '@/components/RevealProvider';
 import Nav from '@/components/Nav';
-import { HomeHero, Today, Channels, Ready, Proof, Install } from '@/components/home/HomeSections';
+import { HomeHero, Today, Story, Channels, Ready, Proof, Install } from '@/components/home/HomeSections';
 import { PricingTeaser } from '@/components/sections/SectionsPricing';
 import { FinalCTA, Footer } from '@/components/sections/SectionsEnd';
 import { FAQ } from '@/components/sections/FAQ';
@@ -53,6 +53,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <main>
         <HomeHero locale={locale} />
         <Today locale={locale} />
+        <Story locale={locale} />
         <Channels locale={locale} />
         <Ready locale={locale} />
         <Proof locale={locale} />

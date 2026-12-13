@@ -39,6 +39,7 @@ export function FlowStory({
   areas,
   nodeCards,
   zoom,
+  captions = false,
 }: {
   graph: ProductGraphContent;
   locale: Locale;
@@ -49,6 +50,11 @@ export function FlowStory({
   /** Fichas propias de un nodo (por id): mandan sobre la de su área. */
   nodeCards?: Record<string, ZoomArea>;
   zoom: { close: string; hint: string; nodeAria: string };
+  /**
+   * En escritorio, el texto de cada paso al lado del grafo. El tour no lo
+   * lleva (lo cuenta quien presenta); la home sí, porque nadie la narra.
+   */
+  captions?: boolean;
 }) {
   const [active, setActive] = useState(-1);
   const [zoomed, setZoom] = useState<{ area: ProductKey; node: string } | null>(null);
@@ -135,7 +141,7 @@ export function FlowStory({
       {/* En escritorio el grafo va solo y centrado: es una presentación que
           se cuenta de viva voz, y el texto al lado no se leía. Cada paso sigue
           construyendo el grafo y encendiendo sus nodos. */}
-      <div className="tour-story-panel" data-side="none" data-outro={active >= 0 || undefined}>
+      <div className="tour-story-panel" data-side={captions && step ? 'right' : 'none'} data-outro={active >= 0 || undefined}>
         <div className="tour-story-intro container" data-on={active < 0 || undefined} aria-hidden={active >= 0}>
           <h3 className="h-1" style={{ margin: 0, fontSize: 'clamp(26px, 3.2vw, 42px)' }}>
             {intro.title}
@@ -163,6 +169,16 @@ export function FlowStory({
               highlight={step?.nodes ?? []} onSelect={(area, node) => setZoom({ area, node })} zoomLabel={zoom.nodeAria} />
           </div>
         </div>
+        {captions && (
+          <div className="tour-story-text" aria-live="polite">
+            {steps.map((st, i) => (
+              <div key={i} className="tour-story-step" data-on={i === active || undefined} aria-hidden={i !== active}>
+                <NumLabel n={i + 1} of={steps.length} />
+                {stepBody(st)}
+              </div>
+            ))}
+          </div>
+        )}
       </div>
       {/* Móvil: los pasos como bloques en el flujo, bajo el grafo fijo. El que
           cruza la línea activa enciende sus nodos; el resto se atenúa. */}

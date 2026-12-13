@@ -42,6 +42,24 @@
       "post": ".",
       "alt": "Un empleado rellena contratos en papel en la caseta mientras una cola de clientes espera en la playa"
     },
+    "story": {
+      "title": "Todos tus canales se unen en Solnow.",
+      "sub": "Sigue bajando y míralo armarse.",
+      "steps": [
+        {
+          "title": "Entre por donde entre, entra en Solnow.",
+          "p": "WhatsApp, web, asistentes de IA, kiosko, mostrador, colaboradores y OTAs venden del mismo calendario."
+        },
+        {
+          "title": "Y todas siguen el mismo camino.",
+          "p": "Cobro, contrato firmado y check-in con QR: la reserva llega **lista para embarcar**."
+        },
+        {
+          "title": "Tú lo ves todo, sin estar.",
+          "p": "Qué se ha vendido, qué hay en caja y qué está en el agua. Y el vendedor de IA **persigue** a quien se quedó a medias."
+        }
+      ]
+    },
     "channels": {
       "pre": "Entre por donde entre, ",
       "em": "sale reservado",
