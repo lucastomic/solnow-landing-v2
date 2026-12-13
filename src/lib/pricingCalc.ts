@@ -40,7 +40,7 @@ export const SEASON_DISCOUNT = 1 - PLANS.escalar.season.first / (PLANS.escalar.m
  * Tarifa por canal, igual en los dos planes. Depende de dónde se vende y de
  * quién fija el precio, nunca del medio de pago.
  *
- * - `web` 3 %: motor web (web, widget, bono) y kiosko con colaborador o fuera
+ * - `web` 3 %: motor web (web, widget, bono) y kiosco con colaborador o fuera
  *   de la base. Lo paga el cliente final como «gastos de gestión», en línea
  *   aparte y visibles desde el primer precio. Si el operador no lo repercute,
  *   lo asume él al mismo 3 %.
@@ -52,7 +52,7 @@ export const SEASON_DISCOUNT = 1 - PLANS.escalar.season.first / (PLANS.escalar.m
  * - `manual` 0 %: mostrador, teléfono, WhatsApp del equipo, enlace de pago que
  *   envía el equipo, colaboradores a mano.
  *
- * El kiosko en la base (1 %) no tiene control en la calculadora corta: se
+ * El kiosco en la base (1 %) no tiene control en la calculadora corta: se
  * menciona en una nota para no añadir otro deslizador.
  */
 export const RATES = {
@@ -93,7 +93,7 @@ export function fixedFor(plan: PlanKey, bases: number, billing: Billing): number
 /**
  * El plan que corresponde. No hay comparación de precio: con el mismo % en los
  * dos planes, Despegue siempre sale más barato con una base. Escalar se
- * necesita por producto (varias bases, kioskos, TPV), no por volumen.
+ * necesita por producto (varias bases, kioscos, TPV), no por volumen.
  */
 export function planFor(bases: number): PlanKey {
   return bases >= 2 ? 'escalar' : 'despegue';

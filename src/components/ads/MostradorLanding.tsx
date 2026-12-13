@@ -26,7 +26,7 @@ import { AreaMock, AreaMockSecondary } from '@/components/product/mocks';
  * móvil del visitante, se enseña en una demo montada con su flota.
  *
  * Las cifras son las del caso de Grupo Marina Jets tal como está publicado
- * (redondeadas a petición del cliente, horas «≈» y «estimadas»). El kiosko de
+ * (redondeadas a petición del cliente, horas «≈» y «estimadas»). El kiosco de
  * autoservicio queda fuera a propósito hasta que esté listo para venderse.
  */
 /** Fotos reales del sistema en uso: esquinas y sombra de tarjeta, a todo el ancho de su columna. */
