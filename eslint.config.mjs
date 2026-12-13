@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Instantáneas del historial que cachea scripts/seo/lastmod.mjs.
+    ".cache/**",
   ]),
 ]);
 

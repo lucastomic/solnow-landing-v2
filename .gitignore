@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# caché de scripts/seo/lastmod.mjs (instantáneas del historial)
+/.cache/
