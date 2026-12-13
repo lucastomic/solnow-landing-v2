@@ -69,7 +69,8 @@ const quiosco = (id: QuioscoId, consultas: string[]): PaginaSeo => ({
   actividad: id,
   lote: 4,
   consultas,
-  area: 'tpv',
+  // El botón de producto de la guía lleva a la landing del kiosko, no al TPV.
+  area: 'kiosko',
   grupo: 'actividad',
   build: () => plantillaQuiosco(id),
 });

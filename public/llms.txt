@@ -8,7 +8,7 @@ It is a vertical platform for water activity operators, not a generic tours book
 
 ## Product
 
-- [How Solnow works, area by area](https://www.solnow.io/en/product): The eight areas of Solnow in detail: front-desk POS, digitally signed rental contracts, WhatsApp AI agent, booking recovery, partner portal, live fleet control, booking engine and unified data.
+- [How Solnow works, area by area](https://www.solnow.io/en/product): The nine areas of Solnow in detail: front-desk POS, digitally signed rental contracts, WhatsApp AI agent, booking recovery, partner portal, live fleet control, booking engine, unified data and self-service kiosk.
 - [POS system for jet ski and watersports rental](https://www.solnow.io/en/product/pos-jet-ski-rental): The POS that digitises your rental front desk: load the sale, take card payment and generate the QR code the customer completes on their own phone.
 - [Digital rental contracts for jet skis: signed in seconds](https://www.solnow.io/en/product/digital-rental-contracts): Watersports rental contracts with an electronic signature on the customer's phone: sector-specific clauses, contracts for minors, consents and automatic filing with legal validity.
 - [AI agent for WhatsApp: answers and closes bookings 24/7](https://www.solnow.io/en/product/whatsapp-ai-agent): An AI agent on your WhatsApp Business that replies in under 30 seconds, in any language, checks real availability, takes payment and gets the contract signed.
@@ -17,6 +17,7 @@ It is a vertical platform for water activity operators, not a generic tours book
 - [Real-time fleet control for jet ski rental](https://www.solnow.io/en/product/real-time-fleet-control): QR check-in, live status of every craft and every base, and automatic delay alerts.
 - [Booking engine for watersports activities with payments and contracts](https://www.solnow.io/en/product/booking-engine): A booking engine for your website with real availability, seasonal pricing, Stripe payments and the contract signed in the same checkout.
 - [Analytics and unified data across all your bases and channels](https://www.solnow.io/en/product/unified-data): Revenue by channel, base, product and partner in one dashboard, with outstanding balances calculated on their own and automatic closing of the official register and reviews.
+- [Self-service kiosk for watersports rental: sells and takes payment](https://www.solnow.io/en/product/self-service-kiosk): A kiosk at your base or in a hotel where the customer picks an activity and a time, pays by card and gets a QR code to complete their details on their phone.
 
 ## Pricing
 
@@ -72,8 +73,9 @@ A fixed fee per base, from €99 a month, plus a fee per channel: 0% on what the
 
 ## Self-service kiosk
 
-Pages in Spanish.
+The product page, then guides by activity in Spanish.
 
+- [Self-service kiosk for watersports rental: sells and takes payment](https://www.solnow.io/en/product/self-service-kiosk): A kiosk at your base or in a hotel where the customer picks an activity and a time, pays by card and gets a QR code to complete their details on their phone.
 - [Quiosco de autoservicio para motos de agua](https://www.solnow.io/es/quiosco-autoservicio-alquiler-motos-de-agua): Quiosco, tótem o terminal de autoservicio para alquiler de motos de agua: el cliente elige franja, firma el contrato y recibe su QR sin hacer cola.
 - [Quiosco de autoservicio para parasailing](https://www.solnow.io/es/quiosco-autoservicio-parasailing): Tótem o quiosco de autoservicio para parasailing: el cliente ve los próximos vuelos con plazas, compra la suya y firma la exención en la pantalla.
 - [Quiosco de autoservicio para kayak](https://www.solnow.io/es/quiosco-autoservicio-alquiler-kayak): Quiosco, tótem o punto de autoservicio para alquiler de kayak y paddle surf: el cliente elige horas, firma el contrato y sale al agua sin esperar al personal.

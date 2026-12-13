@@ -209,7 +209,7 @@ type ChannelId = 'kiosko' | 'whatsapp';
  * debajo (`Ready`).
  */
 const CHANNELS: Record<ChannelId, { page: ProductKey; mock?: ProductKey; photo?: { src: string; w: number; h: number } }> = {
-  kiosko: { page: 'tpv', photo: { src: '/assets/kiosko-base.jpg', w: 1344, h: 768 } },
+  kiosko: { page: 'kiosko', photo: { src: '/assets/kiosko-base.jpg', w: 1344, h: 768 } },
   whatsapp: { page: 'whatsapp', mock: 'whatsapp' },
 };
 

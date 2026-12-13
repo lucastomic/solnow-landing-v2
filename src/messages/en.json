@@ -172,7 +172,7 @@
   "product": {
     "meta": {
       "title": "Product | Solnow — POS, digital contracts, WhatsApp AI and operations",
-      "description": "The eight areas of Solnow in detail: front-desk POS, digitally signed rental contracts, WhatsApp AI agent, booking recovery, partner portal, live fleet control, booking engine and unified data.",
+      "description": "The nine areas of Solnow in detail: front-desk POS, digitally signed rental contracts, WhatsApp AI agent, booking recovery, partner portal, live fleet control, booking engine, unified data and self-service kiosk.",
       "ogTitle": "How Solnow works, area by area"
     },
     "hero": {
@@ -262,7 +262,7 @@
       "breadcrumbProduct": "Product",
       "backHome": "Back to home",
       "backToProduct": "See the whole product",
-      "areasTitle": "The eight areas",
+      "areasTitle": "The nine areas",
       "otherAreasTitle": "The rest of the product",
       "faqTitle": "Frequently asked questions",
       "guidesTitle": "Related guides",
@@ -1120,6 +1120,127 @@
           {
             "label": "The best booking software for watersports activities",
             "slug": "mejores-software-reservas-actividades-acuaticas"
+          },
+          {
+            "label": "Jet ski rental software: the complete guide",
+            "slug": "software-alquiler-motos-de-agua"
+          }
+        ]
+      },
+      "kiosko": {
+        "meta": {
+          "title": "Self-service kiosk for watersports rental: sells and takes payment | Solnow",
+          "description": "A kiosk at your base or in a hotel where the customer picks an activity and a time, pays by card and gets a QR code to complete their details on their phone. Same prices and seats as your website.",
+          "ogTitle": "The kiosk that sells with nobody next to it"
+        },
+        "card": {
+          "title": "Self-service kiosk",
+          "sub": "A customer who arrives without a booking buys and pays on the screen, on their own.",
+          "tag": "Self-service"
+        },
+        "hero": {
+          "eyebrow": "Kiosk · self-service",
+          "h1": "The kiosk that sells with nobody next to it",
+          "lede": "A customer who walks up to your base without a booking picks an activity and a time on a touch screen, pays by card and leaves with a QR code to complete their details on their phone. No queue, and nobody on your team tied up. And the customer who already had a booking checks in right there."
+        },
+        "bullets": [
+          "A walk-up customer chooses, pays by card and gets their QR code without going to the front desk",
+          "Same prices, coupons and availability as your website: no separate catalogue",
+          "A customer with a booking checks in at the kiosk and, if their online payment was left unfinished, completes it there",
+          "At your base or at a point of sale away from it, such as a hotel reception"
+        ],
+        "sections": [
+          {
+            "h": "The queue at the hut, at peak time",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "In high season, walk-up customers arrive in waves, just when your team is on the dock handing over and taking back. And the sale is always the same: which activity, what time and how many people. It is the part of the front desk that customers can most easily do on their own."
+              },
+              {
+                "type": "p",
+                "text": "The kiosk does not replace your team. It takes the repetitive sale off them so they can stay on what cannot be automated: the briefing, the handover and the return."
+              }
+            ]
+          },
+          {
+            "h": "How a customer buys at the kiosk",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  "They choose the activity, the day and the time from the departures with seats left, how many people and any extras.",
+                  "They see the summary with the price and pay by card on the kiosk's payment terminal. While they pay, their seat is held for five minutes so no other channel takes it.",
+                  "When they finish, a QR code appears on the screen, plus a printed ticket if the kiosk has a printer.",
+                  "With that QR code they complete their details on their phone while they wait."
+                ]
+              },
+              {
+                "type": "p",
+                "text": "If someone leaves the purchase halfway, after a minute the kiosk goes back to the start screen and the seat is free for another customer."
+              }
+            ]
+          },
+          {
+            "h": "Also for customers who already have a booking",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "A customer who booked on the website or on WhatsApp scans their QR code at the kiosk, or types their booking number or phone number, and is checked in. If their online payment never went through, they pay it there by card."
+              },
+              {
+                "type": "list",
+                "items": [
+                  "It finds the booking with the phone number of whoever booked or of anyone in the group",
+                  "A cancelled booking, one for another day or one already used does not get through: the kiosk stops it before boarding"
+                ]
+              }
+            ]
+          },
+          {
+            "h": "At your base or away from it",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "A kiosk can sit at your base or at a point of sale elsewhere, such as a hotel reception or a partner's premises. From the dashboard you decide which activities each one shows, its photos and its language, pause it with a message and see what it has sold today."
+              },
+              {
+                "type": "p",
+                "text": "Every booking records which kiosk sold it, so you know which location works for you. And if you switch it on, you get an email or WhatsApp alert when a kiosk goes offline."
+              }
+            ]
+          }
+        ],
+        "faq": [
+          {
+            "q": "How much does it cost to sell through the kiosk?",
+            "a": "There is no per-kiosk fee. A sale at a kiosk at your base carries 1%, and at a kiosk with a partner or installed away from your base, 3% that your customer pays as a booking fee. Kiosks come with the Escalar plan and you buy the hardware."
+          },
+          {
+            "q": "How does the customer pay?",
+            "a": "By card, on the kiosk's payment terminal. A kiosk without its terminal connected does not take payment."
+          },
+          {
+            "q": "Does the customer have to type their details on the screen?",
+            "a": "No. They pay at the kiosk and complete their details afterwards on their phone with the QR code. If you would rather ask for them on the screen, that can be switched on."
+          },
+          {
+            "q": "Can it sell a seat that was already sold on the website?",
+            "a": "No. The kiosk sells from the same calendar as the website, WhatsApp and the front desk, and holds the seat while the customer pays."
+          },
+          {
+            "q": "What does my team still do?",
+            "a": "The handover, the safety briefing and checking who is allowed to drive. The kiosk takes the sale and the payment; it does not decide who boards."
+          },
+          {
+            "q": "Does it work without an internet connection?",
+            "a": "No. The kiosk needs a connection to sell and to check a customer in."
+          }
+        ],
+        "guides": [
+          {
+            "label": "How to digitise your jet ski rental front desk",
+            "slug": "digitalizar-mostrador-alquiler-motos-de-agua"
           },
           {
             "label": "Jet ski rental software: the complete guide",

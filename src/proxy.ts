@@ -172,11 +172,15 @@ export function proxy(request: NextRequest) {
       return NextResponse.redirect(request.nextUrl, 301);
     }
 
-    // Carpeta correcta pero slug de la estructura anterior.
-    if (parts[1] === PRODUCT_BASE[locale] && parts[2]) {
-      const legacy = LEGACY_SLUGS[parts[2]];
-      if (legacy && !productBySlug(parts[2], locale)) {
-        request.nextUrl.pathname = productPath(legacy, locale);
+    // Carpeta correcta pero slug del otro idioma (`/en/product/kiosco-autoservicio`)
+    // o de la estructura anterior.
+    if (parts[1] === PRODUCT_BASE[locale] && parts[2] && !productBySlug(parts[2], locale)) {
+      const other = locales.find((l) => l !== locale && productBySlug(parts[2], l));
+      const target = other
+        ? productBySlug(parts[2], other)!.key
+        : Object.hasOwn(LEGACY_SLUGS, parts[2]) ? LEGACY_SLUGS[parts[2]] : undefined;
+      if (target) {
+        request.nextUrl.pathname = productPath(target, locale);
         return NextResponse.redirect(request.nextUrl, 301);
       }
     }
