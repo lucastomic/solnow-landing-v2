@@ -96,7 +96,7 @@ export default function PricingSurface({ copy, locale }: { copy: PlansCopy; loca
  * mensual también tiene que ver que existe un −33%, y en la tarjeta solo lo
  * vería el que ya está en anual.
  */
-function BillingToggle({
+export function BillingToggle({
   value,
   onChange,
   labels,

@@ -1132,7 +1132,7 @@
   "pricing": {
     "eyebrow": "Pricing",
     "title": "We charge by channel.",
-    "lede": "What your team sells is yours: 0%. A fixed fee per base and a rate per channel, the same on both plans.",
+    "lede": "A monthly fee and a percentage only on what Solnow sells.",
     "perMonth": "/ mo",
     "perYear": "/ year",
     "extraBase": "+ {price} / mo per additional base",
@@ -1165,47 +1165,6 @@
         ],
         "cta": "Book an Escalar demo"
       }
-    },
-    "channels": {
-      "eyebrow": "Rate per channel",
-      "title": "The same rate on both plans.",
-      "head": {
-        "channel": "Channel",
-        "fee": "Rate",
-        "payer": "Who pays it"
-      },
-      "rows": [
-        {
-          "c": "Booking engine (website, widget, vouchers)",
-          "v": "3%",
-          "p": "Your customer, as a “booking fee” on a separate line; they see the total from the first price. If you don't pass it on, you absorb it at the same 3%"
-        },
-        {
-          "c": "Kiosk with a partner (hotel, agency) or installed away from your base",
-          "v": "3%",
-          "p": "Your customer, same as the website"
-        },
-        {
-          "c": "AI agent (WhatsApp → booking engine)",
-          "v": "1%",
-          "p": "You. If your customer pays online, the booking engine's 3% is added, paid by them; paid in cash, just the 1%"
-        },
-        {
-          "c": "Kiosk at your base (no partner)",
-          "v": "1%",
-          "p": "You"
-        },
-        {
-          "c": "Synced OTA",
-          "v": "1%",
-          "p": "You"
-        },
-        {
-          "c": "Front desk, phone, your team's WhatsApp, payment link sent by your team, partners booked by hand",
-          "v": "0%",
-          "p": "—"
-        }
-      ]
     },
     "calc": {
       "title": "What it would cost you",
@@ -1296,6 +1255,10 @@
           "a": "The same as your bank, for Spanish cards."
         },
         {
+          "q": "Is the kiosk included?",
+          "a": "The kiosk software is, on Escalar and with no fee per kiosk. You buy the hardware, as a one-off payment."
+        },
+        {
           "q": "Is there a minimum or a commitment?",
           "a": "No minimum, no per-kiosk fee, no charge per conversation. The contract runs 12 months and does not pause in winter."
         },
@@ -1313,7 +1276,64 @@
         }
       ]
     },
-    "billingMonthly": "Monthly"
+    "billingMonthly": "Monthly",
+    "simple": {
+      "plans": {
+        "despegue": {
+          "name": "Despegue",
+          "under": {
+            "monthly": "1 base",
+            "season": "1 base"
+          },
+          "features": [
+            "Website",
+            "AI agent on WhatsApp",
+            "OTAs",
+            "Remote setup"
+          ],
+          "cta": "Book a demo"
+        },
+        "escalar": {
+          "name": "Escalar",
+          "badge": "Recommended",
+          "under": {
+            "monthly": "+ {extra} per additional base",
+            "season": "+ {extra} per additional base"
+          },
+          "lead": "Everything in Despegue, plus:",
+          "features": [
+            "Kiosks",
+            "POS at the front desk",
+            "Partners and several bases",
+            "Setup done for you"
+          ],
+          "cta": "Book a demo"
+        }
+      },
+      "per": {
+        "monthly": "a month",
+        "season": "a year"
+      },
+      "rates": {
+        "label": "Plus, on each booking:",
+        "rows": [
+          {
+            "v": "3%",
+            "p": "Website and kiosks in hotels or with partners",
+            "tag": "Can be passed on to the end customer"
+          },
+          {
+            "v": "1%",
+            "p": "AI agent, kiosk at your base and OTAs"
+          },
+          {
+            "v": "0%",
+            "p": "What your team sells: front desk, phone and WhatsApp"
+          }
+        ]
+      },
+      "note": "Both plans include contracts, QR check-in, passenger log, dashboard and payments. No minimum."
+    }
   },
   "faq": {
     "eyebrow": "Questions",

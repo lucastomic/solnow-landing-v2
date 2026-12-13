@@ -14,7 +14,7 @@ const PATHS: Record<string, string> = {
   colab: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6M3 20c0-3 2.7-5 6-5s6 2 6 5M16 5a3 3 0 0 1 0 6M18 15c1.8.5 3 2.4 3 5',
   // OTAs: entrada de actividad.
   ota: 'M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4zM14 7v10',
-  // Kiosko: pantalla de pie.
+  // Kiosco: pantalla de pie.
   kiosko: 'M7 2h10v12H7zM12 14v6M8 21h8M10 6h4M10 9h4',
   cobro: 'M2 6h20v12H2zM2 10h20M6 15h4',
   // Contrato: hoja con firma.

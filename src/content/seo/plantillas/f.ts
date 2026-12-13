@@ -7,7 +7,7 @@
  * los diez términos en su título, su tabla de equivalencias y sus FAQ.
  *
  * Lo que se afirma del producto sale de la ficha del TPV (`product.areas.tpv`):
- * modo kiosko en el mismo equipo que el mostrador, navegador sin terminal
+ * modo kiosco en el mismo equipo que el mostrador, navegador sin terminal
  * propietario, disponibilidad compartida, QR y firma. El autopago con tarjeta
  * sin personal no está documentado, así que va con `verify`.
  */
@@ -44,11 +44,11 @@ const UPDATED = 'Actualizado · octubre 2026';
 /** El dato de cartera que falta, igual en todas hasta tenerlo medido. */
 const pendiente = (actividad: string): GuideBlock => ({
   type: 'pending',
-  text: `Falta dato propio: porcentaje de ventas sin reserva resueltas en modo kiosko en operadores de ${actividad} de la cartera de Solnow, con periodo y número de bases.`,
+  text: `Falta dato propio: porcentaje de ventas sin reserva resueltas en modo kiosco en operadores de ${actividad} de la cartera de Solnow, con periodo y número de bases.`,
 });
 
 const AUTOPAGO_VERIFY =
-  'Confirmar con producto si el modo kiosko cobra con tarjeta sin personal (datáfono desatendido o pago en el móvil del cliente) antes de prometer «autopago».';
+  'Confirmar con producto si el modo kiosco cobra con tarjeta sin personal (datáfono desatendido o pago en el móvil del cliente) antes de prometer «autopago».';
 
 const QUIOSCOS: Record<QuioscoId, Quiosco> = {
   'motos-de-agua': {
@@ -60,7 +60,7 @@ const QUIOSCOS: Record<QuioscoId, Quiosco> = {
     description:
       'Quiosco, tótem o terminal de autoservicio para alquiler de motos de agua: el cliente elige franja, firma el contrato y recibe su QR sin hacer cola. Funciona en una tablet, sin máquina propia.',
     lede:
-      'Un quiosco de autoservicio para motos de agua es una pantalla de cara al cliente —una tablet o un tótem en el pantalán— donde quien llega sin reserva elige la franja y el número de motos, deja sus datos y firma el contrato sin pasar por el mostrador. Con Solnow es el modo kiosko del mismo TPV que usa tu personal: comparte disponibilidad con la web y WhatsApp, así que nunca vende una moto que ya está fuera.',
+      'Un quiosco de autoservicio para motos de agua es una pantalla de cara al cliente —una tablet o un tótem en el pantalán— donde quien llega sin reserva elige la franja y el número de motos, deja sus datos y firma el contrato sin pasar por el mostrador. Con Solnow es el modo kiosco del mismo TPV que usa tu personal: comparte disponibilidad con la web y WhatsApp, así que nunca vende una moto que ya está fuera.',
     porQue: [
       'El cliente sin reserva llega en oleadas: a media mañana y a media tarde se forma la cola justo cuando todo el personal está en el pantalán.',
       'La venta es repetitiva —franja, número de motos, extras— y se presta a resolverla sin ayuda.',
@@ -81,7 +81,7 @@ const QUIOSCOS: Record<QuioscoId, Quiosco> = {
     dato: [
       {
         type: 'p',
-        text: 'Grupo Marina Jets, con ocho bases de motos de agua y actividades en el Mediterráneo, ahorró ≈476 horas de trabajo en agosto con Solnow, según su caso de éxito. Es la cifra de todo el sistema, no solo del modo kiosko.',
+        text: 'Grupo Marina Jets, con ocho bases de motos de agua y actividades en el Mediterráneo, ahorró ≈476 horas de trabajo en agosto con Solnow, según su caso de éxito. Es la cifra de todo el sistema, no solo del modo kiosco.',
       },
       pendiente('motos de agua'),
     ],
@@ -108,7 +108,7 @@ const QUIOSCOS: Record<QuioscoId, Quiosco> = {
     description:
       'Tótem o quiosco de autoservicio para parasailing: el cliente ve los próximos vuelos con plazas, compra la suya y firma la exención en la pantalla. Sin máquina expendedora: funciona en una tablet.',
     lede:
-      'Un quiosco de autoservicio para parasailing vende plazas, no unidades: el cliente ve en la pantalla los próximos vuelos con hueco, compra las plazas de su grupo y firma la exención de responsabilidad de cada pasajero antes de subir al barco. Con Solnow es el modo kiosko del TPV, con la capacidad de cada salida compartida con la web, WhatsApp y los colaboradores.',
+      'Un quiosco de autoservicio para parasailing vende plazas, no unidades: el cliente ve en la pantalla los próximos vuelos con hueco, compra las plazas de su grupo y firma la exención de responsabilidad de cada pasajero antes de subir al barco. Con Solnow es el modo kiosco del TPV, con la capacidad de cada salida compartida con la web, WhatsApp y los colaboradores.',
     porQue: [
       'Cada salida tiene una capacidad fija: el quiosco solo ofrece las plazas que quedan, sin que nadie tenga que contarlas.',
       'Todos los pasajeros tienen que firmar la exención antes de embarcar; hacerlo en el quiosco evita la fila de firmas en el muelle.',
@@ -228,7 +228,7 @@ const QUIOSCOS: Record<QuioscoId, Quiosco> = {
     description:
       'Quiosco o tótem de autoservicio para vender billetes de excursiones en catamarán en el puerto: plazas por salida en tiempo real, compra en la pantalla y embarque con QR. Sin máquina expendedora.',
     lede:
-      'Un quiosco de autoservicio para catamaranes hace en el puerto lo que haría una máquina expendedora de billetes, pero conectado a tu disponibilidad: el cliente ve las próximas salidas con plazas libres, compra las de su grupo y recibe un QR con el que embarca. Con Solnow es el modo kiosko del TPV, en una tablet o un tótem, con las mismas plazas que vendes en la web, por WhatsApp y a través de hoteles y colaboradores.',
+      'Un quiosco de autoservicio para catamaranes hace en el puerto lo que haría una máquina expendedora de billetes, pero conectado a tu disponibilidad: el cliente ve las próximas salidas con plazas libres, compra las de su grupo y recibe un QR con el que embarca. Con Solnow es el modo kiosco del TPV, en una tablet o un tótem, con las mismas plazas que vendes en la web, por WhatsApp y a través de hoteles y colaboradores.',
     porQue: [
       'Vendes plazas, no barcos: es la venta que más se parece a un billete y la que mejor encaja en el autoservicio.',
       'Las plazas de cada salida se comparten entre todos los canales, así que el quiosco nunca vende por encima de la capacidad.',
@@ -347,7 +347,7 @@ export function plantillaQuiosco(id: QuioscoId): GuideContent {
         blocks: [
           {
             type: 'p',
-            text: 'No hace falta comprar un terminal propietario. El modo kiosko funciona en una tablet o un ordenador con navegador, el mismo equipo que tu personal usa como TPV en modo mostrador. En hora punta lo maneja el personal para despachar rápido; el resto del día se deja de cara al cliente.',
+            text: 'No hace falta comprar un terminal propietario. El modo kiosco funciona en una tablet o un ordenador con navegador, el mismo equipo que tu personal usa como TPV en modo mostrador. En hora punta lo maneja el personal para despachar rápido; el resto del día se deja de cara al cliente.',
           },
           {
             type: 'list',
