@@ -110,6 +110,11 @@ async function build() {
     sections.product.push(line(stripBrand(c.meta.title), r.productPath(a.key, 'en'), describe(a.key, c.meta.description)));
   }
 
+  // Kiosko: su landing encabeza la sección del kiosko, antes de las guías por
+  // actividad (que solo existen en castellano).
+  const kiosk = p.areas.kiosko;
+  sections.kiosk.push(line(stripBrand(kiosk.meta.title), r.productPath('kiosko', 'en'), describe('kiosko', kiosk.meta.description)));
+
   // Precios.
   const pricing = line(
     stripBrand(dict.en.pricing.meta.title),
@@ -162,7 +167,7 @@ async function build() {
     block('Comparisons', sections.comparisons),
     block('Customer stories', sections.stories),
     block('Operator guides and templates', sections.guides),
-    block('Self-service kiosk', sections.kiosk, 'Pages in Spanish.'),
+    block('Self-service kiosk', sections.kiosk, 'The product page, then guides by activity in Spanish.'),
     block('Spanish-only pages', sections.spanish),
     CONTACT,
   ].join('\n\n')}\n`;
