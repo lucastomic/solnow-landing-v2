@@ -172,7 +172,7 @@ export function proxy(request: NextRequest) {
       return NextResponse.redirect(request.nextUrl, 301);
     }
 
-    // Carpeta correcta pero slug del otro idioma (`/en/product/kiosko-autoservicio`)
+    // Carpeta correcta pero slug del otro idioma (`/en/product/kiosco-autoservicio`)
     // o de la estructura anterior.
     if (parts[1] === PRODUCT_BASE[locale] && parts[2] && !productBySlug(parts[2], locale)) {
       const other = locales.find((l) => l !== locale && productBySlug(parts[2], l));

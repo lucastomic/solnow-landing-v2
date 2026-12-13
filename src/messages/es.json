@@ -172,7 +172,7 @@
   "product": {
     "meta": {
       "title": "Producto | Solnow — TPV, contratos digitales, IA en WhatsApp y operación",
-      "description": "Las nueve áreas de Solnow en detalle: TPV de mostrador, contratos con firma digital, agente de IA en WhatsApp, recuperación de reservas, portal de colaboradores, control de flota, motor de reservas, datos unificados y kiosko de autoservicio.",
+      "description": "Las nueve áreas de Solnow en detalle: TPV de mostrador, contratos con firma digital, agente de IA en WhatsApp, recuperación de reservas, portal de colaboradores, control de flota, motor de reservas, datos unificados y kiosco de autoservicio.",
       "ogTitle": "Cómo funciona Solnow, área por área"
     },
     "hero": {
@@ -1129,24 +1129,24 @@
       },
       "kiosko": {
         "meta": {
-          "title": "Kiosko de autoservicio para actividades acuáticas: vende y cobra solo | Solnow",
-          "description": "Un kiosko en tu base o en un hotel donde el cliente elige actividad y hora, paga con tarjeta y recibe un QR para completar sus datos en su móvil. Mismos precios y plazas que tu web.",
-          "ogTitle": "El kiosko que vende sin nadie al lado"
+          "title": "Kiosco de autoservicio para actividades acuáticas: vende y cobra solo | Solnow",
+          "description": "Un kiosco en tu base o en un hotel donde el cliente elige actividad y hora, paga con tarjeta y recibe un QR para completar sus datos en su móvil. Mismos precios y plazas que tu web.",
+          "ogTitle": "El kiosco que vende sin nadie al lado"
         },
         "card": {
-          "title": "Kiosko de autoservicio",
+          "title": "Kiosco de autoservicio",
           "sub": "El cliente que llega sin reserva compra y paga solo en la pantalla.",
           "tag": "Autoservicio"
         },
         "hero": {
-          "eyebrow": "Kiosko · autoservicio",
-          "h1": "El kiosko que vende sin nadie al lado",
+          "eyebrow": "Kiosco · autoservicio",
+          "h1": "El kiosco que vende sin nadie al lado",
           "lede": "El cliente que llega a tu base sin reserva elige actividad y hora en una pantalla táctil, paga con tarjeta y se lleva un QR para completar sus datos en su móvil. Sin hacer cola y sin ocupar a nadie de tu equipo. Y el que ya tenía reserva se registra ahí mismo."
         },
         "bullets": [
           "El cliente sin reserva elige, paga con tarjeta y recibe su QR sin pasar por el mostrador",
           "Mismos precios, cupones y disponibilidad que tu web: no hay un catálogo aparte",
-          "El cliente con reserva hace el check-in en el kiosko y, si dejó el pago online a medias, lo termina ahí",
+          "El cliente con reserva hace el check-in en el kiosco y, si dejó el pago online a medias, lo termina ahí",
           "En tu base o en un punto de venta fuera de ella, como la recepción de un hotel"
         ],
         "sections": [
@@ -1159,25 +1159,25 @@
               },
               {
                 "type": "p",
-                "text": "El kiosko no sustituye a tu equipo. Le quita la venta repetitiva para que se quede en lo que no se automatiza: las explicaciones, la entrega y la vuelta."
+                "text": "El kiosco no sustituye a tu equipo. Le quita la venta repetitiva para que se quede en lo que no se automatiza: las explicaciones, la entrega y la vuelta."
               }
             ]
           },
           {
-            "h": "Cómo compra un cliente en el kiosko",
+            "h": "Cómo compra un cliente en el kiosco",
             "blocks": [
               {
                 "type": "steps",
                 "items": [
                   "Elige la actividad, el día y la hora entre las salidas con plazas libres, cuántas personas son y los extras.",
-                  "Ve el resumen con el precio y paga con tarjeta en el terminal del kiosko. Mientras paga, su plaza queda guardada cinco minutos para que no se la lleve otro canal.",
-                  "Al terminar le sale un QR en la pantalla, y un ticket impreso si el kiosko lleva impresora.",
+                  "Ve el resumen con el precio y paga con tarjeta en el terminal del kiosco. Mientras paga, su plaza queda guardada cinco minutos para que no se la lleve otro canal.",
+                  "Al terminar le sale un QR en la pantalla, y un ticket impreso si el kiosco lleva impresora.",
                   "Con ese QR completa sus datos desde su móvil mientras espera."
                 ]
               },
               {
                 "type": "p",
-                "text": "Si alguien deja la compra a medias, al minuto el kiosko vuelve a la portada y la plaza queda libre para otro cliente."
+                "text": "Si alguien deja la compra a medias, al minuto el kiosco vuelve a la portada y la plaza queda libre para otro cliente."
               }
             ]
           },
@@ -1186,13 +1186,13 @@
             "blocks": [
               {
                 "type": "p",
-                "text": "El cliente que reservó por la web o por WhatsApp escanea su QR en el kiosko, o escribe su número de reserva o su teléfono, y queda registrado. Si su pago online no llegó a completarse, lo paga ahí con tarjeta."
+                "text": "El cliente que reservó por la web o por WhatsApp escanea su QR en el kiosco, o escribe su número de reserva o su teléfono, y queda registrado. Si su pago online no llegó a completarse, lo paga ahí con tarjeta."
               },
               {
                 "type": "list",
                 "items": [
                   "Encuentra la reserva con el teléfono de quien reservó o de cualquier acompañante",
-                  "Una reserva cancelada, de otro día o ya usada no pasa: el kiosko la frena antes del embarque"
+                  "Una reserva cancelada, de otro día o ya usada no pasa: el kiosco la frena antes del embarque"
                 ]
               }
             ]
@@ -1202,39 +1202,39 @@
             "blocks": [
               {
                 "type": "p",
-                "text": "Un kiosko puede estar en tu base o en un punto de venta fuera, como la recepción de un hotel o el local de un colaborador. Desde el panel decides qué actividades enseña cada uno, sus fotos y su idioma, lo pausas con un mensaje y ves lo que ha vendido hoy."
+                "text": "Un kiosco puede estar en tu base o en un punto de venta fuera, como la recepción de un hotel o el local de un colaborador. Desde el panel decides qué actividades enseña cada uno, sus fotos y su idioma, lo pausas con un mensaje y ves lo que ha vendido hoy."
               },
               {
                 "type": "p",
-                "text": "En cada reserva queda apuntado qué kiosko la vendió, así sabes qué ubicación te funciona. Y si lo activas, recibes un aviso por email o WhatsApp cuando un kiosko se queda sin conexión."
+                "text": "En cada reserva queda apuntado qué kiosco la vendió, así sabes qué ubicación te funciona. Y si lo activas, recibes un aviso por email o WhatsApp cuando un kiosco se queda sin conexión."
               }
             ]
           }
         ],
         "faq": [
           {
-            "q": "¿Cuánto cuesta vender por el kiosko?",
-            "a": "No hay cuota por kiosko. La venta en un kiosko de tu base lleva un 1 %, y en un kiosko con un colaborador o instalado fuera de tu base, un 3 % que paga tu cliente como gastos de gestión. Los kioskos van en el plan Escalar y el equipo lo compras tú."
+            "q": "¿Cuánto cuesta vender por el kiosco?",
+            "a": "No hay cuota por kiosco. La venta en un kiosco de tu base lleva un 1 %, y en un kiosco con un colaborador o instalado fuera de tu base, un 3 % que paga tu cliente como gastos de gestión. Los kioscos van en el plan Escalar y el equipo lo compras tú."
           },
           {
             "q": "¿Cómo paga el cliente?",
-            "a": "Con tarjeta, en el terminal de pago del kiosko. Un kiosko sin su terminal conectado no cobra."
+            "a": "Con tarjeta, en el terminal de pago del kiosco. Un kiosco sin su terminal conectado no cobra."
           },
           {
             "q": "¿El cliente tiene que teclear sus datos en la pantalla?",
-            "a": "No hace falta. Paga en el kiosko y completa sus datos después en su móvil con el QR. Si prefieres pedírselos en la pantalla, se puede activar."
+            "a": "No hace falta. Paga en el kiosco y completa sus datos después en su móvil con el QR. Si prefieres pedírselos en la pantalla, se puede activar."
           },
           {
             "q": "¿Puede vender una plaza que ya se vendió por la web?",
-            "a": "No. El kiosko vende del mismo calendario que la web, WhatsApp y el mostrador, y guarda la plaza mientras el cliente paga."
+            "a": "No. El kiosco vende del mismo calendario que la web, WhatsApp y el mostrador, y guarda la plaza mientras el cliente paga."
           },
           {
             "q": "¿Qué sigue haciendo mi equipo?",
-            "a": "La entrega, las explicaciones de seguridad y comprobar quién puede conducir. El kiosko recoge la venta y el cobro; no decide quién embarca."
+            "a": "La entrega, las explicaciones de seguridad y comprobar quién puede conducir. El kiosco recoge la venta y el cobro; no decide quién embarca."
           },
           {
             "q": "¿Funciona sin conexión a internet?",
-            "a": "No. El kiosko necesita conexión para vender y para registrar a un cliente."
+            "a": "No. El kiosco necesita conexión para vender y para registrar a un cliente."
           }
         ],
         "guides": [

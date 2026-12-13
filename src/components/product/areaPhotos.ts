@@ -27,7 +27,7 @@ export const AREA_PHOTOS = {
     w: 1344,
     h: 768,
     alt: {
-      es: 'Un kiosko de autoservicio junto a la puerta de una base de alquiler de motos de agua',
+      es: 'Un kiosco de autoservicio junto a la puerta de una base de alquiler de motos de agua',
       en: 'A self-service kiosk next to the door of a jet-ski rental base',
     },
   },

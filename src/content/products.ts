@@ -91,7 +91,7 @@ export const PRODUCTS = [
     key: 'kiosko',
     n: '5.9',
     core: false,
-    es: 'kiosko-autoservicio',
+    es: 'kiosco-autoservicio',
     en: 'self-service-kiosk',
     priority: 0.9,
   },
