@@ -1,15 +1,15 @@
-import Image from 'next/image';
-import Link from 'next/link';
-import { getT } from '@/i18n/dictionaries';
-import type { Locale } from '@/i18n/config';
-import { localizedSlug } from '@/content/guides';
-import { productPath, type ProductKey } from '@/content/products';
-import { LazyAreaMock } from '@/components/lp/LazyAreaMock';
-import { FlowStory } from '@/components/narrativa/FlowStory';
-import { getStoryGraph } from '@/components/narrativa/storyGraph';
-import { CLIENT_LOGOS } from '@/components/sections/clientLogos';
-import { Waves } from './Waves';
-import './home.css';
+import Image from "next/image";
+import Link from "next/link";
+import { getT } from "@/i18n/dictionaries";
+import type { Locale } from "@/i18n/config";
+import { localizedSlug } from "@/content/guides";
+import { productPath, type ProductKey } from "@/content/products";
+import { LazyAreaMock } from "@/components/lp/LazyAreaMock";
+import { FlowStory } from "@/components/narrativa/FlowStory";
+import { getStoryGraph } from "@/components/narrativa/storyGraph";
+import { CLIENT_LOGOS } from "@/components/sections/clientLogos";
+import { Waves } from "./Waves";
+import "./home.css";
 
 /**
  * La home. Dice una sola cosa: Solnow convierte a cada interesado en una
@@ -33,13 +33,25 @@ interface Head {
 
 const ARROW = (
   <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden>
-    <path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    <path
+      d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
   </svg>
 );
 
 const CHECK = (
   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
-    <path d="m3.5 8.4 3 3 6-6.6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    <path
+      d="m3.5 8.4 3 3 6-6.6"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
   </svg>
 );
 
@@ -59,51 +71,68 @@ function Title({ pre, em, post }: Head) {
 export async function HomeHero({ locale }: { locale: Locale }) {
   const t = await getT(locale);
   return (
-    <section id="top" className="hm-hero">
-      <div className="container hm-hero-grid">
-        <div className="hm-hero-copy hero-rise">
-          <h1 className="h-display">
-            <Title pre={t('home.hero.pre')} em={t('home.hero.em')} post={t('home.hero.post')} />
-          </h1>
-          <p className="hm-hero-tag">{t('home.hero.tag')}</p>
-          <div className="hm-hero-cta">
-            <a className="btn btn-primary" href="#cta">
-              {t('home.hero.ctaPrimary')}
-              {ARROW}
-            </a>
-            <a className="btn btn-secondary" href="#producto">
-              {t('home.hero.ctaSecondary')}
-            </a>
+    <>
+      <section id="top" className="hm-hero">
+        <div className="container hm-hero-grid">
+          <div className="hm-hero-copy hero-rise">
+            <h1 className="h-display">
+              <Title
+                pre={t("home.hero.pre")}
+                em={t("home.hero.em")}
+                post={t("home.hero.post")}
+              />
+            </h1>
+            <p className="hm-hero-tag">{t("home.hero.tag")}</p>
+            <div className="hm-hero-cta">
+              <a className="btn btn-primary" href="#cta">
+                {t("home.hero.ctaPrimary")}
+                {ARROW}
+              </a>
+              <a className="btn btn-secondary" href="#producto">
+                {t("home.hero.ctaSecondary")}
+              </a>
+            </div>
+          </div>
+          {/* La imagen de canales del hero anterior: la escena del muelle con una
+            superficie de cada canal alrededor. */}
+          <div
+            className="hm-hero-art hero-rise"
+            style={{ ["--reveal-delay" as string]: "120ms" }}
+          >
+            <Image
+              src="/assets/solnow-canales.webp"
+              alt={t("home.hero.imageAlt")}
+              width={1400}
+              height={1400}
+              priority
+              sizes="(max-width: 900px) 100vw, 820px"
+            />
           </div>
         </div>
-        {/* La imagen de canales del hero anterior: la escena del muelle con una
-            superficie de cada canal alrededor. */}
-        <div className="hm-hero-art hero-rise" style={{ ['--reveal-delay' as string]: '120ms' }}>
-          <Image
-            src="/assets/solnow-canales.webp"
-            alt={t('home.hero.imageAlt')}
-            width={1400}
-            height={1400}
-            priority
-            sizes="(max-width: 900px) 100vw, 820px"
-          />
-        </div>
-      </div>
 
-      <div className="container">
-        <div className="hm-logos">
-          <span className="hm-logos-label">{t('home.hero.logosLabel')}</span>
-          <ul>
-            {CLIENT_LOGOS.map((l) => (
-              <li key={l.src}>
-                <Image src={l.src} alt={l.alt} width={l.w} height={l.h} unoptimized />
-              </li>
-            ))}
-          </ul>
+        <Waves at="bottom" />
+      </section>
+      <div className="hm-logos-strip">
+        <div className="container">
+          <div className="hm-logos">
+            <span className="hm-logos-label">{t("home.hero.logosLabel")}</span>
+            <ul>
+              {CLIENT_LOGOS.map((l) => (
+                <li key={l.src}>
+                  <Image
+                    src={l.src}
+                    alt={l.alt}
+                    width={l.w}
+                    height={l.h}
+                    unoptimized
+                  />
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
-      <Waves at="bottom" />
-    </section>
+    </>
   );
 }
 
@@ -111,7 +140,7 @@ export async function HomeHero({ locale }: { locale: Locale }) {
 
 export async function Today({ locale }: { locale: Locale }) {
   const t = await getT(locale);
-  const c = t<Head & { alt: string }>('home.today');
+  const c = t<Head & { alt: string }>("home.today");
   return (
     <section className="hm-band">
       <Image src="/assets/mostrador-papel.jpg" alt={c.alt} fill sizes="100vw" />
@@ -132,14 +161,18 @@ export async function Today({ locale }: { locale: Locale }) {
  * Solnow, siguen la misma cadena y todo queda a la vista.
  */
 const STORY_NODES = [
-  ['wa', 'web', 'ia', 'kiosko', 'most', 'colab', 'ota'],
-  ['cobro', 'contrato', 'qr'],
-  ['rep', 'mon', 'persigue'],
+  ["wa", "web", "ia", "kiosko", "most", "colab", "ota"],
+  ["cobro", "contrato", "qr"],
+  ["rep", "mon", "persigue"],
 ];
 
 export async function Story({ locale }: { locale: Locale }) {
   const t = await getT(locale);
-  const c = t<{ title: string; sub: string; steps: { title: string; p: string }[] }>('home.story');
+  const c = t<{
+    title: string;
+    sub: string;
+    steps: { title: string; p: string }[];
+  }>("home.story");
   const { graph, areas, nodeCards, zoom } = await getStoryGraph(locale);
   return (
     <section id="producto" className="hm-story">
@@ -147,7 +180,11 @@ export async function Story({ locale }: { locale: Locale }) {
         graph={graph}
         locale={locale}
         intro={{ title: c.title, sub: c.sub }}
-        steps={c.steps.map((st, i) => ({ title: st.title, bullets: [st.p], nodes: STORY_NODES[i] ?? [] }))}
+        steps={c.steps.map((st, i) => ({
+          title: st.title,
+          bullets: [st.p],
+          nodes: STORY_NODES[i] ?? [],
+        }))}
         areas={areas}
         nodeCards={nodeCards}
         zoom={zoom}
@@ -167,7 +204,7 @@ export async function Story({ locale }: { locale: Locale }) {
 
 /* ── Los canales ──────────────────────────────────────────────────────── */
 
-type ChannelId = 'whatsapp' | 'web' | 'kiosko' | 'mostrador' | 'colaboradores';
+type ChannelId = "whatsapp" | "web" | "kiosko" | "mostrador" | "colaboradores";
 
 /**
  * Qué se enseña en cada canal. Donde hay foto real del canal (kiosko,
@@ -176,20 +213,36 @@ type ChannelId = 'whatsapp' | 'web' | 'kiosko' | 'mostrador' | 'colaboradores';
  */
 const CHANNELS: Record<
   ChannelId,
-  { page?: ProductKey } & ({ mock: ProductKey } | { photo: string; w: number; h: number })
+  { page?: ProductKey } & (
+    { mock: ProductKey } | { photo: string; w: number; h: number }
+  )
 > = {
-  whatsapp: { mock: 'whatsapp', page: 'whatsapp' },
-  web: { mock: 'motor', page: 'motor' },
-  kiosko: { photo: '/assets/kiosko-base.jpg', w: 1344, h: 768 },
-  mostrador: { photo: '/assets/tpv-mostrador.jpg', w: 1680, h: 916, page: 'tpv' },
-  colaboradores: { mock: 'colaboradores', page: 'colaboradores' },
+  whatsapp: { mock: "whatsapp", page: "whatsapp" },
+  web: { mock: "motor", page: "motor" },
+  kiosko: { photo: "/assets/kiosko-base.jpg", w: 1344, h: 768 },
+  mostrador: {
+    photo: "/assets/tpv-mostrador.jpg",
+    w: 1680,
+    h: 916,
+    page: "tpv",
+  },
+  colaboradores: { mock: "colaboradores", page: "colaboradores" },
 };
 
 export async function Channels({ locale }: { locale: Locale }) {
   const t = await getT(locale);
   const c = t<
-    Head & { more: string; items: { id: ChannelId; name: string; h: string; p: string; alt?: string }[] }
-  >('home.channels');
+    Head & {
+      more: string;
+      items: {
+        id: ChannelId;
+        name: string;
+        h: string;
+        p: string;
+        alt?: string;
+      }[];
+    }
+  >("home.channels");
   return (
     <section id="canales" className="hm-sec">
       <div className="container">
@@ -201,11 +254,20 @@ export async function Channels({ locale }: { locale: Locale }) {
             const v = CHANNELS[it.id];
             return (
               <article key={it.id} className="hm-channel reveal">
-                <div className="hm-channel-art" data-kind={'mock' in v ? 'mock' : 'photo'}>
-                  {'mock' in v ? (
+                <div
+                  className="hm-channel-art"
+                  data-kind={"mock" in v ? "mock" : "photo"}
+                >
+                  {"mock" in v ? (
                     <LazyAreaMock areaKey={v.mock} />
                   ) : (
-                    <Image src={v.photo} alt={it.alt ?? ''} width={v.w} height={v.h} sizes="(max-width: 900px) 100vw, 720px" />
+                    <Image
+                      src={v.photo}
+                      alt={it.alt ?? ""}
+                      width={v.w}
+                      height={v.h}
+                      sizes="(max-width: 900px) 100vw, 720px"
+                    />
                   )}
                 </div>
                 <div className="hm-channel-copy">
@@ -213,7 +275,10 @@ export async function Channels({ locale }: { locale: Locale }) {
                   <h3>{it.h}</h3>
                   <p>{it.p}</p>
                   {v.page && (
-                    <Link className="hm-more" href={productPath(v.page, locale)}>
+                    <Link
+                      className="hm-more"
+                      href={productPath(v.page, locale)}
+                    >
                       {c.more}
                       {ARROW}
                     </Link>
@@ -235,34 +300,43 @@ export async function Channels({ locale }: { locale: Locale }) {
  * Fijo a propósito, para que servidor y cliente pinten lo mismo.
  */
 const QR_ROWS = [
-  '111111101101001111111',
-  '100000100110101000001',
-  '101110101011001011101',
-  '101110100100101011101',
-  '101110101110001011101',
-  '100000100011101000001',
-  '111111101010101111111',
-  '000000001101100000000',
-  '110101110010011010110',
-  '011010001101100101101',
-  '101101110110101110010',
-  '010010001011010001011',
-  '110111101100111011100',
-  '000000001010010110101',
-  '111111100111001001110',
-  '100000101100110110011',
-  '101110100011101011100',
-  '101110101101010100111',
-  '101110100110011011010',
-  '100000101011100101101',
-  '111111101100111010110',
+  "111111101101001111111",
+  "100000100110101000001",
+  "101110101011001011101",
+  "101110100100101011101",
+  "101110101110001011101",
+  "100000100011101000001",
+  "111111101010101111111",
+  "000000001101100000000",
+  "110101110010011010110",
+  "011010001101100101101",
+  "101101110110101110010",
+  "010010001011010001011",
+  "110111101100111011100",
+  "000000001010010110101",
+  "111111100111001001110",
+  "100000101100110110011",
+  "101110100011101011100",
+  "101110101101010100111",
+  "101110100110011011010",
+  "100000101011100101101",
+  "111111101100111010110",
 ];
 
 function Qr() {
   return (
-    <svg className="hm-qr" viewBox="0 0 21 21" shapeRendering="crispEdges" aria-hidden>
+    <svg
+      className="hm-qr"
+      viewBox="0 0 21 21"
+      shapeRendering="crispEdges"
+      aria-hidden
+    >
       {QR_ROWS.flatMap((row, y) =>
-        [...row].map((bit, x) => (bit === '1' ? <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" /> : null)),
+        [...row].map((bit, x) =>
+          bit === "1" ? (
+            <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" />
+          ) : null,
+        ),
       )}
     </svg>
   );
@@ -274,9 +348,16 @@ export async function Ready({ locale }: { locale: Locale }) {
     Head & {
       lede: string;
       alt: string;
-      pass: { label: string; who: string; what: string; when: string; checks: string[]; scan: string };
+      pass: {
+        label: string;
+        who: string;
+        what: string;
+        when: string;
+        checks: string[];
+        scan: string;
+      };
     }
-  >('home.ready');
+  >("home.ready");
   return (
     <section className="hm-ready">
       <Waves at="top" />
@@ -289,7 +370,13 @@ export async function Ready({ locale }: { locale: Locale }) {
         </div>
         <div className="hm-ready-art reveal">
           <div className="hm-ready-photo">
-            <Image src="/assets/operacion-tiempo-real.jpg" alt={c.alt} width={1680} height={916} sizes="(max-width: 900px) 100vw, 640px" />
+            <Image
+              src="/assets/operacion-tiempo-real.jpg"
+              alt={c.alt}
+              width={1680}
+              height={916}
+              sizes="(max-width: 900px) 100vw, 640px"
+            />
           </div>
           <div className="hm-pass">
             <div className="hm-pass-main">
@@ -322,12 +409,12 @@ export async function Ready({ locale }: { locale: Locale }) {
 
 const CASES = {
   marinajets: {
-    logo: { src: '/casos/marinajets-logo.webp', w: 202, h: 168 },
-    photo: '/casos/marinajets-flota.webp',
+    logo: { src: "/casos/marinajets-logo.webp", w: 202, h: 168 },
+    photo: "/casos/marinajets-flota.webp",
   },
   moraira: {
-    logo: { src: '/logos/morairaboatsadventures.webp', w: 338, h: 192 },
-    photo: '/casos/moraira-cueva.webp',
+    logo: { src: "/logos/morairaboatsadventures.webp", w: 338, h: 192 },
+    photo: "/casos/moraira-cueva.webp",
   },
 } as const;
 
@@ -338,9 +425,14 @@ export async function Proof({ locale }: { locale: Locale }) {
       stats: { k: string; h: string }[];
       note: string;
       caseCta: string;
-      cases: { key: keyof typeof CASES; name: string; line: string; photoAlt: string }[];
+      cases: {
+        key: keyof typeof CASES;
+        name: string;
+        line: string;
+        photoAlt: string;
+      }[];
     }
-  >('home.proof');
+  >("home.proof");
   return (
     <section id="resultados" className="hm-sec hm-proof">
       <div className="container">
@@ -360,11 +452,27 @@ export async function Proof({ locale }: { locale: Locale }) {
 
         <div className="hm-cases">
           {c.cases.map((cs) => (
-            <Link key={cs.key} href={`/${locale}/${localizedSlug(cs.key, locale)}`} className="hm-case reveal">
+            <Link
+              key={cs.key}
+              href={`/${locale}/${localizedSlug(cs.key, locale)}`}
+              className="hm-case reveal"
+            >
               <div className="hm-case-photo">
-                <Image src={CASES[cs.key].photo} alt={cs.photoAlt} fill sizes="(max-width: 768px) 100vw, 600px" unoptimized />
+                <Image
+                  src={CASES[cs.key].photo}
+                  alt={cs.photoAlt}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 600px"
+                  unoptimized
+                />
                 <span className="hm-case-logo">
-                  <Image src={CASES[cs.key].logo.src} alt={cs.name} width={CASES[cs.key].logo.w} height={CASES[cs.key].logo.h} unoptimized />
+                  <Image
+                    src={CASES[cs.key].logo.src}
+                    alt={cs.name}
+                    width={CASES[cs.key].logo.w}
+                    height={CASES[cs.key].logo.h}
+                    unoptimized
+                  />
                 </span>
               </div>
               <div className="hm-case-body">
@@ -386,7 +494,9 @@ export async function Proof({ locale }: { locale: Locale }) {
 
 export async function Install({ locale }: { locale: Locale }) {
   const t = await getT(locale);
-  const c = t<Head & { steps: { h: string; p: string }[]; cta: string }>('home.install');
+  const c = t<Head & { steps: { h: string; p: string }[]; cta: string }>(
+    "home.install",
+  );
   return (
     <section id="implementacion" className="hm-sec">
       <div className="container hm-install">

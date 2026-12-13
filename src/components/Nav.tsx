@@ -56,7 +56,8 @@ export default function Nav() {
         // Fondo sólido al hacer scroll, sin desenfoque: el manual de marca
         // descarta el efecto cristal.
         transition: 'background .25s ease, border-color .25s ease',
-        background: scrolled || open ? 'var(--bg)' : 'transparent',
+        // Siempre sólida: el hero de la home es navy y el logo va en azul.
+        background: 'var(--bg)',
         borderBottom: scrolled || open ? '1px solid var(--line)' : '1px solid transparent',
       }}
     >

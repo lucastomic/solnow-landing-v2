@@ -34,10 +34,11 @@ a.hm-more:hover svg, .hm-case:hover .hm-more svg { transform: translateX(3px); }
 @keyframes hm-drift { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .hm-waves svg { animation: none; } .hm-sea-water { transition: none; } }
 
-/* ── Hero: cielo arriba, el mar entra por abajo ─────────────── */
-.hm-hero { --sky: #dcebf5; }
-.hm-hero > .hm-waves { color: var(--ink); }
-.hm-hero { position: relative; padding: 104px 0 clamp(96px, 11vw, 176px); overflow: hidden; background: var(--sky); }
+/* ── Hero: en el mar (navy de marca); la página sale a la superficie ─────────────── */
+.hm-hero { position: relative; padding: 104px 0 clamp(96px, 11vw, 176px); overflow: hidden; background: var(--ink); color: var(--ink-fg); }
+.hm-hero .h-display { color: var(--ink-fg); }
+.hm-hero em.serif { color: var(--accent-2); }
+.hm-logos-strip { padding: 4px 0 44px; }
 .hm-hero-grid {
   display: grid;
   grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
@@ -55,7 +56,7 @@ a.hm-more:hover svg, .hm-case:hover .hm-more svg { transform: translateX(3px); }
   font-size: clamp(21px, 2.1vw, 30px);
   line-height: 1.2;
   letter-spacing: -0.015em;
-  color: var(--fg-2);
+  color: var(--ink-fg-2);
 }
 .hm-hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
 /* La imagen se sale del contenedor por la derecha: es lo primero que se ve. */
@@ -64,8 +65,7 @@ a.hm-more:hover svg, .hm-case:hover .hm-more svg { transform: translateX(3px); }
 
 .hm-logos {
   display: flex; align-items: center; gap: 40px;
-  margin-top: 40px; padding-top: 28px;
-  border-top: 1px solid rgba(8, 57, 84, .14);
+  margin-top: 0; padding-top: 28px;
 }
 .hm-logos-label {
   flex: none;
@@ -91,7 +91,7 @@ a.hm-more:hover svg, .hm-case:hover .hm-more svg { transform: translateX(3px); }
 /* Velo de navy para que el titular se lea sobre la foto. */
 .hm-band::after {
   content: ""; position: absolute; inset: 0;
-  background: linear-gradient(0deg, var(--ink), rgba(8, 57, 84, .82) 22%, rgba(8, 57, 84, .28) 62%, rgba(8, 57, 84, .2) 80%, var(--ink));
+  background: linear-gradient(0deg, var(--ink), rgba(8, 57, 84, .82) 22%, rgba(8, 57, 84, .28) 62%, rgba(8, 57, 84, .12));
 }
 .hm-band .container { position: relative; z-index: 1; }
 .hm-band h2 {
@@ -102,7 +102,7 @@ a.hm-more:hover svg, .hm-case:hover .hm-more svg { transform: translateX(3px); }
   color: var(--ink-fg);
   text-wrap: balance;
 }
-.hm-band em.serif { color: #9cc7e6; }
+.hm-band em.serif { color: var(--accent-2); }
 
 /* ── Canales: imagen grande y una frase, alternando lado ────── */
 .hm-channels { display: grid; gap: clamp(56px, 8vw, 120px); }
@@ -152,7 +152,7 @@ a.hm-more:hover svg, .hm-case:hover .hm-more svg { transform: translateX(3px); }
   align-items: center;
 }
 .hm-ready .h-1 { margin: 0 0 24px; color: var(--ink-fg); }
-.hm-ready em.serif { color: #9cc7e6; }
+.hm-ready em.serif { color: var(--accent-2); }
 .hm-ready .lede { color: var(--ink-fg-2); max-width: 34ch; }
 .hm-ready-art { position: relative; padding-bottom: 72px; }
 .hm-ready-photo { border-radius: var(--radius-xl); overflow: hidden; }
@@ -287,7 +287,7 @@ a.hm-more:hover svg, .hm-case:hover .hm-more svg { transform: translateX(3px); }
 .hm-story .tour-story-step li, .hm-story .tour-story-block li { color: var(--ink-fg-2) !important; }
 .hm-story .tour-story-step strong, .hm-story .tour-story-block strong { color: var(--ink-fg); }
 .hm-story .lede { color: var(--ink-fg-2); }
-.hm-story .flow-graph-stage > svg { --line: rgba(255, 255, 255, .4); --accent: #8fd0f5; --muted-2: rgba(255, 255, 255, .55); }
+.hm-story .flow-graph-stage > svg { --line: rgba(255, 255, 255, .4); --accent: var(--accent-2); --muted-2: rgba(255, 255, 255, .55); }
 .hm-story .flow-node { --bg: #fff; --line: transparent; }
 .hm-story .flow-band-label { color: var(--ink-muted); }
 .hm-story .flow-hub { background: #fff; box-shadow: 0 0 0 9px #fff, 0 0 0 15px rgba(255, 255, 255, .16); }
