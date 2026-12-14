@@ -40,7 +40,10 @@ a.hm-more:hover svg, .hm-case:hover .hm-more svg { transform: translateX(3px); }
 /* Degradado con los tres azules de marca: azul claro arriba a la derecha,
    navy abajo (decisión de Lucas, 13-dic-2026; el manual pedía color plano). */
 .hm-hero-block {
-  position: absolute; top: 0; right: 0; bottom: 0; width: 40%;
+  position: absolute; top: 0; right: 0; bottom: 0;
+  /* El borde izquierdo se ancla al centro de la página, no al ancho de la
+     ventana: en pantallas grandes el bloque no se aleja del texto. */
+  left: min(60%, calc(50% + 140px));
   background: linear-gradient(205deg, var(--accent-2) 0%, var(--accent) 42%, var(--ink) 100%);
 }
 /* «Pedir demo» del hero en ámbar claro con texto navy (4,8:1). */
@@ -54,7 +57,7 @@ a.hm-more:hover svg, .hm-case:hover .hm-more svg { transform: translateX(3px); }
 .hm-hero-proof { margin: 0; max-width: 44ch; font-size: 15px; line-height: 1.45; color: var(--fg-2); }
 .hm-hero-proof strong { font-weight: 600; color: var(--fg); }
 .hm-hero-proof small { display: block; margin-top: 2px; font-size: 13px; opacity: .8; }
-.hm-hero-mock { position: absolute; z-index: 2; top: 112px; right: 3.5%; width: var(--mock); }
+.hm-hero-mock { position: absolute; z-index: 2; top: 112px; left: min(calc(60% - 108px), calc(50% + 32px)); width: var(--mock); }
 .hm-hero-mock img { display: block; width: 100%; height: auto; }
 
 .hm-logos-strip { padding: 8px 0 56px; }
@@ -292,7 +295,7 @@ a.hm-more:hover svg, .hm-case:hover .hm-more svg { transform: translateX(3px); }
   .hm-hero-row { min-height: 0; padding-top: 40px; padding-bottom: 8px; }
   .hm-hero-copy { width: 100%; }
   /* En móvil, sin bloque azul: el mock va sobre el fondo de la página. */
-  .hm-hero-mock { position: relative; top: 0; right: 0; width: 100%; padding: 8px 8px 16px; box-sizing: border-box; }
+  .hm-hero-mock { position: relative; top: 0; left: 0; width: 100%; padding: 8px 8px 16px; box-sizing: border-box; }
   .hm-hero-block { display: none; }
   .hm-channel, .hm-channel:nth-child(even) { grid-template-columns: 1fr; gap: 24px; }
   .hm-channel:nth-child(even) .hm-channel-art { order: 0; }
