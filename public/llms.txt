@@ -27,7 +27,7 @@ A fixed fee per base, from €99 a month, plus a fee per channel: 0% on what the
 
 ## By activity
 
-- [Jet ski rental software](https://www.solnow.io/en/jet-ski-rental-software): Jet ski rental software for high-volume operators: online and WhatsApp bookings, contracts signed on the customer's phone, walk-in POS and a live view of every craft.
+- [Jet ski rental software](https://www.solnow.io/en/jet-ski-rental-software): Jet ski rental software for high-volume operators: every craft on one calendar, walk-in sales at the desk, contracts and waivers signed on the customer's phone, several bases.
 - [Parasailing booking software](https://www.solnow.io/en/parasailing-booking-software): Parasailing booking and ticketing software: sell seats per flight by boat capacity, collect waivers before the dock and rebook weather-cancelled flights in one go.
 - [Jet ski booking software in the Canary Islands](https://www.solnow.io/en/jet-ski-booking-software-canary-islands): Booking and operations software for jet ski rental in the Canary Islands: run Tenerife, Gran Canaria, Lanzarote and Fuerteventura with WhatsApp AI, a digital front desk and multi-base.
 - [Kayak and paddle board rental software](https://www.solnow.io/en/kayak-paddle-board-rental-software): What kayak and SUP rental software has to do: hourly stock per board and boat, online payment, waivers signed before the beach, and fast walk-up sales at the stand.
@@ -37,11 +37,11 @@ A fixed fee per base, from €99 a month, plus a fee per channel: 0% on what the
 
 ## Comparisons
 
-- [FareHarbor: an alternative for jet ski rental](https://www.solnow.io/en/fareharbor-alternative-watersports): If you rent jet skis or boats with walk-ins, several bases and WhatsApp enquiries, here is what it leaves out and what to use instead.
+- [FareHarbor alternatives for jet ski rental](https://www.solnow.io/en/fareharbor-alternative-watersports): If you rent jet skis or boats with walk-ins, several bases and WhatsApp enquiries, here is what it leaves out and what to use instead.
 - [TuriTop: an alternative for jet ski operators](https://www.solnow.io/en/turitop-alternative-watersports): Why moving from an online booking system to an operating system that covers the front desk, live operation and after-sales.
 - [FareHarbor vs Solnow](https://www.solnow.io/en/fareharbor-vs-solnow): Side-by-side comparison: booking fees, POS & walk-in check-in, WhatsApp AI agent, fleet management and OTA integrations.
 - [TuriTop vs Solnow](https://www.solnow.io/en/turitop-vs-solnow): TuriTop vs Solnow compared for jet ski operators: bookings, walk-in, live operation, sector paperwork, multi-base and pricing.
-- [Best booking software for water activities](https://www.solnow.io/en/best-watersports-booking-software): Solnow, FareHarbor, TuriTop, Bookeo and Regiondo compared for rental operators: walk-in sales, live fleet control, WhatsApp bookings and multi-base.
+- [Best jet ski and watersports booking software](https://www.solnow.io/en/best-watersports-booking-software): Solnow, FareHarbor, Bókun, Checkfront, Booqable, Peek Pro, WaveRez, TuriTop, Bookeo and Regiondo compared for rental operators: walk-ins, fleet, contracts, several bases and price.
 
 ## Customer stories
 
@@ -52,7 +52,7 @@ A fixed fee per base, from €99 a month, plus a fee per channel: 0% on what the
 
 - [Guides and templates for watersports rental businesses](https://www.solnow.io/en/guides): Every Solnow guide for watersports operators: downloadable contract and waiver templates, software by activity, business plans, comparisons with FareHarbor and Turitop, and case studies.
 - [How to digitize the front desk (walk-in) in jet ski rental](https://www.solnow.io/en/digitize-jet-ski-rental-front-desk): How to digitize the front desk (walk-in) step by step: registration, payment, contract and signature in minutes, no paper or queues.
-- [How to manage several jet ski bases without losing control](https://www.solnow.io/en/multi-base-jet-ski-management): Multi-base management for jet ski rental: availability, till, contracts and operation of all your bases on a single screen, in real time and from your phone too.
+- [Multi-location jet ski rental: how to run several bases without losing control](https://www.solnow.io/en/multi-base-jet-ski-management): Run several jet ski bases in one system: one calendar and price list, a cash register per sales point, contracts on every booking and staff limited to their base. €99/mo per extra base.
 - [How to answer bookings on WhatsApp 24/7 without hiring more staff](https://www.solnow.io/en/whatsapp-booking-jet-ski): An AI agent that closes bookings on WhatsApp 24/7, connected to your availability, pricing and fleet.
 - [How to eliminate paperwork in peak season of nautical rental](https://www.solnow.io/en/eliminate-paperwork-boat-rental): How to eliminate paperwork with digital contracts and e-signature that come out on their own.
 - [Jet ski rental contract template (free download)](https://www.solnow.io/en/jet-ski-rental-contract-template): Download a free jet ski rental contract template and learn which clauses it must include to protect you: deposit, insurance, minors and data.

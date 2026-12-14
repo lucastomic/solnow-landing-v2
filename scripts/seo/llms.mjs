@@ -55,17 +55,14 @@ const SENTENCE = {
 const FULL = new Set(['marinajets', 'moraira', 'pricing']);
 
 /**
- * La descripción de la comparativa nombra a Solnow el último. Aquí va la misma
- * frase con Solnow delante: mismo contenido, otro orden. Si la descripción de
- * la página cambia, el script falla para que se revise a mano.
+ * Descripción reescrita a mano cuando la de la página no sirve tal cual (por
+ * ejemplo, para nombrar a Solnow delante): `source` es la descripción de la
+ * página y `text` lo que sale en llms.txt. Si la descripción de la página
+ * cambia, el script falla para que se revise a mano.
+ *
+ * Vacío desde diciembre de 2026: la comparativa ya nombra a Solnow la primera.
  */
-const REORDERED = {
-  mejoresSoftware: {
-    source:
-      'FareHarbor, TuriTop, Bookeo, Regiondo and Solnow compared for rental operators: walk-in sales, live fleet control, WhatsApp bookings and multi-base. Who each one fits.',
-    text: 'Solnow, FareHarbor, TuriTop, Bookeo and Regiondo compared for rental operators: walk-in sales, live fleet control, WhatsApp bookings and multi-base.',
-  },
-};
+const REORDERED = {};
 
 const sentences = (text) => text.trim().split(/(?<=[.!?])\s+(?=[A-Z0-9¿¡ÁÉÍÓÚÑ])/u);
 const stripBrand = (title) => title.replace(/\s+[|—–-]\s+Solnow$/u, '').trim();
