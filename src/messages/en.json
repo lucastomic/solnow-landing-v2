@@ -1587,7 +1587,7 @@
         {
           "h": "1. Introduction",
           "p": [
-            "Solnow, operated by Solnow Technology, S.L., is a platform for the centralized management of boat rental companies. By accessing or using the Service, you agree to be bound by these Terms and Conditions. If you do not agree with any of them, you must not use the platform."
+            "Solnow, operated by Solnow Technology, S.L., is software for water-activity operators (jet ski and boat rental, parasailing and similar) to manage their bookings, payments, contracts and daily operation. By accessing or using the Service, you agree to be bound by these Terms and Conditions. If you do not agree with any of them, you must not use the platform."
           ]
         },
         {
@@ -2720,16 +2720,16 @@
     },
     "fareharborAlt": {
       "meta": {
-        "title": "FareHarbor Alternative for Jet Ski & Watersports Rentals (2026)",
+        "title": "FareHarbor Alternatives for Jet Ski & Watersports Rentals (2026)",
         "description": "FareHarbor sells tours online well. If you rent jet skis or boats with walk-ins, several bases and WhatsApp enquiries, here is what it leaves out and what to use instead.",
         "ogTitle": "FareHarbor alternative for jet ski & watersports rentals"
       },
       "hero": {
         "eyebrow": "COMPARISON",
-        "h1": "FareHarbor: an alternative for jet ski rental",
+        "h1": "FareHarbor alternatives for jet ski rental",
         "lede": "If FareHarbor works for selling tours online but your day goes on walk-in customers, paper contracts, several bases and WhatsApp enquiries, the alternative is a rental-specific system like Solnow, which covers the booking and also the front desk, the contract and the fleet on the water. FareHarbor remains the better pick if most of your revenue comes through its affiliate and reseller network.",
-        "updated": "Updated · October 2026",
-        "readingTime": "7 min read"
+        "updated": "Updated · December 2026",
+        "readingTime": "5 min read"
       },
       "disclaimer": "Comparison for guidance only, based on public information as of June 2026. Third-party features and pricing may change; verify the current details on each tool's website.",
       "sections": [
@@ -2842,6 +2842,46 @@
           ]
         },
         {
+          "h": "Other alternatives operators look at",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Besides Solnow, these are the names that come up when a jet ski operator looks beyond FareHarbor. What we say about each comes from its own website as of December 2026."
+            },
+            {
+              "type": "list",
+              "items": [
+                "Checkfront: a booking platform for rentals and tours; its jet ski page lists $99 per month plus a 3% online booking fee.",
+                "Booqable: rental software for equipment businesses, with rental agreements and e-signature.",
+                "WaveRez: built only for water-based businesses; no monthly subscription and a 6% booking fee on online reservations.",
+                "Bókun: booking and channel management for experiences, strong on OTA distribution.",
+                "Peek Pro: booking software for tours and activities, with a page for jet ski operators."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "The full comparison is in the best jet ski and watersports booking software guide."
+            }
+          ]
+        },
+        {
+          "h": "What to check before you switch",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Walk-ins: does the front desk create the booking and take the payment in one step?",
+                "Contracts: is the rental agreement generated per booking and signed on the customer's phone, with a version for minors?",
+                "Fleet: is each craft on one shared calendar across the website, the desk and the OTAs?",
+                "Bases: can every base run in the same system with staff limited to theirs?",
+                "Weather: can you move or refund a whole departure at once?",
+                "Deposit: is it recorded on the contract, held on the card, or both? Solnow records it on the booking and the contract; it does not place a card hold.",
+                "Booking fee: who pays it, you or your customer, and is it shown to them on a separate line?"
+              ]
+            }
+          ]
+        },
+        {
           "h": "How to migrate from FareHarbor",
           "blocks": [
             {
@@ -2872,6 +2912,10 @@
         {
           "q": "How does the pricing differ?",
           "a": "FareHarbor usually charges commission per booking. Solnow charges a fixed fee per base and a per-channel rate: 0% on what your team sells, 1% on the AI agent and OTAs, and 3% on the website and on what the agent collects online, paid by your customer as a booking fee."
+        },
+        {
+          "q": "What are the alternatives to FareHarbor for a jet ski rental company?",
+          "a": "Solnow, if you need the front desk, contracts and several bases as well as online booking. Other names operators look at are Checkfront, Booqable, WaveRez, Bókun and Peek Pro; each fits a different kind of business, so compare them on walk-ins, contracts, fleet calendar and who pays the booking fee."
         }
       ],
       "related": [
@@ -3421,40 +3465,60 @@
     },
     "mejoresSoftware": {
       "meta": {
-        "title": "5 Best Watersports Booking Software in 2026 (Compared)",
-        "description": "FareHarbor, TuriTop, Bookeo, Regiondo and Solnow compared for rental operators: walk-in sales, live fleet control, WhatsApp bookings and multi-base. Who each one fits.",
-        "ogTitle": "5 Best Watersports Booking Software in 2026"
+        "title": "Best Jet Ski & Watersports Booking Software (2026): 10 Compared",
+        "description": "Solnow, FareHarbor, Bókun, Checkfront, Booqable, Peek Pro, WaveRez, TuriTop, Bookeo and Regiondo compared for rental operators: walk-ins, fleet, contracts, several bases and price.",
+        "ogTitle": "Best jet ski and watersports booking software in 2026"
       },
       "itemList": [
         {
-          "name": "FareHarbor",
+          "name": "Solnow",
           "section": 2
         },
         {
-          "name": "TuriTop",
+          "name": "FareHarbor",
           "section": 3
         },
         {
-          "name": "Bookeo",
+          "name": "Bókun",
           "section": 4
+        },
+        {
+          "name": "Checkfront",
+          "section": 5
+        },
+        {
+          "name": "Booqable",
+          "section": 6
+        },
+        {
+          "name": "Peek Pro",
+          "section": 7
+        },
+        {
+          "name": "WaveRez",
+          "section": 8
+        },
+        {
+          "name": "TuriTop",
+          "section": 9
+        },
+        {
+          "name": "Bookeo",
+          "section": 10
         },
         {
           "name": "Regiondo",
-          "section": 4
-        },
-        {
-          "name": "Solnow",
-          "section": 5
+          "section": 10
         }
       ],
       "hero": {
         "eyebrow": "COMPARISON",
-        "h1": "Best booking software for water activities",
-        "lede": "Short answer: if you sell tours through resellers and affiliates, FareHarbor; if you only need online booking on your website, TuriTop, Bookeo or Regiondo; if you run a rental fleet with walk-in customers, several bases and bookings arriving on WhatsApp, Solnow, because it also runs the front desk and the operation on the water. Below: the criteria, where each tool fits and a side-by-side table.",
-        "updated": "Updated · October 2026",
-        "readingTime": "9 min read"
+        "h1": "Best jet ski and watersports booking software",
+        "lede": "Short answer: if you run a rental fleet with walk-in customers, several bases and bookings arriving on WhatsApp, Solnow, because it also runs the front desk, the contracts and the operation on the water. If most of your sales come through resellers and OTAs, FareHarbor and Bókun are built around distribution. If you only need online booking on your own website, a general booking engine does it. Below: the criteria, ten tools one by one and a side-by-side table.",
+        "updated": "Updated · December 2026",
+        "readingTime": "6 min read"
       },
-      "disclaimer": "Comparison for guidance only, based on public information as of June 2026. Third-party features and pricing may change; verify the current details on each tool's website.",
+      "disclaimer": "Comparison for guidance only. What we say about other tools comes from each vendor's own website as of December 2026; features and pricing change, so check the current details with each vendor.",
       "sections": [
         {
           "h": "How we chose",
@@ -3477,11 +3541,69 @@
           ]
         },
         {
+          "h": "Solnow",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Software for high-volume watercraft rental: jet skis, boats, parasailing and similar. It sells on your website, on WhatsApp with an AI agent, at the front desk with a POS, at a self-service kiosk and through OTAs, all from one calendar. Then it covers what happens after the sale: the contract signed on the customer's phone, QR check-in, riders assigned to craft and guides, and several bases in one system."
+            },
+            {
+              "type": "p",
+              "text": "Pricing is public: from €99 per month for one base, and a rate per channel of 0% on what your team sells, 1% on the AI agent and OTAs and 3% on website bookings and on what the AI agent collects online, paid by the customer as a booking fee."
+            }
+          ]
+        },
+        {
           "h": "FareHarbor",
           "blocks": [
             {
               "type": "p",
               "text": "A mature booking engine, strong in distribution and affiliate network. A good option if your business lives off selling and distributing third-party tours. For a watercraft fleet it falls short on walk-in, live operation and sector paperwork."
+            }
+          ]
+        },
+        {
+          "h": "Bókun",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Booking and channel management for experiences. Its strength is distribution: Viator, GetYourGuide and its own marketplace. Its plans run from $0 to $499 per month plus a 1–1.5% booking fee."
+            }
+          ]
+        },
+        {
+          "h": "Checkfront",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "A booking platform for rentals and tours. Its jet ski page describes a fleet shared across rentals and guided tours, digital waivers and OTA connections, and lists $99 per month plus a 3% online booking fee."
+            }
+          ]
+        },
+        {
+          "h": "Booqable",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Rental software for equipment businesses. Its jet ski page describes online bookings and payments, rental agreements with e-signature, and pickups and returns handled from a mobile app."
+            }
+          ]
+        },
+        {
+          "h": "Peek Pro",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Booking software for tours and activities, with a page for jet ski operators: inventory tracking, real-time availability and iOS and Android apps that also work offline."
+            }
+          ]
+        },
+        {
+          "h": "WaveRez",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Booking software built only for water-based businesses: boat and jet ski rentals, charters, parasailing and water tours. Its site states no monthly subscription, a 6% booking fee on online reservations that is usually paid by the customer, and setup from $300."
             }
           ]
         },
@@ -3504,90 +3626,96 @@
           ]
         },
         {
-          "h": "Solnow",
-          "blocks": [
-            {
-              "type": "p",
-              "text": "An operating system for high-volume watercraft rental: WhatsApp sales with AI, front desk (POS + kiosk), live multi-base operation and after-sales (logbook, reviews, CRM). Built for jet ski operators with volume, with a fee per base and a per-channel rate: 0% at the front desk."
-            }
-          ]
-        },
-        {
           "h": "Comparison summary",
           "blocks": [
             {
               "type": "table",
               "columns": [
+                "Solnow",
                 "FareHarbor",
                 "TuriTop",
-                "Bookeo/Regiondo",
-                "Solnow"
+                "Bookeo/Regiondo"
               ],
-              "highlightCol": 3,
+              "highlightCol": 0,
               "rows": [
                 {
                   "label": "Type",
                   "cells": [
+                    "Watercraft operating system",
                     "Tours engine",
                     "Online bookings",
-                    "Generic engine",
-                    "Watercraft operating system"
+                    "Generic engine"
                   ]
                 },
                 {
                   "label": "Walk-in / front desk",
                   "cells": [
+                    "POS + kiosk",
                     "Manual",
                     "Manual",
-                    "Manual",
-                    "POS + kiosk"
+                    "Manual"
                   ]
                 },
                 {
                   "label": "Live operation",
                   "cells": [
+                    "Yes (QR + dashboard)",
                     "No",
                     "No",
-                    "No",
-                    "Yes (QR + dashboard)"
+                    "No"
                   ]
                 },
                 {
                   "label": "AI on WhatsApp",
                   "cells": [
+                    "Yes",
                     "No",
                     "No",
-                    "No",
-                    "Yes"
+                    "No"
                   ]
                 },
                 {
                   "label": "Nautical vertical",
                   "cells": [
+                    "Yes",
                     "No",
                     "No",
-                    "No",
-                    "Yes"
+                    "No"
                   ]
                 },
                 {
                   "label": "Multi-base",
                   "cells": [
+                    "Real",
                     "Partial",
                     "Limited",
-                    "Partial",
-                    "Real"
+                    "Partial"
                   ]
                 },
                 {
                   "label": "Best for",
                   "cells": [
+                    "Operating your watercraft fleet",
                     "Distributing tours",
                     "Selling on your site",
-                    "Multichannel slots",
-                    "Operating your watercraft fleet"
+                    "Multichannel slots"
                   ]
                 }
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Which one fits your situation",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Lots of walk-in customers: you need a POS that creates the booking and takes the payment in one step, and ideally a kiosk for peak hours. Solnow has both, and what your team sells at the desk carries 0%.",
+                "Several bases: you need one calendar and one set of prices for all of them, with each employee limited to their base. In Solnow every extra base is €99 per month.",
+                "Bookings arriving on WhatsApp: you need answers with real availability at any hour. Solnow's AI agent gives the price, confirms the slot and sends the payment link in the same chat.",
+                "Most sales through OTAs and resellers: look for strong channel management. Solnow syncs GetYourGuide, Viator and OCTO-compatible OTAs; FareHarbor and Bókun are built around distribution.",
+                "A small fleet that only needs online booking: a general booking engine is enough."
               ]
             }
           ]
@@ -3623,6 +3751,14 @@
         {
           "q": "How much do these software cost?",
           "a": "It varies by model: commission per booking, fee or plan. Solnow charges a fixed fee per base and a per-channel rate: 0% on what your team sells, 1% on the AI agent and OTAs, and 3% on the website and on what the agent collects online, paid by your customer as a booking fee. No per-conversation charge."
+        },
+        {
+          "q": "What is the best jet ski rental software?",
+          "a": "For a jet ski operator with volume, walk-in customers and more than one base, Solnow: it sells on every channel from one calendar and also handles the front desk, the contracts and boarding. Operators who mostly sell through resellers tend to look at FareHarbor or Bókun, and small fleets that only need online booking at a general booking engine."
+        },
+        {
+          "q": "Which booking software works best with lots of walk-in customers?",
+          "a": "One with a real front-desk POS, not only an online checkout. In Solnow a walk-in is sold in one step, the customer signs on their own phone from a QR code, and a self-service kiosk takes the queue at peak hours."
         }
       ],
       "related": [
@@ -3652,14 +3788,14 @@
     "software": {
       "meta": {
         "title": "Jet Ski Rental Software: Bookings, Contracts & POS | Solnow",
-        "description": "Jet ski rental software for high-volume operators: online and WhatsApp bookings, contracts signed on the customer's phone, walk-in POS and a live view of every craft.",
+        "description": "Jet ski rental software for high-volume operators: every craft on one calendar, walk-in sales at the desk, contracts and waivers signed on the customer's phone, several bases. From €99/mo.",
         "ogTitle": "Jet ski rental software: the 2026 checklist"
       },
       "hero": {
         "eyebrow": "PRODUCT · SOFTWARE",
         "h1": "Jet ski rental software",
         "lede": "Jet ski rental software takes the booking, gets the rental contract signed and the payment collected, and then tracks every craft from boarding to return, across all your bases. If yours only does the first part, the walk-in queue, the paperwork and the late returns still run on paper. Below: the 8-point checklist and how to choose.",
-        "updated": "Updated · October 2026",
+        "updated": "Updated · December 2026",
         "readingTime": "8 min read"
       },
       "sections": [
@@ -3691,6 +3827,46 @@
                 "Integrations with nautical OTAs (Viator, GetYourGuide) and payments (Stripe).",
                 "Logbook and after-sales: reviews and customer profile."
               ]
+            }
+          ]
+        },
+        {
+          "h": "What Solnow does for a jet ski rental, point by point",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Every craft on one calendar. You register each jet ski once and group identical ones into fleets. The website, WhatsApp, the front desk, the kiosk and the OTAs all sell from the same availability, so a ski is never sold twice.",
+                "Guides counted as capacity. Solnow counts how many guides work each day and how many skis each one leads, and does not sell more departures than they can take out.",
+                "Groups priced automatically. The booking engine works out how many skis a group needs and what they cost depending on how many people ride each one.",
+                "Walk-in customers sold in one step. At the front desk the booking and the payment are created together. Each employee opens and closes their own cash shift, and the system calculates the difference at closing.",
+                "Contracts and waivers signed on the phone. You write your rental agreement once and each booking generates it filled in, with a separate version for minors signed by their guardian. Every rider signs before arriving, on their own phone, without creating an account.",
+                "Boarding by QR scan. Each rider moves through the steps you define (arrival, life jacket, boarding, return) with no paper lists. To record which ski a customer takes, staff take a photo and Solnow suggests the craft.",
+                "Riders assigned to skis and guides. On the departure page you spread riders across skis and guides, and it warns you if a ski is over capacity or a guide is on two departures at once.",
+                "Bad weather handled in one go. If you cancel a departure because of the weather, you move or refund all its bookings at once, and each customer can pick another date or a refund from their phone.",
+                "Deposit and conditions set once. The deposit, the advance payment, fuel and licence requirements are set once for the company and applied to every booking; the deposit amount is printed on each contract.",
+                "Several bases in one system. Every base shares the same system and each employee sees only theirs.",
+                "OTAs synced. GetYourGuide, Viator and any OTA that supports the OCTO standard sell your real seats, and their bookings arrive and cancel on their own.",
+                "The Spanish rental logbook, filled in by itself. For operators in Spain, the logbook required by the jet ski and boat rental regulations fills in with each scanned boarding and downloads as a PDF."
+              ]
+            },
+            {
+              "type": "callout",
+              "tone": "info",
+              "text": "What Solnow does not do: it does not place a hold on the customer's card for the deposit. The deposit amount is recorded on the booking and on the contract, and you collect it your usual way."
+            }
+          ]
+        },
+        {
+          "h": "What it costs",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Solnow publishes its prices. Despegue is €99 per month for one base with the booking engine and the AI agent on WhatsApp. Escalar is €199 per month and adds the front-desk POS, kiosks, OTAs, partners and several bases, at €99 per month for each additional base."
+            },
+            {
+              "type": "p",
+              "text": "On top of the fixed fee there is a rate per channel: 0% on what your team sells at the front desk, by phone or on WhatsApp; 1% on what the AI agent, the OTAs and a kiosk at your base sell; and 3% on website bookings and on what the AI agent collects online, which your customer pays as a booking fee shown on a separate line. There is no minimum, no fee per kiosk and no charge per conversation."
             }
           ]
         },
@@ -3753,6 +3929,10 @@
               "text": "Solnow is the operating system for high-volume watercraft rental companies: it digitizes sales, paperwork, real-time operation and after-sales in a single multi-base platform. A fixed fee per base and a per-channel rate: what your team sells, at 0%."
             },
             {
+              "type": "p",
+              "text": "To see it next to the other tools operators usually shortlist, read the comparison of the best jet ski and watersports booking software."
+            },
+            {
               "type": "callout",
               "tone": "accent",
               "text": "Others help you take bookings. Solnow helps you sell and operate."
@@ -3775,11 +3955,23 @@
         },
         {
           "q": "How much does jet ski rental software cost?",
-          "a": "It depends on the model. Solnow charges a fixed fee per base and a per-channel rate: 0% on what your team sells, 1% on the AI agent and OTAs, and 3% on the website and on what the agent collects online, paid by your customer as a booking fee. No per-conversation charge."
+          "a": "It depends on the model: a monthly fee, a commission per booking, or both. Solnow charges from €99 per month for one base (€199 per month with front-desk POS, kiosks and several bases, plus €99 per additional base) and a rate per channel: 0% on what your team sells, 1% on the AI agent, OTAs and a kiosk at your base, and 3% on website bookings and on what the AI agent collects online, paid by your customer as a booking fee. No per-conversation charge."
         },
         {
           "q": "Can I migrate from Excel?",
           "a": "Yes. With Solnow we migrate customers, historical bookings and configuration from Excel, Google Calendar or other software, with no data loss and no downtime."
+        },
+        {
+          "q": "Does Solnow handle walk-in customers?",
+          "a": "Yes. At the front desk a walk-in is sold in one step: the booking and the payment are created together and the customer signs the contract on their own phone from a QR code. On the Escalar plan a self-service kiosk also lets the customer choose, pay by card and get their QR code without going to the desk."
+        },
+        {
+          "q": "Does it handle security deposits?",
+          "a": "You set the deposit amount once and it appears on every booking and contract. Solnow does not place a hold on the customer's card for the deposit."
+        },
+        {
+          "q": "Can each jet ski be tracked individually?",
+          "a": "Yes. Each craft is registered once, belongs to a fleet and is sold from one shared calendar. At boarding, staff record which ski each customer takes, and for operators in Spain the rental logbook fills in from those scans."
         }
       ],
       "related": [
@@ -3794,6 +3986,10 @@
         {
           "label": "Eliminate paperwork in peak season",
           "slug": "eliminar-papeleo-alquiler-nautico"
+        },
+        {
+          "label": "Best jet ski and watersports booking software",
+          "slug": "mejores-software-reservas-actividades-acuaticas"
         }
       ],
       "cta": {
@@ -3930,16 +4126,16 @@
     },
     "multibase": {
       "meta": {
-        "title": "How to manage several jet ski bases without losing control — Solnow",
-        "description": "Multi-base management for jet ski rental: availability, till, contracts and operation of all your bases on a single screen, in real time and from your phone too.",
-        "ogTitle": "How to manage several jet ski bases without losing control"
+        "title": "Multi-Location Jet Ski Rental Software: Fleet, Contracts, Front Desk | Solnow",
+        "description": "Run several jet ski bases in one system: one calendar and price list, a cash register per sales point, contracts on every booking and staff limited to their base. €99/mo per extra base.",
+        "ogTitle": "Multi-location jet ski rental software"
       },
       "hero": {
         "eyebrow": "GUIDE · MULTI-BASE",
-        "h1": "How to manage several jet ski bases without losing control",
-        "lede": "When you grow to two, three or more bases, the chaos multiplies: each point with its own Excel, its own till and its own criteria. Here's how to run a distributed fleet without living on the phone.",
-        "updated": "Updated · June 2026",
-        "readingTime": "7 min read"
+        "h1": "Multi-location jet ski rental: how to run several bases without losing control",
+        "lede": "When you grow to two, three or more bases, the chaos multiplies: each point with its own Excel, its own till and its own criteria. Here is what multi-location software has to do, and how Solnow runs every base, its sales points, its contracts and its staff in one system.",
+        "updated": "Updated · December 2026",
+        "readingTime": "5 min read"
       },
       "sections": [
         {
@@ -3982,6 +4178,24 @@
                 "Turn on automatic alerts for delays and incidents.",
                 "Give role- and base-based permissions to your team.",
                 "Compare performance across bases with unified reporting."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "How Solnow handles several locations",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "One system for every base. All your bases live in the same account, and each employee sees only theirs.",
+                "One calendar across channels. The website, WhatsApp, the front desk, the kiosk and the OTAs sell from the same availability at every base.",
+                "Several sales points per base. With more than one hut at the same base, each sells its own catalogue with its own cash register, and you compare how each one is doing.",
+                "A cash shift per employee. Each one opens with their starting cash and closes by counting it; the system calculates the difference.",
+                "Contracts on every booking. The rental agreement is generated filled in with the booking's data and signed on the customer's phone, with a separate version for minors.",
+                "Deposit set once. The deposit amount is defined for the company and printed on each contract. Solnow does not place a card hold for it.",
+                "A base switched off in one step. You can turn off an activity or a whole base on every channel at once without losing the bookings it already has.",
+                "Price per base. On the Escalar plan the first base is €199 per month and each additional base €99 per month."
               ]
             }
           ]
@@ -4030,6 +4244,10 @@
         {
           "q": "How does Solnow solve it?",
           "a": "With real multi-base management: availability, till, contracts and live operation of all your bases on one screen. We'll show you with your real operation."
+        },
+        {
+          "q": "Is there software to manage a jet ski rental fleet across several locations, with contracts and deposits?",
+          "a": "Yes. Solnow runs every base in one system: a shared calendar, a cash register per sales point, a rental contract generated for each booking and signed on the customer's phone, and the deposit amount recorded on the booking and the contract. It does not place a hold on the customer's card. Each additional base is €99 per month on the Escalar plan."
         }
       ],
       "related": [

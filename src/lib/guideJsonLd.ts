@@ -1,5 +1,10 @@
 import { SITE_URL, localeMeta, type Locale } from '@/i18n/config';
 import { localizedSlugFromSlug, type GuideContent } from '@/content/guides';
+import LASTMOD from '@/content/seo/lastmod.json';
+
+// Misma fuente que el sitemap (`npm run seo:lastmod`). Respaldo: la fecha fija de antes.
+const LASTMOD_PAGES: Record<string, string> = LASTMOD.pages;
+const DATE_MODIFIED_FALLBACK = '2026-07-14';
 
 /**
  * Builds the per-page JSON-LD @graph for a resource guide:
@@ -8,6 +13,7 @@ import { localizedSlugFromSlug, type GuideContent } from '@/content/guides';
  */
 export function buildGuideJsonLd(content: GuideContent, locale: Locale, slug: string) {
   const url = `${SITE_URL}/${locale}/${localizedSlugFromSlug(slug, locale)}`;
+  const dateModified = LASTMOD_PAGES[`/${locale}/${localizedSlugFromSlug(slug, locale)}`] ?? DATE_MODIFIED_FALLBACK;
   const inLanguage = localeMeta[locale].hreflang;
 
   const graph: Record<string, unknown>[] = [
@@ -20,7 +26,7 @@ export function buildGuideJsonLd(content: GuideContent, locale: Locale, slug: st
       inLanguage,
       mainEntityOfPage: url,
       datePublished: '2026-06-24',
-      dateModified: '2026-07-14',
+      dateModified,
       author: content.author
         ? {
             '@type': 'Person',

@@ -2,9 +2,20 @@ import 'server-only';
 import type { Locale } from './config';
 import { createTranslator, type Translate } from './resolve';
 
+type Es = typeof import('@/messages/es.json');
+
+/**
+ * Lo que se le exige a `en.json`: todo lo de `es.json` con el mismo tipo, salvo
+ * el cuerpo de cada guía, del que solo se exige que exista. `getGuide` lo lee
+ * como `GuideContent`, y una guía puede ordenar sus bloques de otra forma en
+ * cada idioma (una lista y un aviso en la misma sección, por ejemplo), cosa que
+ * el tipo que TypeScript infiere de un JSON no admite.
+ */
+type EnShape = Omit<Es, 'guides'> & { guides: { [K in keyof Es['guides']]: unknown } };
+
 const dictionaries = {
   es: () => import('@/messages/es.json').then((m) => m.default),
-  en: () => import('@/messages/en.json').then((m) => m.default),
+  en: () => import('@/messages/en.json').then((m) => (m.default satisfies EnShape) as Messages),
 };
 
 export type Messages = Awaited<ReturnType<(typeof dictionaries)['es']>>;
